@@ -399,7 +399,8 @@ for pkmn in pkmn_data.keys():
             this_color_text = list(encounter_types)[0]
             this_color_key = f"color{this_color_text}"
         elif len(encounter_types) == 2:
-            this_color_text = " and ".join(encounter_types)
+            # this_color_text = " and ".join(encounter_types)
+            this_color_text = "multiple"
             this_color_key = "!50!".join([f"color{s}" for s in encounter_types])
         else:
             all_problems.append("[TOO MANY ENCOUNTER TYPES] {pkmn} : {encounter_types}")
@@ -592,3 +593,15 @@ if os.path.exists(fpath_move_data_json):
     os.remove(fpath_move_data_json)
 with open(fpath_move_data_json, 'w', encoding="utf-8") as f:
     f.write(json.dumps(move_data, indent=4))
+
+# max_learnset = -1
+# max_moves_pkmn = None
+# for pkmn in pkmn_data.keys():
+#     n_level = len(pkmn_data[pkmn]["Level-Up Moves"])
+#     n_start = len(pkmn_data[pkmn]["Starting Moves"])
+#     n_moves = n_level + n_start
+#     if n_moves > max_learnset:
+#         max_moves_pkmn = pkmn
+#         max_learnset = n_moves
+# print(f"{max_moves_pkmn}: {max_learnset}")
+# tentacool

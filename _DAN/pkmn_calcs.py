@@ -78,7 +78,11 @@ def create_color_command(loc, color):
 
 pokedex_entry_data = {}
 for pkmn, this_data in pkmn_data.items():
-    pokedex_entry_data[pkmn] = {"NUM": this_data["Pokedex Number"]}
+    pokedex_entry_data[pkmn] = {
+        "NUM": this_data["Pokedex Number"],
+        "Name": this_data["Name"].replace("♀", " (F)").replace("♂", " (M)").replace("MR.MIME", "MR. MIME"),
+        "Types": this_data["Types"],
+    }
     learnset_strings = []
     count = 1
     for move in this_data["Starting Moves"]:
@@ -88,21 +92,23 @@ for pkmn, this_data in pkmn_data.items():
         learnset_strings.append(create_learnset_string(count, level, move_data[move]['Type'], move_data[move]['Name']))
         count += 1
     if len(learnset_strings) > 0:
-        pokedex_entry_data[pkmn]["Learnset Image"] = "\\learnsetimage{{" + ", ".join(learnset_strings) + "}}"
+        pokedex_entry_data[pkmn]["Learnset Image"] = "{" + ", ".join(learnset_strings) + "}"
+        pokedex_entry_data[pkmn]["Total Moves"] = len(learnset_strings)
     else:
         pokedex_entry_data[pkmn]["Learnset Image"] = None
+        pokedex_entry_data[pkmn]["Total Moves"] = 0
         print(f"[LEARNS NO MOVES] {pkmn}")
     pokedex_entry_data[pkmn]["Sprite Command"] = "\\includegraphics{SPRITE" + str(this_data["Pokedex Number"]) + ".png}"
-    pokedex_entry_data[pkmn]["Art Command"] = "\\includegraphics[width=0.25\\linewidth]{ART" + str(this_data["Pokedex Number"]) + ".png}"
+    pokedex_entry_data[pkmn]["Art Command"] = "\\includegraphics[height=0.25\\linewidth]{ART" + str(this_data["Pokedex Number"]) + ".png}"
     this_pkmn_stats = [this_data["Stats"]["HP"], this_data["Stats"]["Atk"], this_data["Stats"]["Def"], this_data["Stats"]["Spd"], this_data["Stats"]["Spc"], this_data["Stats"]["BST"]]
     this_pkmn_stat_strings = [str(s) for s in this_pkmn_stats]
     pokedex_entry_data[pkmn]["Stat Image"] = "\\statimage{" + '}{'.join(this_pkmn_stat_strings) + "}"
-    this_location_colors = default_location_colors.copy()
+    this_location_colors = {}
     key_data = set()
     key_data_counter = 0
     found_colors = set()
     if len(this_data["Map Color Data"]) == 0:
-        pokedex_entry_data[pkmn]["Map Data"] = "\\unavailablemap{0.5}"
+        pokedex_entry_data[pkmn]["Map Data"] = "\\unavailablemap"
         continue
     for loc, color_data in this_data["Map Color Data"].items():
         color = color_data[0]
@@ -112,41 +118,25 @@ for pkmn, this_data in pkmn_data.items():
             key_data.add(f"{key_data_counter}/{color}/{text}")
             found_colors.add(color)
             key_data_counter += 1
-    color_lines = []
-    for loc, color in this_location_colors.items():
-        color_lines.append(create_color_command(loc, color))
-    # pokedex_entry_data[pkmn]["Location Colors"] = "\n".join(color_lines)
-    # pokedex_entry_data[pkmn]["Location Key"] = ",".join(list(this_location_colors))
-    pokedex_entry_data[pkmn]["Map Data"] = '\n'.join([
-        "\n".join(color_lines),
-        # f"\\keydata{{{{{','.join(list(key_data))}}}}}",
-        f"\\drawmap{{1}}{{{{{', '.join(list(key_data))}}}}}",
-    ])
+    all_map_colors = "{" + ', '.join([f"color{loc}/{color}" for loc, color in this_location_colors.items()]) + "}"
+    all_key_colors = "{" + ', '.join(list(key_data)) + "}"
+    pokedex_entry_data[pkmn]["Map Data"] = f"\\drawmap{{{all_key_colors}}}{{{all_map_colors}}}"
 
 pokedex_entry_data_sorted = dict(sorted(pokedex_entry_data.items(), key=lambda item: item[1]["NUM"]))
 
 list_of_latex_lines = []
 for pkmn, this_data in pokedex_entry_data_sorted.items():
-    list_of_latex_lines.append(this_data["Sprite Command"])
-    list_of_latex_lines.append("")
-    list_of_latex_lines.append("\\bigskip")
-    list_of_latex_lines.append("")
-    list_of_latex_lines.append(this_data["Art Command"])
-    list_of_latex_lines.append("")
-    list_of_latex_lines.append("\\bigskip")
-    list_of_latex_lines.append("")
-    list_of_latex_lines.append(this_data["Stat Image"])
-    list_of_latex_lines.append("")
-    list_of_latex_lines.append("\\bigskip")
-    list_of_latex_lines.append("")
-    list_of_latex_lines.append(this_data["Map Data"])
-    list_of_latex_lines.append("")
-    list_of_latex_lines.append("\\bigskip")
-    list_of_latex_lines.append("")
-    # list_of_latex_lines.append(this_data["Learnset Image"])
-    list_of_latex_lines.append("")
-    list_of_latex_lines.append("\\clearpage")
-    list_of_latex_lines.append("")
+    list_of_args = [
+        this_data['Name'].title(),
+        this_data['Types'][0].lower(),
+        this_data['Types'][1].lower(),
+        str(this_data['NUM']),
+        this_data['Learnset Image'],
+        this_data['Stat Image'],
+        this_data['Map Data'],
+        str(this_data['Total Moves']),
+    ]
+    list_of_latex_lines.append("\\pkmncard{" + "}{".join(list_of_args) + "}")
     
 fpath_pkmn_data_json = os.path.join(root, "_DAN/pokedex_test.tex")
 if os.path.exists(fpath_pkmn_data_json):

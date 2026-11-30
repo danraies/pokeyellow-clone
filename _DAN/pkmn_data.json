@@ -9743,20 +9743,20 @@
         ],
         "Map Color Data": {
             "Route21": [
-                "colorfish!50!colorsurf",
-                "fish and surf"
+                "colorsurf!50!colorfish",
+                "multiple"
             ],
             "SeafoamIsland": [
                 "colorsurf",
                 "surf"
             ],
             "Route19": [
-                "colorfish!50!colorsurf",
-                "fish and surf"
+                "colorsurf!50!colorfish",
+                "multiple"
             ],
             "Route20": [
-                "colorfish!50!colorsurf",
-                "fish and surf"
+                "colorsurf!50!colorfish",
+                "multiple"
             ],
             "PalletTown": [
                 "colorfish",
@@ -13452,8 +13452,8 @@
         ],
         "Map Color Data": {
             "SeafoamIsland": [
-                "colorwild!50!colorfish",
-                "wild and fish"
+                "colorfish!50!colorwild",
+                "multiple"
             ],
             "MountMoon": [
                 "colorwild",
@@ -13597,8 +13597,8 @@
         ],
         "Map Color Data": {
             "SeafoamIsland": [
-                "colorwild!50!colorfish",
-                "wild and fish"
+                "colorfish!50!colorwild",
+                "multiple"
             ],
             "Route25": [
                 "colorfish",
@@ -13729,7 +13729,7 @@
         "Map Color Data": {
             "PowerPlant": [
                 "colorwild!50!colorstatic",
-                "wild and static"
+                "multiple"
             ]
         }
     },
@@ -16573,8 +16573,8 @@
         ],
         "Map Color Data": {
             "SeafoamIsland": [
-                "colorfish!50!colorsurf",
-                "fish and surf"
+                "colorsurf!50!colorfish",
+                "multiple"
             ],
             "PalletTown": [
                 "colorfish",
@@ -18750,7 +18750,7 @@
         "Map Color Data": {
             "CinnabarIsland": [
                 "colortrade!50!colorfossil",
-                "trade and fossil"
+                "multiple"
             ]
         }
     },
@@ -18934,7 +18934,7 @@
         "Map Color Data": {
             "CinnabarIsland": [
                 "colortrade!50!colorfossil",
-                "trade and fossil"
+                "multiple"
             ]
         }
     },
@@ -19686,9 +19686,9 @@
         "Catch Rate": 255,
         "Base EXP": 144,
         "Starting Moves": [
-            "WRAP",
             "LEER",
-            "DRAGON_RAGE"
+            "DRAGON_RAGE",
+            "WRAP"
         ],
         "TMHM Moves": [
             "TOXIC",
@@ -19778,9 +19778,9 @@
         "Catch Rate": 255,
         "Base EXP": 218,
         "Starting Moves": [
-            "WRAP",
             "LEER",
-            "DRAGON_RAGE"
+            "DRAGON_RAGE",
+            "WRAP"
         ],
         "TMHM Moves": [
             "RAZOR_WIND",

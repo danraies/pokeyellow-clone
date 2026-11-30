@@ -5,13 +5,21 @@
 %\usepackage{librebaskerville} % baskerville
 %\usepackage{bookman} % bookman
 
-\usepackage[sfmath]{kpfonts} %% sfmath option only to make math in sans serif. Probablye only for use when base font is sans serif.
-\renewcommand*\familydefault{\sfdefault} %% Only if the base font of the document is to be sans serif
-\usepackage[T1]{fontenc}
+%\usepackage[sfmath]{kpfonts} %% sfmath option only to make math in sans serif. Probablye only for use when base font is sans serif.
+%\renewcommand*\familydefault{\sfdefault} %% Only if the base font of the document is to be sans serif
+%\usepackage[T1]{fontenc}
+
+\usepackage{fontspec}
+\setmainfont{Andika}
+%\setmainfont{Blue Highway}
+
+\usepackage[margin=1cm]{geometry}
+\usepackage[export]{adjustbox}
 
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \usetikzlibrary{calc}
+\usetikzlibrary{backgrounds}
 \usepackage[svgnames]{xcolor}
 
 \usepackage{contour}
@@ -20,6 +28,10 @@
 
 \usepackage{tcolorbox}
 \tcbuselibrary{skins}
+
+\graphicspath{{SPRITES/}{ART/}}
+
+%%% Fixed Colors
 
 \colorlet{color_HP}{GreenYellow}
 \colorlet{color_Atk}{Yellow}
@@ -54,18 +66,39 @@
 \colorlet{colorfossil}{Brown}
 \colorlet{colorstatic}{Gold}
 
-\graphicspath{{SPRITES/}{ART/}}
+%%% Some fixed variables that do not change
 
+\def\xscale{5} % this is only used for the stats image
+\def\yscale{0.5} % this is used for stats and for the learnset table
+
+% stat image variables
 \def\MAXSTAT{180}
 \def\MAXBST{590}
 \def\wideststatlabel{{\textsc{hit points}}}
 \pgfmathsetlengthmacro{\statlabelwidth}{width("\wideststatlabel") + 4pt} 
+
+% learnset table variables
 \def\learnsettableinnersep{3pt}
 \def\learnsettableleveltext{{\textbf{\textsc{Level}}}}
 \pgfmathsetlengthmacro{\learnsettablelevelwidth}{width("\learnsettableleveltext") + 2 * \learnsettableinnersep}
-\def\learnsettablelevellength{{\textsc{fighting}}}
-\pgfmathsetlengthmacro{\learnsettabletypewidth}{width("\learnsettablelevellength") + 2 * \learnsettableinnersep}
-\def\learnsettablemovewidth{3cm}
+\def\learnsettabletypetext{{\textsc{fighting}}}
+\pgfmathsetlengthmacro{\learnsettabletypewidth}{width("\learnsettabletypetext") + 2 * \learnsettableinnersep}
+\def\learnsettablemovetext{{\textsc{flamethrower}}}
+\pgfmathsetlengthmacro{\learnsettablemovewidth}{width("\learnsettablemovetext") + 2 * \learnsettableinnersep}
+
+% Used in the map
+\def\mapscale{0.5}
+\pgfmathsetlengthmacro{\rc}{2pt * \mapscale}
+\pgfmathsetlengthmacro{\ms}{0.5cm * \mapscale}
+\pgfmathsetlengthmacro{\dd}{\ms / 2}
+\pgfmathsetlengthmacro{\sq}{\dd * 1.25}
+\pgfmathsetlengthmacro{\cir}{0.4 * \sq / \mapscale}
+
+% used in the cards
+\def\maxnumberofmoves{12}
+\def\imagewidth{3cm}
+
+%%% Helper functions
 
 \newcommand{\densityfunction}[2]{%
 \draw[#1!50!Black, fill=#1!50!White, ultra thin] plot[yshift={-\count cm}] file {#2.table};
@@ -80,9 +113,28 @@
 \draw[ultra thin] (0, {-#1})--(1, {-#1});
 }
 
+% This is the tcolorbox definition that gets used in each card.
+\newtcolorbox{PKMNCard}[3]{%
+  enhanced,
+  left=3pt,
+  right=3pt,
+  top=2pt,
+  bottom=3pt,
+  colback=white,
+  colbacktitle=#2,
+  colframe=Black,
+  toptitle=1pt,
+  fonttitle=\scshape,
+  before skip=2em,
+  title={\smash{\raisebox{-2pt}{\includegraphics[height=1.2cm, cframe=Black 1.5pt]{#3}}}%
+  	\hspace{1em}\Huge #1\phantom{('qQ)}},
+}
+
+%%% Main graphical macros
+
+% This does not rely on any external variables, but it
+% does rely on several helper functions.
 \newcommand{\statimage}[6]{
-\def\xscale{5}
-\def\yscale{0.5}
 \begin{tikzpicture}[xscale=\xscale, yscale=\yscale]
 \def\count{1}
 \densityfunction{color_HP}{pdf_HP}
@@ -119,18 +171,19 @@
 \end{tikzpicture}
 }
 
+% This does not rely on any external variables
 \newcommand{\learnsetimage}[1]{
 \begin{tikzpicture}[yscale=\yscale]
-\draw (0, 0) rectangle ({-\learnsettablelevelwidth}, 1);
+\draw (0, 0) rectangle (0, 1);
+\draw ({\learnsettabletypewidth}, 0) rectangle ({\learnsettabletypewidth}, 1);
 \draw ({-\learnsettablelevelwidth / 2}, 0.5) node{\textbf{\textsc{Level}}};
-\draw (0, 0) rectangle ({\learnsettabletypewidth}, 1);
 \draw ({\learnsettabletypewidth / 2}, 0.5) node{\textbf{\textsc{Type}}};
-\draw ({\learnsettabletypewidth}, 0) rectangle ({\learnsettabletypewidth + \learnsettablemovewidth}, 1);
 \draw ({\learnsettabletypewidth + \learnsettablemovewidth / 2}, 0.5) node{\textbf{\textsc{Move}}};
 \foreach \count / \level / \type / \move in #1
 {
-\draw ({-\learnsettablelevelwidth}, {-\count}) rectangle ({\learnsettabletypewidth + \learnsettablemovewidth}, {-\count + 1});
-\draw[fill=color\type] (0, {-\count}) rectangle ({\learnsettabletypewidth}, {-\count + 1});
+\draw ({-\learnsettablelevelwidth}, {-\count + 1}) -- ({\learnsettabletypewidth + \learnsettablemovewidth}, {-\count + 1});
+\fill[color\type] (0, {-\count}) rectangle ({\learnsettabletypewidth}, {-\count + 1});
+\draw (0, {-\count}) -- (0, {-\count + 1}) -- ({\learnsettabletypewidth}, {-\count + 1}) -- ({\learnsettabletypewidth}, {-\count});
 \draw ({-\learnsettablelevelwidth / 2}, {-\count + 0.5}) node{\level};
 \draw ({\learnsettabletypewidth / 2}, {-\count + 0.5}) node[rectangle, rounded corners, fill=color\type !30!White, inner sep = 2pt]{\small{\textsc{\type}}};
 %\draw ({\learnsettabletypewidth / 2}, {-\count + 0.5}) node[inner sep = 1.5pt]{\contour{White}{\small{\textsc{\type}}}};
@@ -139,66 +192,65 @@
 \end{tikzpicture}
 }
 
-\colorlet{colorViridianCity}{White}
-\colorlet{colorPalletTown}{White}
-\colorlet{colorPewterCity}{White}
-\colorlet{colorViridianForest}{White}
-\colorlet{colorCeruleanCity}{White}
-\colorlet{colorMountMoon}{White}
-\colorlet{colorIndigoPlateau}{White}
-\colorlet{colorVictoryRoad}{White}
-\colorlet{colorLavenderTown}{White}
-\colorlet{colorSaffronCity}{White}
-\colorlet{colorCeladonCity}{White}
-\colorlet{colorPowerPlant}{White}
-\colorlet{colorRockTunnel}{White}
-\colorlet{colorVermilionCity}{White}
-\colorlet{colorFuchsiaCity}{White}
-\colorlet{colorCinnabarIsland}{White}
-\colorlet{colorSeafoamIsland}{White}
-\colorlet{colorCeruleanCave}{White}
-\colorlet{colorSafariZone}{White}
-\colorlet{colorDiglettsCave}{White}
-\colorlet{colorRoute2TradeHouse}{White}
-\colorlet{colorRoute5UndergroundPath}{White}
-\colorlet{colorRoute11Gate}{White}
-\colorlet{colorRoute16Gate}{White}
-\colorlet{colorRoute18Gate}{White}
-\colorlet{colorRoute1}{White}
-\colorlet{colorRoute2}{White}
-\colorlet{colorRoute3}{White}
-\colorlet{colorRoute4}{White}
-\colorlet{colorRoute5}{White}
-\colorlet{colorRoute6}{White}
-\colorlet{colorRoute7}{White}
-\colorlet{colorRoute8}{White}
-\colorlet{colorRoute9}{White}
-\colorlet{colorRoute10}{White}
-\colorlet{colorRoute11}{White}
-\colorlet{colorRoute12}{White}
-\colorlet{colorRoute13}{White}
-\colorlet{colorRoute14}{White}
-\colorlet{colorRoute15}{White}
-\colorlet{colorRoute16}{White}
-\colorlet{colorRoute17}{White}
-\colorlet{colorRoute18}{White}
-\colorlet{colorRoute19}{White}
-\colorlet{colorRoute20}{White}
-\colorlet{colorRoute21}{White}
-\colorlet{colorRoute22}{White}
-\colorlet{colorRoute23}{White}
-\colorlet{colorRoute24}{White}
-\colorlet{colorRoute25}{White}
+% This gets called to reset the colors before the map function changes them.
+\newcommand{\resetmapcolors}{%
+\xglobal\colorlet{colorViridianCity}{White}
+\xglobal\colorlet{colorPalletTown}{White}
+\xglobal\colorlet{colorPewterCity}{White}
+\xglobal\colorlet{colorViridianForest}{White}
+\xglobal\colorlet{colorCeruleanCity}{White}
+\xglobal\colorlet{colorMountMoon}{White}
+\xglobal\colorlet{colorIndigoPlateau}{White}
+\xglobal\colorlet{colorVictoryRoad}{White}
+\xglobal\colorlet{colorLavenderTown}{White}
+\xglobal\colorlet{colorSaffronCity}{White}
+\xglobal\colorlet{colorCeladonCity}{White}
+\xglobal\colorlet{colorPowerPlant}{White}
+\xglobal\colorlet{colorRockTunnel}{White}
+\xglobal\colorlet{colorVermilionCity}{White}
+\xglobal\colorlet{colorFuchsiaCity}{White}
+\xglobal\colorlet{colorCinnabarIsland}{White}
+\xglobal\colorlet{colorSeafoamIsland}{White}
+\xglobal\colorlet{colorCeruleanCave}{White}
+\xglobal\colorlet{colorSafariZone}{White}
+\xglobal\colorlet{colorDiglettsCave}{White}
+\xglobal\colorlet{colorRoute2TradeHouse}{White}
+\xglobal\colorlet{colorRoute5UndergroundPath}{White}
+\xglobal\colorlet{colorRoute11Gate}{White}
+\xglobal\colorlet{colorRoute16Gate}{White}
+\xglobal\colorlet{colorRoute18Gate}{White}
+\xglobal\colorlet{colorRoute1}{White}
+\xglobal\colorlet{colorRoute2}{White}
+\xglobal\colorlet{colorRoute3}{White}
+\xglobal\colorlet{colorRoute4}{White}
+\xglobal\colorlet{colorRoute5}{White}
+\xglobal\colorlet{colorRoute6}{White}
+\xglobal\colorlet{colorRoute7}{White}
+\xglobal\colorlet{colorRoute8}{White}
+\xglobal\colorlet{colorRoute9}{White}
+\xglobal\colorlet{colorRoute10}{White}
+\xglobal\colorlet{colorRoute11}{White}
+\xglobal\colorlet{colorRoute12}{White}
+\xglobal\colorlet{colorRoute13}{White}
+\xglobal\colorlet{colorRoute14}{White}
+\xglobal\colorlet{colorRoute15}{White}
+\xglobal\colorlet{colorRoute16}{White}
+\xglobal\colorlet{colorRoute17}{White}
+\xglobal\colorlet{colorRoute18}{White}
+\xglobal\colorlet{colorRoute19}{White}
+\xglobal\colorlet{colorRoute20}{White}
+\xglobal\colorlet{colorRoute21}{White}
+\xglobal\colorlet{colorRoute22}{White}
+\xglobal\colorlet{colorRoute23}{White}
+\xglobal\colorlet{colorRoute24}{White}
+\xglobal\colorlet{colorRoute25}{White}
+}
 
-\newcommand{\drawmap}[2]{
-\def\mapscale{#1}
-\begin{tikzpicture}[scale=\mapscale]
+% This is a helper function used to make the maps.
+% It is a series of lines to be used in a tikzpicture.
+% There are two map functions that use it.
+\newcommand{\tikzmaplines}{%
 \tiny
-\pgfmathsetlengthmacro{\rc}{2pt * \mapscale}
-\pgfmathsetlengthmacro{\ms}{0.5cm * \mapscale}
-\pgfmathsetlengthmacro{\dd}{\ms / 2}
-\pgfmathsetlengthmacro{\sq}{\dd}
-\pgfmathsetlengthmacro{\cir}{0.4 * \sq / \mapscale}
 
 \coordinate (nViridianCity) at (0, 0);
 \coordinate (nPalletTown) at (0, -1cm);
@@ -277,7 +329,22 @@
 \draw[fill=colorRoute16Gate] ($ (nEndRoute16) + ({\dd / \mapscale / 2}, 0) $) circle(\cir);
 \draw[fill=colorRoute18Gate] ($ (nEndRoute18) + ({\dd / \mapscale / 2}, 0) $) circle(\cir);
 
-\foreach \keycount / \keycolor / \keytext in #2
+\draw[White, fill=White] ({2.5cm}, {-2cm - 2 * 3.5 * \cir}) circle(\cir);
+\node[right] at ({2.5cm + \cir}, {-2cm - 2 * 3.5 * \cir}) {\scriptsize{\textsc{\phantom{xxx}}}};
+}
+
+% This is here to draw a map that shows availability
+\newcommand{\drawmap}[2]{
+\begin{tikzpicture}[scale=\mapscale]
+\resetmapcolors
+\foreach \thecolorkey / \thecolor in #2
+{
+\xglobal\colorlet{\thecolorkey}{\thecolor}
+}
+
+\tikzmaplines
+
+\foreach \keycount / \keycolor / \keytext in #1
 {
 \draw[\keycolor, fill=\keycolor] ({2.5cm}, {-2cm - \keycount * 3.5 * \cir}) circle(\cir);
 \node[right] at ({2.5cm + \cir}, {-2cm - \keycount * 3.5 * \cir}) {\scriptsize{\textsc{\keytext}}};
@@ -285,199 +352,62 @@
 \end{tikzpicture}
 }
 
-\newcommand{\unavailablemap}[1]{
-\def\mapscale{1}
+% THis is a map showing that a pokemon is not available.
+\newcommand{\unavailablemap}{
 \begin{tikzpicture}[scale=\mapscale]
-\tiny
-\pgfmathsetlengthmacro{\rc}{2pt * \mapscale}
-\pgfmathsetlengthmacro{\ms}{0.5cm * \mapscale}
-\pgfmathsetlengthmacro{\dd}{\ms / 2}
-\pgfmathsetlengthmacro{\sq}{\dd}
-\pgfmathsetlengthmacro{\cir}{0.4 * \sq / \mapscale}
+\resetmapcolors
+\tikzmaplines
 
-\coordinate (nViridianCity) at (0, 0);
-\coordinate (nPalletTown) at (0, -1cm);
-\coordinate (nPewterCity) at (0, 2cm);
-\coordinate (nCeruleanCity) at (3cm, 2.5cm);
-\coordinate (nIndigoPlateau) at (-1cm, 3cm);
-\coordinate (nMountMoon) at (1.5cm, 2.5cm);
-\coordinate (nLavenderTown) at (4.5cm, 1.1cm);
-\coordinate (nSaffronCity) at (3cm, 1.1cm);
-\coordinate (nCeladonCity) at (2cm, 1.1cm);
-\coordinate (nVermilionCity) at (3cm, -0.15cm);
-\coordinate (nFuchsiaCity) at (2cm, -1.5cm);
-\coordinate (nCinnabarIsland) at (0cm, -2.25cm);
-\coordinate (nEndRoute9) at (4.5cm, 2.5cm);
-\coordinate (nEndRoute11) at (4.5cm, -0.15cm);
-\coordinate (nEndRoute12) at (4.5cm, -1cm);
-\coordinate (nEndRoute13) at (3.25cm, -1cm);
-\coordinate (nEndRoute14) at (3.25cm, -1.5cm);
-\coordinate (nEndRoute16) at (1.2cm, 1.1cm);
-\coordinate (nEndRoute18) at (1.2cm, -1.5cm);
-\coordinate (nEndRoute19) at (2cm, -2.25cm);
-\coordinate (nEndRoute22) at (-1cm, 0);
-\coordinate (nEndRoute24) at (3cm, 3.25cm);
-
-\draw[double distance=\dd, double=White] (nPalletTown) -- (nViridianCity);
-\draw[double distance=\dd, double=White] (nViridianCity) -- (nPewterCity);
-\draw[double distance=\dd, double=White] (nMountMoon) -- (nCeruleanCity);
-\draw[double distance=\dd, double=White, line cap=rect] (nPewterCity) -- ++(1cm, 0cm) -- ++(0cm, 0.5cm) -- (nMountMoon);
-\draw[double distance=\dd, double=White, cap=rect] (nEndRoute22) -- (nIndigoPlateau);
-\draw[double distance=\dd, double=White, cap=rect] (nViridianCity) -- (nEndRoute22);
-\draw[double distance=\dd, double=White, cap=rect] (nEndRoute24) -- ++(1.25cm, 0cm);
-\draw[double distance=\dd, double=White, cap=rect] (nCeruleanCity) -- (nEndRoute24);
-\draw[double distance=\dd, double=White, cap=rect] (nCeruleanCity) -- (nEndRoute9);
-\draw[double distance=\dd, double=White, cap=rect] (nEndRoute9) -- (nLavenderTown);
-\draw[double distance=\dd, double=White, cap=rect] (nSaffronCity) -- (nLavenderTown);
-\draw[double distance=\dd, double=White, cap=rect] (nSaffronCity) -- (nCeruleanCity);
-\draw[double distance=\dd, double=White, cap=rect] (nSaffronCity) -- (nCeladonCity);
-\draw[double distance=\dd, double=White, cap=rect] (nSaffronCity) -- (nVermilionCity);
-\draw[double distance=\dd, double=White, cap=rect] (nVermilionCity) -- (nEndRoute11);
-\draw[double distance=\dd, double=White, cap=rect] (nLavenderTown) -- (nEndRoute12);
-\draw[double distance=\dd, double=White, cap=rect] (nEndRoute14) -- (nFuchsiaCity);
-\draw[double distance=\dd, double=White, cap=rect] (nEndRoute13) -- (nEndRoute14);
-\draw[double distance=\dd, double=White, cap=rect] (nEndRoute12) -- (nEndRoute13);
-\draw[double distance=\dd, double=White, cap=rect] (nEndRoute18) -- (nEndRoute16);
-\draw[double distance=\dd, double=White, cap=rect] (nCeladonCity) -- (nEndRoute16);
-\draw[double distance=\dd, double=White, cap=rect] (nFuchsiaCity) -- (nEndRoute18);
-\draw[double distance=\dd, double=White, cap=rect] (nPalletTown) -- (nCinnabarIsland);
-\draw[double distance=\dd, double=White, cap=rect] (nCinnabarIsland) -- (nEndRoute19);
-\draw[double distance=\dd, double=White, cap=rect] (nFuchsiaCity) -- (nEndRoute19);
-
-\node[fill=White, draw, rectangle, minimum size=\ms, rounded corners=\rc] at (nIndigoPlateau) {};
-\node[fill=White, draw, rectangle, minimum size=\ms, rounded corners=\rc] at (nViridianCity) {};
-\node[fill=White, draw, rectangle, minimum size=\ms, rounded corners=\rc] at (nPalletTown) {};
-\node[fill=White, draw, rectangle, minimum size=\ms, rounded corners=\rc] at (nPewterCity) {};
-\node[fill=White, draw, rectangle, minimum size=\ms, rounded corners=\rc] at (nCeruleanCity) {};
-\node[fill=White, draw, rectangle, minimum size=\ms, rounded corners=\rc] at (nLavenderTown) {};
-\node[fill=White, draw, rectangle, minimum size=\ms, rounded corners=\rc] at (nSaffronCity) {};
-\node[fill=White, draw, rectangle, minimum size=\ms, rounded corners=\rc] at (nCeladonCity) {};
-\node[fill=White, draw, rectangle, minimum size=\ms, rounded corners=\rc] at (nVermilionCity) {};
-\node[fill=White, draw, rectangle, minimum size=\ms, rounded corners=\rc] at (nFuchsiaCity) {};
-\node[fill=White, draw, rectangle, minimum size=\ms, rounded corners=\rc] at (nCinnabarIsland) {};
-\node[left, fill=White, draw, rectangle, minimum size=\sq] at ($ (nViridianCity)!0.45!(nPewterCity) $) {};
-\node[above, fill=White, draw, rectangle, minimum size=\sq] at ($ (nMountMoon) + (0.125cm, 0cm) $) {};
-\node[left, fill=White, draw, rectangle, minimum size=\sq] at ($ (nIndigoPlateau) + (0cm, -1cm) $) {};
-\node[right, fill=White, draw, rectangle, minimum size=\sq] at ($ (nEndRoute9)!0.6!(nLavenderTown) $) {};
-\node[left, fill=White, draw, rectangle, minimum size=\sq] at ($ (nEndRoute9)!0.3!(nLavenderTown) $) {};
-\node[above, fill=White, draw, rectangle, minimum size=\sq] at ($ (nCinnabarIsland)!0.5!(nEndRoute19) $) {};
-\node[above, fill=White, draw, rectangle, minimum size=\sq] at ($ (nVermilionCity)!0.4!(nEndRoute11) $) {};
-\node[fill=White, draw, rectangle, minimum size=\sq] at ($ (nCeruleanCity) + ({-\ms / \mapscale / 2}, {\ms / \mapscale / 2}) $) {};
-\node[fill=White, draw, rectangle, minimum size=\sq] at ($ (nFuchsiaCity) + (0, {\ms / \mapscale / 2}) $) {};
-\node[fill=White, draw, thick, rectangle, inner sep = 0.5pt] at (1.75cm, 0.75cm) {\normalsize{\textsc{\begin{tabular}{c} only available \\ by evolution \end{tabular}}}};
+\node[fill=White, draw, thick, rectangle, inner sep = 0.5pt] at (1.75cm, 0.5cm) {\normalsize{\textsc{\begin{tabular}{c} only \\ available \\ through \\ evolution \end{tabular}}}};
 \end{tikzpicture}
 }
 
+% This builds the tikzpicture that governs the layout of each card.
+\newcommand{\pkmncard}[8]{%
+%#1: name
+%#2: type1
+%#3: type2
+%#4: pokedex number
+%#5: learnset data
+%#6: stats command
+%#7: map command
+%#8: number of learnset moves
+\colorlet{thispkmncolor}{color#2!50!color#3}
+\begin{PKMNCard}{#1}{thispkmncolor}{SPRITE#4.png}
+\begin{tikzpicture}
+\pgfmathsetlengthmacro{\bbheight}{1cm * (\maxnumberofmoves + 1) * \yscale}
+\useasboundingbox (0,0) rectangle (\linewidth, {-\bbheight});
+\pgfmathsetlengthmacro{\learnsetX}{\linewidth - (\learnsettablelevelwidth + \learnsettabletypewidth + \learnsettablemovewidth) / 2}
+\pgfmathsetlengthmacro{\learnsetY}{-1 * 1cm * (#8 + 1) * \yscale / 2}
+\pgfmathsetlengthmacro{\statsX}{(\statlabelwidth + 1cm * \xscale) / 2}
+\pgfmathsetlengthmacro{\statsandmapY}{-\bbheight + (1cm * 6 * \yscale / 2)}
+\pgfmathsetlengthmacro{\mapX}{((\statlabelwidth + 1cm * \xscale) + (\linewidth - (\learnsettablelevelwidth + \learnsettabletypewidth + \learnsettablemovewidth))) / 2}
+
+\node at ({\imagewidth / 2}, {-\imagewidth / 2}) {\includegraphics[height=\imagewidth, width=\imagewidth]{ART#4.png}};
+\node at (\learnsetX, \learnsetY) {\learnsetimage{#5}};
+\node at (\statsX, \statsandmapY) {#6};
+\node at (\mapX, \statsandmapY) {#7};
+\end{tikzpicture}
+\end{PKMNCard}
+}
+
 \begin{document}
-\input{pokedex_test}
-\end{document}
-\includegraphics{SPRITE1.png}
 
-\bigskip
-
-\includegraphics[width=0.25\linewidth]{ART1.png}
-
-\bigskip
-
-\statimage{45}{49}{49}{45}{65}{253}
-
-\bigskip
-
-\colorlet{colorCeruleanCity}{colorgift}
-\colorlet{colorRoute24}{White}
-\colorlet{colorVermilionCity}{White}
-\colorlet{colorViridianForest}{White}
-\colorlet{colorRoute21}{White}
-\colorlet{colorRoute11}{White}
-\colorlet{colorRoute6}{White}
-\colorlet{colorRoute12}{White}
-\colorlet{colorRoute13}{White}
-\colorlet{colorRoute8}{White}
-\colorlet{colorRoute25}{White}
-\colorlet{colorRoute3}{White}
-\colorlet{colorRoute1}{White}
-\colorlet{colorRoute7}{White}
-\colorlet{colorRoute5}{White}
-\colorlet{colorRoute2}{White}
-\colorlet{colorRoute15}{White}
-\colorlet{colorRoute14}{White}
-\colorlet{colorRoute10}{White}
-\colorlet{colorRoute9}{White}
-\colorlet{colorRoute16}{White}
-\colorlet{colorCinnabarIsland}{White}
-\colorlet{colorRoute18}{White}
-\colorlet{colorRoute22}{White}
-\colorlet{colorRoute23}{White}
-\colorlet{colorRoute17}{White}
-\colorlet{colorMountMoon}{White}
-\colorlet{colorCeladonCity}{White}
-\colorlet{colorRoute4}{White}
-\colorlet{colorCeruleanCave}{White}
-\colorlet{colorSafariZone}{White}
-\colorlet{colorRoute5UndergroundPath}{White}
-\colorlet{colorSeafoamIsland}{White}
-\colorlet{colorRockTunnel}{White}
-\colorlet{colorVictoryRoad}{White}
-\colorlet{colorDiglettsCave}{White}
-\colorlet{colorPalletTown}{White}
-\colorlet{colorViridianCity}{White}
-\colorlet{colorFuchsiaCity}{White}
-\colorlet{colorRoute19}{White}
-\colorlet{colorRoute20}{White}
-\colorlet{colorVermilionDock}{White}
-\colorlet{colorPowerPlant}{White}
-\colorlet{colorRoute2TradeHouse}{White}
-\colorlet{colorLavenderTown}{White}
-\colorlet{colorSaffronCity}{White}
-\colorlet{colorRoute11Gate}{White}
-\colorlet{colorRoute18Gate}{White}
-\colorlet{colorRoute16Gate}{White}
-\drawmap{0.5}{{0/colorgift/gift, 1/colorfossil/fossil}}
-
-\learnsetimage{{1/--/normal/tackle, 2/--/normal/growl, 3/7/grass/leech seed, 4/12/grass/vine whip, 5/17/poison/poisonpowder, 6/22/normal/wrap, 7/27/grass/razor leaf, 8/32/bug/leech life, 9/37/normal/growth, 10/42/grass/sleep powder, 11/47/grass/solarbeam}}
-
-\clearpage
-
-\begin{tcolorbox}[enhanced, sharp corners,
-title=My title,
-attach boxed title to top left=
-{xshift=-2mm,yshift=-2mm},
-boxed title style={size=small,colback=blue},
-show bounding box]
-This is a \textbf{tcolorbox}.
-\end{tcolorbox}
-
-\begin{tcolorbox}[enhanced,title=My title,
-colframe=red!50!black,colback=red!10!white,
-arc=1mm,colbacktitle=red!10!white,
-fonttitle=\bfseries,coltitle=red!50!black,
-attach boxed title to top text left=
-{yshift=-0.50mm},
-boxed title style={skin=enhancedfirst jigsaw,
-size=small,arc=1mm,bottom=-1mm,
-interior style={fill=none,
-top color=red!30!white,
-bottom color=red!20!white}}]
-This is a \textbf{tcolorbox}.
-\end{tcolorbox}
-
-\clearpage
-
-\includegraphics{SPRITE94.png}
-
-\bigskip
-
-\includegraphics[width=0.25\linewidth]{ART94.png}
-
-\bigskip
-
-\statimage{60}{65}{60}{110}{130}{425}
-
-\bigskip
-
-\learnsetimage{{1/--/grass/absorb, 2/--/normal/disable, 3/--/ghost/confuse ray, 4/8/ghost/night shade, 5/12/psychic/confusion, 6/16/ghost/lick, 7/21/normal/glare, 8/28/psychic/psybeam, 9/34/normal/substitute, 10/43/psychic/hypnosis, 11/48/ghost/shadow ball, 12/58/psychic/dream eater}}
-
-
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %\input{pokedex_test}
+%\end{document}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newtcolorbox{TypeBox}[1]{colback=#1!15!white, colframe=#1, halign=flush center, boxrule=2pt}
+
+\pkmncard{Bulbasaur}{grass}{poison}{1}{{1/--/normal/tackle, 2/--/normal/growl, 3/7/grass/leech seed, 4/12/grass/vine whip, 5/17/poison/poisonpowder, 6/22/normal/wrap, 7/27/grass/razor leaf, 8/32/bug/leech life, 9/37/normal/growth, 10/42/grass/sleep powder, 11/47/grass/solarbeam}}{\statimage{45}{49}{49}{45}{65}{253}}{\drawmap{{0/colorgift/gift}}{{colorCeruleanCity/colorgift}}}{11}
+\pkmncard{Ivysaur}{grass}{poison}{2}{{1/--/normal/tackle, 2/--/normal/growl, 3/7/grass/leech seed, 4/12/grass/vine whip, 5/17/poison/poisonpowder, 6/23/normal/wrap, 7/29/grass/razor leaf, 8/35/bug/leech life, 9/40/normal/growth, 10/45/grass/sleep powder, 11/50/grass/solarbeam}}{\statimage{60}{62}{63}{60}{80}{325}}{\unavailablemap}{11}
+\pkmncard{Venusaur}{grass}{poison}{3}{{1/--/normal/tackle, 2/--/normal/growl, 3/7/grass/leech seed, 4/12/grass/vine whip, 5/17/poison/poisonpowder, 6/23/normal/wrap, 7/29/grass/razor leaf, 8/35/bug/leech life, 9/41/normal/growth, 10/47/grass/sleep powder, 11/53/grass/solarbeam}}{\statimage{80}{82}{83}{80}{100}{425}}{\unavailablemap}{11}
+\pkmncard{Charmander}{fire}{fire}{4}{{1/--/normal/scratch, 2/--/normal/leer, 3/7/fire/ember, 4/12/normal/smokescreen, 5/17/fighting/seismic toss, 6/22/fire/fire spin, 7/27/normal/slash, 8/32/fire/flamethrower, 9/37/flying/wing attack, 10/42/dragon/dragon claw, 11/47/fire/fire blast}}{\statimage{39}{52}{43}{65}{50}{249}}{\drawmap{{0/colorgift/gift}}{{colorRoute24/colorgift}}}{11}
+\pkmncard{Charmeleon}{fire}{fire}{5}{{1/--/normal/scratch, 2/--/normal/leer, 3/7/fire/ember, 4/12/normal/smokescreen, 5/17/fighting/seismic toss, 6/23/fire/fire spin, 7/29/normal/slash, 8/35/fire/flamethrower, 9/40/flying/wing attack, 10/45/dragon/dragon claw, 11/50/fire/fire blast}}{\statimage{58}{64}{58}{80}{65}{325}}{\unavailablemap}{11}
+\pkmncard{Charizard}{fire}{flying}{6}{{1/--/normal/scratch, 2/--/normal/leer, 3/7/fire/ember, 4/12/normal/smokescreen, 5/17/fighting/seismic toss, 6/23/fire/fire spin, 7/29/normal/slash, 8/35/fire/flamethrower, 9/41/flying/wing attack, 10/47/dragon/dragon claw, 11/53/fire/fire blast}}{\statimage{78}{84}{78}{100}{85}{425}}{\unavailablemap}{11}
+\pkmncard{Squirtle}{water}{water}{7}{{1/--/normal/tackle, 2/--/normal/tail whip, 3/7/water/water gun, 4/12/ice/haze, 5/17/normal/bite, 6/22/water/bubblebeam, 7/27/water/withdraw, 8/32/ice/aurora beam, 9/37/poison/toxic, 10/42/normal/skull bash, 11/47/water/hydro pump}}{\statimage{44}{48}{65}{43}{50}{250}}{\drawmap{{0/colorgift/gift}}{{colorVermilionCity/colorgift}}}{11}
+\pkmncard{Wartortle}{water}{water}{8}{{1/--/normal/tackle, 2/--/normal/tail whip, 3/7/water/water gun, 4/12/ice/haze, 5/17/normal/bite, 6/23/water/bubblebeam, 7/29/water/withdraw, 8/35/ice/aurora beam, 9/40/poison/toxic, 10/45/normal/skull bash, 11/50/water/hydro pump}}{\statimage{59}{63}{80}{58}{65}{325}}{\unavailablemap}{11}
+\pkmncard{Blastoise}{water}{water}{9}{{1/--/normal/tackle, 2/--/normal/tail whip, 3/7/water/water gun, 4/12/ice/haze, 5/17/normal/bite, 6/23/water/bubblebeam, 7/29/water/withdraw, 8/35/ice/aurora beam, 9/41/poison/toxic, 10/47/normal/skull bash, 11/53/water/hydro pump}}{\statimage{79}{83}{100}{78}{85}{425}}{\unavailablemap}{11}
 
 \end{document}
