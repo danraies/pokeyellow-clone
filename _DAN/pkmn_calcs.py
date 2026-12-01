@@ -71,8 +71,8 @@ for pkmn in pkmn_data.keys():
         if not loc in default_location_colors.keys():
             default_location_colors[loc] = "White"
 
-def create_learnset_string(count, level, type, name):
-    return f"{count}/{level}/{type.lower()}/{name.lower()}"
+def create_learnset_string(level, type, name):
+    return f"{level}/{type.lower()}/{name.lower()}"
 def create_color_command(loc, color):
     return f"\\colorlet{{color{loc}}}{{{color}}}"
 
@@ -84,13 +84,10 @@ for pkmn, this_data in pkmn_data.items():
         "Types": this_data["Types"],
     }
     learnset_strings = []
-    count = 1
     for move in this_data["Starting Moves"]:
-        learnset_strings.append(create_learnset_string(count, "--", move_data[move]['Type'], move_data[move]['Name']))
-        count += 1
+        learnset_strings.append(create_learnset_string("--", move_data[move]['Type'], move_data[move]['Name']))
     for level, move in this_data["Level-Up Moves"]:
-        learnset_strings.append(create_learnset_string(count, level, move_data[move]['Type'], move_data[move]['Name']))
-        count += 1
+        learnset_strings.append(create_learnset_string(level, move_data[move]['Type'], move_data[move]['Name']))
     if len(learnset_strings) > 0:
         pokedex_entry_data[pkmn]["Learnset Image"] = "{" + ", ".join(learnset_strings) + "}"
         pokedex_entry_data[pkmn]["Total Moves"] = len(learnset_strings)
@@ -103,9 +100,20 @@ for pkmn, this_data in pkmn_data.items():
     this_pkmn_stats = [this_data["Stats"]["HP"], this_data["Stats"]["Atk"], this_data["Stats"]["Def"], this_data["Stats"]["Spd"], this_data["Stats"]["Spc"], this_data["Stats"]["BST"]]
     this_pkmn_stat_strings = [str(s) for s in this_pkmn_stats]
     pokedex_entry_data[pkmn]["Stat Image"] = "\\statimage{" + '}{'.join(this_pkmn_stat_strings) + "}"
+    evo_data = []
+    for evo_method, evo_param, evo_pkmn in this_data["Evolutions"]:
+        if evo_method == "LEVEL":
+            evo_data.append(f"{pkmn_data[evo_pkmn]["Pokedex Number"]}/{evo_pkmn}/level {evo_param}")
+        elif evo_method == "STONE":
+            evo_data.append(f"{pkmn_data[evo_pkmn]["Pokedex Number"]}/{evo_pkmn}/{evo_param.replace("_", " ").lower()}")
+        else:
+            print(f"[INVALID EVOLUTION] {pkmn}")
+    if len(evo_data) > 0:
+        pokedex_entry_data[pkmn]["Evo Command"] = "\\evoimg{{" + ", ".join(evo_data) + "}}"
+    else:
+        pokedex_entry_data[pkmn]["Evo Command"] = "\\noevoimg"
     this_location_colors = {}
     key_data = set()
-    key_data_counter = 0
     found_colors = set()
     if len(this_data["Map Color Data"]) == 0:
         pokedex_entry_data[pkmn]["Map Data"] = "\\unavailablemap"
@@ -115,12 +123,13 @@ for pkmn, this_data in pkmn_data.items():
         text = color_data[1]
         this_location_colors[loc] = color
         if color != "White" and not color in found_colors:
-            key_data.add(f"{key_data_counter}/{color}/{text}")
+            key_data.add(f"{color}/{text}")
             found_colors.add(color)
-            key_data_counter += 1
     all_map_colors = "{" + ', '.join([f"color{loc}/{color}" for loc, color in this_location_colors.items()]) + "}"
     all_key_colors = "{" + ', '.join(list(key_data)) + "}"
     pokedex_entry_data[pkmn]["Map Data"] = f"\\drawmap{{{all_key_colors}}}{{{all_map_colors}}}"
+    # print(pkmn)
+    # print(pokedex_entry_data[pkmn]["Evo Command"])
 
 pokedex_entry_data_sorted = dict(sorted(pokedex_entry_data.items(), key=lambda item: item[1]["NUM"]))
 
@@ -134,9 +143,10 @@ for pkmn, this_data in pokedex_entry_data_sorted.items():
         this_data['Learnset Image'],
         this_data['Stat Image'],
         this_data['Map Data'],
-        str(this_data['Total Moves']),
+        this_data['Evo Command'],
     ]
     list_of_latex_lines.append("\\pkmncard{" + "}{".join(list_of_args) + "}")
+    list_of_latex_lines.append("")
     
 fpath_pkmn_data_json = os.path.join(root, "_DAN/pokedex_test.tex")
 if os.path.exists(fpath_pkmn_data_json):

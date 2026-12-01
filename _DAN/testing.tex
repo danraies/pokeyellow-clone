@@ -29,6 +29,8 @@
 \usepackage{tcolorbox}
 \tcbuselibrary{skins}
 
+\usepackage{etoolbox}
+
 \graphicspath{{SPRITES/}{ART/}}
 
 %%% Fixed Colors
@@ -89,16 +91,35 @@
 % Used in the map
 \def\mapscale{0.5}
 \pgfmathsetlengthmacro{\rc}{2pt * \mapscale}
-\pgfmathsetlengthmacro{\ms}{0.5cm * \mapscale}
+\pgfmathsetlengthmacro{\ms}{0.7cm * \mapscale}
 \pgfmathsetlengthmacro{\dd}{\ms / 2}
 \pgfmathsetlengthmacro{\sq}{\dd * 1.25}
-\pgfmathsetlengthmacro{\cir}{0.4 * \sq / \mapscale}
+\pgfmathsetlengthmacro{\cir}{0.5 * \sq / \mapscale}
+\pgfmathsetlengthmacro{\mapmidX}{((-1cm - \sq) + (4.5cm + \sq)) / 2}
+\pgfmathsetlengthmacro{\mapmidY}{((-2.25cm - \ms / 2) + (3.25cm + \dd / 2)) / 2}
 
 % used in the cards
 \def\maxnumberofmoves{12}
 \def\imagewidth{3cm}
 
+% used in the evolution image
+\def\evolistinnersep{3pt}
+
 %%% Helper functions
+
+% Checks if two colors are equal
+\makeatletter
+\newcommand\ifcolorsequalthenelse[4]{%
+    \extractcolorspec{#1}{\@spec@A}
+    \extractcolorspec{#2}{\@spec@B}
+    \ifdefequal{\@spec@A}{\@spec@B}%
+    {%
+        #3%
+    }{%
+        #4%
+    }
+}
+\makeatother
 
 \newcommand{\densityfunction}[2]{%
 \draw[#1!50!Black, fill=#1!50!White, ultra thin] plot[yshift={-\count cm}] file {#2.table};
@@ -114,7 +135,7 @@
 }
 
 % This is the tcolorbox definition that gets used in each card.
-\newtcolorbox{PKMNCard}[3]{%
+\newtcolorbox{PKMNCard}[4]{%
   enhanced,
   left=3pt,
   right=3pt,
@@ -127,7 +148,7 @@
   fonttitle=\scshape,
   before skip=2em,
   title={\smash{\raisebox{-2pt}{\includegraphics[height=1.2cm, cframe=Black 1.5pt]{#3}}}%
-  	\hspace{1em}\Huge #1\phantom{('qQ)}},
+  	\hspace{1em}\Huge #1\phantom{('qQ)}\hfill\##4},
 }
 
 %%% Main graphical macros
@@ -178,8 +199,8 @@
 \draw ({\learnsettabletypewidth}, 0) rectangle ({\learnsettabletypewidth}, 1);
 \draw ({-\learnsettablelevelwidth / 2}, 0.5) node{\textbf{\textsc{Level}}};
 \draw ({\learnsettabletypewidth / 2}, 0.5) node{\textbf{\textsc{Type}}};
-\draw ({\learnsettabletypewidth + \learnsettablemovewidth / 2}, 0.5) node{\textbf{\textsc{Move}}};
-\foreach \count / \level / \type / \move in #1
+\draw ({\learnsettabletypewidth + \learnsettablemovewidth / 2}, 0.5) node{\textbf{\textsc{Learned Move}}};
+\foreach \level / \type / \move [count=\count] in #1
 {
 \draw ({-\learnsettablelevelwidth}, {-\count + 1}) -- ({\learnsettabletypewidth + \learnsettablemovewidth}, {-\count + 1});
 \fill[color\type] (0, {-\count}) rectangle ({\learnsettabletypewidth}, {-\count + 1});
@@ -252,6 +273,8 @@
 \newcommand{\tikzmaplines}{%
 \tiny
 
+%\draw ({-1cm - \sq}, {-2.25cm - \ms / 2}) rectangle ({4.5cm + \sq}, {3.25cm + \dd / 2});
+
 \coordinate (nViridianCity) at (0, 0);
 \coordinate (nPalletTown) at (0, -1cm);
 \coordinate (nPewterCity) at (0, 2cm);
@@ -323,15 +346,46 @@
 \node[fill=colorCeruleanCave, draw, rectangle, minimum size=\sq] at ($ (nCeruleanCity) + ({-\ms / \mapscale / 2}, {\ms / \mapscale / 2}) $) {};
 \node[fill=colorSafariZone, draw, rectangle, minimum size=\sq] at ($ (nFuchsiaCity) + (0, {\ms / \mapscale / 2}) $) {};
 
+\ifcolorsequalthenelse{colorRoute2TradeHouse}{White}{}{%
 \draw[fill=colorRoute2TradeHouse] ($ (nViridianCity)!0.55!(nPewterCity) + ({\dd / \mapscale / 2}, 0) $) circle(\cir);
-\draw[fill=colorRoute5UndergroundPath] ($ (nSaffronCity) + ({\dd / \mapscale / 2}, {\ms / \mapscale}) $) circle(\cir);
-\draw[fill=colorRoute11Gate] ($ (nEndRoute11) + ({-\dd / \mapscale / 2}, 0) $) circle(\cir);
-\draw[fill=colorRoute16Gate] ($ (nEndRoute16) + ({\dd / \mapscale / 2}, 0) $) circle(\cir);
-\draw[fill=colorRoute18Gate] ($ (nEndRoute18) + ({\dd / \mapscale / 2}, 0) $) circle(\cir);
-
-\draw[White, fill=White] ({2.5cm}, {-2cm - 2 * 3.5 * \cir}) circle(\cir);
-\node[right] at ({2.5cm + \cir}, {-2cm - 2 * 3.5 * \cir}) {\scriptsize{\textsc{\phantom{xxx}}}};
 }
+\ifcolorsequalthenelse{colorRoute5UndergroundPath}{White}{}{%
+\draw[fill=colorRoute5UndergroundPath] ($ (nSaffronCity) + ({\dd / \mapscale / 2}, {\ms / \mapscale}) $) circle(\cir);
+}
+\ifcolorsequalthenelse{colorRoute11Gate}{White}{}{%
+\draw[fill=colorRoute11Gate] ($ (nEndRoute11) + ({-\dd / \mapscale / 2}, 0) $) circle(\cir);
+}
+\ifcolorsequalthenelse{colorRoute16Gate}{White}{}{%
+\draw[fill=colorRoute16Gate] ($ (nEndRoute16) + ({\dd / \mapscale / 2}, 0) $) circle(\cir);
+}
+\ifcolorsequalthenelse{colorRoute18Gate}{White}{}{%
+\draw[fill=colorRoute18Gate] ($ (nEndRoute18) + ({\dd / \mapscale / 2}, 0) $) circle(\cir);
+}
+
+%\node[right] at ({4.5cm + \sq + 4.5 * \cir}, {\mapmidY}) {\phantom{\scriptsize{\textsc{MULTIPLE}}}};
+%\node[right] at ({4.5cm + \sq + 4.5 * \cir}, {\mapmidY}) {\phantom{\scriptsize{\textsc{PURCHASE}}}};
+%\node[left] at ({-1cm - \sq - 4.5 * \cir}, {\mapmidY}) {\phantom{\scriptsize{\textsc{MULTIPLE}}}};
+%\node[left] at ({-1cm - \sq - 4.5 * \cir}, {\mapmidY}) {\phantom{\scriptsize{\textsc{PURCHASE}}}};
+}
+
+%% This is here to draw a map that shows availability
+%\newcommand{\drawmap}[2]{
+%\begin{tikzpicture}[scale=\mapscale]
+%\resetmapcolors
+%\foreach \thecolorkey / \thecolor in #2
+%{
+%\xglobal\colorlet{\thecolorkey}{\thecolor}
+%}
+%
+%\tikzmaplines
+%
+%\foreach \keycount / \keycolor / \keytext in #1
+%{
+%\draw[\keycolor, fill=\keycolor] ({2.5cm}, {-2cm - \keycount * 3.5 * \cir}) circle(\cir);
+%\node[right] at ({2.5cm + \cir}, {-2cm - \keycount * 3.5 * \cir}) {\scriptsize{\textsc{\keytext}}};
+%}
+%\end{tikzpicture}
+%}
 
 % This is here to draw a map that shows availability
 \newcommand{\drawmap}[2]{
@@ -344,11 +398,12 @@
 
 \tikzmaplines
 
-\foreach \keycount / \keycolor / \keytext in #1
+\foreach \keycolor / \keytext [count=\keycount] in #1
 {
-\draw[\keycolor, fill=\keycolor] ({2.5cm}, {-2cm - \keycount * 3.5 * \cir}) circle(\cir);
-\node[right] at ({2.5cm + \cir}, {-2cm - \keycount * 3.5 * \cir}) {\scriptsize{\textsc{\keytext}}};
+\draw[\keycolor, fill=\keycolor] ({4.5cm + \sq + 4 * \cir}, {\mapmidY + (3 - \keycount) * 3.5 * \cir}) circle(\cir);
+\node[right] at ({4.5cm + \sq + 4.5 * \cir}, {\mapmidY + (3 - \keycount) * 3.5 * \cir}) {\scriptsize{\textsc{\keytext}}};
 }
+\node[rotate=90] at ({-1cm - \sq - 5 * \cir}, \mapmidY) {\underline{\small{\textsc{Locations}}}};
 \end{tikzpicture}
 }
 
@@ -358,7 +413,38 @@
 \resetmapcolors
 \tikzmaplines
 
-\node[fill=White, draw, thick, rectangle, inner sep = 0.5pt] at (1.75cm, 0.5cm) {\normalsize{\textsc{\begin{tabular}{c} only \\ available \\ through \\ evolution \end{tabular}}}};
+\node[fill=White, draw, thick, rectangle, inner sep = 0.5pt] at (\mapmidX, \mapmidY) {\normalsize{\textsc{\begin{tabular}{c} only \\ available \\ through \\ evolution \end{tabular}}}};
+\node[rotate=90] at ({-1cm - \sq - 5 * \cir}, \mapmidY) {\phantom{\underline{\small{\textsc{Locations}}}}};
+\end{tikzpicture}
+}
+
+\newcommand{\evolist}[1]{%
+\begin{tikzpicture}
+\def\evoscalingfactorY{1.6}
+\pgfmathsetlengthmacro{\evoimgsize}{1cm * \yscale * \evoscalingfactorY * 0.7}
+\foreach \dex / \name / \method [count=\count] in #1
+{
+\draw ({-\evoimgsize - 2 * \evolistinnersep}, {-1cm * \evoscalingfactorY * \yscale}) -- ({2.6cm}, {-1cm * \evoscalingfactorY * \yscale});
+\node[right] at (0, {-1cm * \evoscalingfactorY * (\count + 0.3) * \yscale}) {\small{\textsc{\name}}};
+\node[right] at (0, {-1cm * \evoscalingfactorY * (\count + 0.7) * \yscale}) {\small{\textsc{\method}}};
+\node[left, inner sep=\evolistinnersep] at (0, {-1cm * \evoscalingfactorY * (\count + 0.5) * \yscale}) {\includegraphics[height=\evoimgsize, width=\evoimgsize]{ART\dex .png}};
+\draw ({-\evoimgsize - 2 * \evolistinnersep}, {-1cm * \evoscalingfactorY * (\count) * \yscale}) -- ({-\evoimgsize - 2 * \evolistinnersep}, {-1cm * \evoscalingfactorY * (\count + 1) * \yscale}) -- ({2.6cm}, {-1cm * \evoscalingfactorY * (\count + 1) * \yscale}) -- ({2.6cm}, {-1cm * \evoscalingfactorY * (\count) * \yscale});
+}
+\end{tikzpicture}
+}%{1/5/jolteon/thunder stone, 2/6/vaporeon/water stone, 3/7/flareon/fire stone}
+
+\newtcolorbox{TypeBox}[1]{colback=#1!15!white, colframe=#1, halign=flush center, boxrule=2pt, width=\imagewidth, fontupper=\scshape}
+\newcommand{\typebox}[1]{\begin{TypeBox}{color#1}#1\end{TypeBox}}
+
+\newcommand{\evoimg}[1]{%
+\begin{tikzpicture}
+\node[above, inner sep=0] at (0, 0) {\textsc{evolves into\ldots}};
+\node[below] at (0, 0) {\evolist{#1}};
+\end{tikzpicture}
+}
+\newcommand{\noevoimg}{%
+\begin{tikzpicture}
+\node[draw, rectangle] at (0, 0) {\normalsize{\textsc{\begin{tabular}{c} no known \\ evolution \end{tabular}}}};
 \end{tikzpicture}
 }
 
@@ -371,22 +457,36 @@
 %#5: learnset data
 %#6: stats command
 %#7: map command
-%#8: number of learnset moves
+%#8: Evo info {5/jolteon/thunder stone, 6/vaporeon/water stone, 7/flareon/fire stone}
 \colorlet{thispkmncolor}{color#2!50!color#3}
-\begin{PKMNCard}{#1}{thispkmncolor}{SPRITE#4.png}
+\begin{PKMNCard}{#1}{thispkmncolor}{SPRITE#4.png}{#4}
 \begin{tikzpicture}
 \pgfmathsetlengthmacro{\bbheight}{1cm * (\maxnumberofmoves + 1) * \yscale}
 \useasboundingbox (0,0) rectangle (\linewidth, {-\bbheight});
 \pgfmathsetlengthmacro{\learnsetX}{\linewidth - (\learnsettablelevelwidth + \learnsettabletypewidth + \learnsettablemovewidth) / 2}
-\pgfmathsetlengthmacro{\learnsetY}{-1 * 1cm * (#8 + 1) * \yscale / 2}
+%\pgfmathsetlengthmacro{\learnsetY}{-1 * 1cm * (#8 + 1) * \yscale / 2}
+\pgfmathsetlengthmacro{\learnsetY}{-\bbheight / 2}
 \pgfmathsetlengthmacro{\statsX}{(\statlabelwidth + 1cm * \xscale) / 2}
-\pgfmathsetlengthmacro{\statsandmapY}{-\bbheight + (1cm * 6 * \yscale / 2)}
+\pgfmathsetlengthmacro{\statsY}{-\bbheight + (1cm * 6 * \yscale / 2)}
 \pgfmathsetlengthmacro{\mapX}{((\statlabelwidth + 1cm * \xscale) + (\linewidth - (\learnsettablelevelwidth + \learnsettabletypewidth + \learnsettablemovewidth))) / 2}
+\pgfmathsetlengthmacro{\mapY}{\statsY}
+\pgfmathsetlengthmacro{\imageY}{(-\bbheight + (1cm * 6 * \yscale)) / 2}
+\pgfmathsetlengthmacro{\imageX}{\statsX / 2}
+\pgfmathsetlengthmacro{\typeX}{\statsX * 3 / 2}
+\pgfmathsetlengthmacro{\evoX}{\mapX}
+\pgfmathsetlengthmacro{\evoY}{\imageY}
 
-\node at ({\imagewidth / 2}, {-\imagewidth / 2}) {\includegraphics[height=\imagewidth, width=\imagewidth]{ART#4.png}};
+\ifstrequal{#2}{#3}{%
+\node at (\typeX, \imageY) {\typebox{#2}};
+}{%
+\node at (\typeX, {2 * \imageY / 3}) {\typebox{#2}};
+\node at (\typeX, {4 * \imageY / 3}) {\typebox{#3}};
+}
+\node at (\evoX, \evoY) {#8};
+\node at (\imageX, \imageY) {\includegraphics[height=\imagewidth, width=\imagewidth]{ART#4.png}};
 \node at (\learnsetX, \learnsetY) {\learnsetimage{#5}};
-\node at (\statsX, \statsandmapY) {#6};
-\node at (\mapX, \statsandmapY) {#7};
+\node at (\statsX, \statsY) {#6};
+\node at (\mapX, \mapY) {#7};
 \end{tikzpicture}
 \end{PKMNCard}
 }
@@ -394,20 +494,8 @@
 \begin{document}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%\input{pokedex_test}
-%\end{document}
+\input{pokedex_test}
+\end{document}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\newtcolorbox{TypeBox}[1]{colback=#1!15!white, colframe=#1, halign=flush center, boxrule=2pt}
-
-\pkmncard{Bulbasaur}{grass}{poison}{1}{{1/--/normal/tackle, 2/--/normal/growl, 3/7/grass/leech seed, 4/12/grass/vine whip, 5/17/poison/poisonpowder, 6/22/normal/wrap, 7/27/grass/razor leaf, 8/32/bug/leech life, 9/37/normal/growth, 10/42/grass/sleep powder, 11/47/grass/solarbeam}}{\statimage{45}{49}{49}{45}{65}{253}}{\drawmap{{0/colorgift/gift}}{{colorCeruleanCity/colorgift}}}{11}
-\pkmncard{Ivysaur}{grass}{poison}{2}{{1/--/normal/tackle, 2/--/normal/growl, 3/7/grass/leech seed, 4/12/grass/vine whip, 5/17/poison/poisonpowder, 6/23/normal/wrap, 7/29/grass/razor leaf, 8/35/bug/leech life, 9/40/normal/growth, 10/45/grass/sleep powder, 11/50/grass/solarbeam}}{\statimage{60}{62}{63}{60}{80}{325}}{\unavailablemap}{11}
-\pkmncard{Venusaur}{grass}{poison}{3}{{1/--/normal/tackle, 2/--/normal/growl, 3/7/grass/leech seed, 4/12/grass/vine whip, 5/17/poison/poisonpowder, 6/23/normal/wrap, 7/29/grass/razor leaf, 8/35/bug/leech life, 9/41/normal/growth, 10/47/grass/sleep powder, 11/53/grass/solarbeam}}{\statimage{80}{82}{83}{80}{100}{425}}{\unavailablemap}{11}
-\pkmncard{Charmander}{fire}{fire}{4}{{1/--/normal/scratch, 2/--/normal/leer, 3/7/fire/ember, 4/12/normal/smokescreen, 5/17/fighting/seismic toss, 6/22/fire/fire spin, 7/27/normal/slash, 8/32/fire/flamethrower, 9/37/flying/wing attack, 10/42/dragon/dragon claw, 11/47/fire/fire blast}}{\statimage{39}{52}{43}{65}{50}{249}}{\drawmap{{0/colorgift/gift}}{{colorRoute24/colorgift}}}{11}
-\pkmncard{Charmeleon}{fire}{fire}{5}{{1/--/normal/scratch, 2/--/normal/leer, 3/7/fire/ember, 4/12/normal/smokescreen, 5/17/fighting/seismic toss, 6/23/fire/fire spin, 7/29/normal/slash, 8/35/fire/flamethrower, 9/40/flying/wing attack, 10/45/dragon/dragon claw, 11/50/fire/fire blast}}{\statimage{58}{64}{58}{80}{65}{325}}{\unavailablemap}{11}
-\pkmncard{Charizard}{fire}{flying}{6}{{1/--/normal/scratch, 2/--/normal/leer, 3/7/fire/ember, 4/12/normal/smokescreen, 5/17/fighting/seismic toss, 6/23/fire/fire spin, 7/29/normal/slash, 8/35/fire/flamethrower, 9/41/flying/wing attack, 10/47/dragon/dragon claw, 11/53/fire/fire blast}}{\statimage{78}{84}{78}{100}{85}{425}}{\unavailablemap}{11}
-\pkmncard{Squirtle}{water}{water}{7}{{1/--/normal/tackle, 2/--/normal/tail whip, 3/7/water/water gun, 4/12/ice/haze, 5/17/normal/bite, 6/22/water/bubblebeam, 7/27/water/withdraw, 8/32/ice/aurora beam, 9/37/poison/toxic, 10/42/normal/skull bash, 11/47/water/hydro pump}}{\statimage{44}{48}{65}{43}{50}{250}}{\drawmap{{0/colorgift/gift}}{{colorVermilionCity/colorgift}}}{11}
-\pkmncard{Wartortle}{water}{water}{8}{{1/--/normal/tackle, 2/--/normal/tail whip, 3/7/water/water gun, 4/12/ice/haze, 5/17/normal/bite, 6/23/water/bubblebeam, 7/29/water/withdraw, 8/35/ice/aurora beam, 9/40/poison/toxic, 10/45/normal/skull bash, 11/50/water/hydro pump}}{\statimage{59}{63}{80}{58}{65}{325}}{\unavailablemap}{11}
-\pkmncard{Blastoise}{water}{water}{9}{{1/--/normal/tackle, 2/--/normal/tail whip, 3/7/water/water gun, 4/12/ice/haze, 5/17/normal/bite, 6/23/water/bubblebeam, 7/29/water/withdraw, 8/35/ice/aurora beam, 9/41/poison/toxic, 10/47/normal/skull bash, 11/53/water/hydro pump}}{\statimage{79}{83}{100}{78}{85}{425}}{\unavailablemap}{11}
 
 \end{document}
