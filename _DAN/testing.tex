@@ -20,6 +20,7 @@
 \usetikzlibrary{arrows.meta}
 \usetikzlibrary{calc}
 \usetikzlibrary{backgrounds}
+\usetikzlibrary{fadings}
 \usepackage[svgnames]{xcolor}
 
 \usepackage{contour}
@@ -93,8 +94,8 @@
 \pgfmathsetlengthmacro{\rc}{2pt * \mapscale}
 \pgfmathsetlengthmacro{\ms}{0.7cm * \mapscale}
 \pgfmathsetlengthmacro{\dd}{\ms / 2}
-\pgfmathsetlengthmacro{\sq}{\dd * 1.25}
-\pgfmathsetlengthmacro{\cir}{0.5 * \sq / \mapscale}
+\pgfmathsetlengthmacro{\sq}{\dd * 1}
+\pgfmathsetlengthmacro{\cir}{0.6 * \sq / \mapscale}
 \pgfmathsetlengthmacro{\mapmidX}{((-1cm - \sq) + (4.5cm + \sq)) / 2}
 \pgfmathsetlengthmacro{\mapmidY}{((-2.25cm - \ms / 2) + (3.25cm + \dd / 2)) / 2}
 
@@ -107,7 +108,7 @@
 
 %%% Helper functions
 
-% Checks if two colors are equal
+% Checks if two colors are equal.
 \makeatletter
 \newcommand\ifcolorsequalthenelse[4]{%
     \extractcolorspec{#1}{\@spec@A}
@@ -121,6 +122,15 @@
 }
 \makeatother
 
+% assigns the x and y coordinate of a point in tikz to #2 and #3
+\makeatletter
+\newcommand{\gettikzxy}[3]{%
+\tikz@scan@one@point\pgfutil@firstofone#1\relax
+\edef#2{\the\pgf@x}%
+\edef#3{\the\pgf@y}%
+}
+\makeatother
+
 \newcommand{\densityfunction}[2]{%
 \draw[#1!50!Black, fill=#1!50!White, ultra thin] plot[yshift={-\count cm}] file {#2.table};
 }
@@ -128,8 +138,12 @@
 \draw (0, {-#1 + 0.5}) node[left, inner sep=2pt] {\textsc{#2}};
 }
 \newcommand{\statdecorators}[4]{%
-\draw[#4!50!Black, thick] ({#2 / #3}, {-#1 + 1}) -- ({#2 / #3}, {-#1});
+\ifnumcomp{#2}{>}{#3}{%
+\draw[fill=#4, fill opacity=0.6] (0, {-\count}) rectangle (1, {-\count + 1});
+\filldraw[red, fill=red, path fading=west] (0.8, {-\count}) rectangle (1, {-\count + 1});
+}{%
 \draw[fill=#4, fill opacity=0.6] (0, {-\count}) rectangle ({#2 / #3}, {-\count + 1});
+}
 \draw (0, {-#1 + 0.5}) node[right] {\contour{White}{\texttt{#2}}};
 \draw[ultra thin] (0, {-#1})--(1, {-#1});
 }
@@ -267,20 +281,46 @@
 \xglobal\colorlet{colorRoute25}{White}
 }
 
+% This is pretty garbage but it works
+\newcommand{\drawrectpath}[3]{
+% This will ONLY work if the points are vertical or horizontal
+\gettikzxy{(#2)}{\px}{\py}
+\gettikzxy{(#3)}{\qx}{\qy}
+\ifdimcomp{\qx}{=}{\px}{
+% vertical case
+\ifdimcomp{\qy}{>}{\py}{
+% vertical with #3 "above" #2
+\draw[thin, fill=#1] ($ (#2) + ({-\dd}, {-\dd}) $) rectangle ($ (#3) + ({\dd}, {\dd}) $);
+}{
+% vertical with #2 "above" #3
+\draw[thin, fill=#1] ($ (#3) + ({-\dd}, {-\dd}) $) rectangle ($ (#2) + ({\dd}, {\dd}) $);
+}
+}{
+% horizontal case
+\ifdimcomp{\qx}{>}{\px}{
+% horizontal case with #3 "right" of #2
+\draw[thin, fill=#1] ($ (#2) + ({-\dd}, {-\dd}) $) rectangle ($ (#3) + ({\dd}, {\dd}) $);
+}{
+% horizontal case with #2 "right" of #3
+\draw[thin, fill=#1] ($ (#3) + ({-\dd}, {-\dd}) $) rectangle ($ (#2) + ({\dd}, {\dd}) $);
+}
+}
+}
+
 % This is a helper function used to make the maps.
 % It is a series of lines to be used in a tikzpicture.
 % There are two map functions that use it.
 \newcommand{\tikzmaplines}{%
 \tiny
 
-%\draw ({-1cm - \sq}, {-2.25cm - \ms / 2}) rectangle ({4.5cm + \sq}, {3.25cm + \dd / 2});
-
 \coordinate (nViridianCity) at (0, 0);
 \coordinate (nPalletTown) at (0, -1cm);
 \coordinate (nPewterCity) at (0, 2cm);
+\coordinate (nRoute3stop1) at (0.8125cm, 2cm);
+\coordinate (nRoute3stop2) at (0.8125cm, 2.5cm);
+\coordinate (nMountMoon) at (1.625cm, 2.5cm);
 \coordinate (nCeruleanCity) at (3cm, 2.5cm);
 \coordinate (nIndigoPlateau) at (-1cm, 3cm);
-\coordinate (nMountMoon) at (1.5cm, 2.5cm);
 \coordinate (nLavenderTown) at (4.5cm, 1.1cm);
 \coordinate (nSaffronCity) at (3cm, 1.1cm);
 \coordinate (nCeladonCity) at (2cm, 1.1cm);
@@ -297,33 +337,33 @@
 \coordinate (nEndRoute19) at (2cm, -2.25cm);
 \coordinate (nEndRoute22) at (-1cm, 0);
 \coordinate (nEndRoute24) at (3cm, 3.25cm);
+\coordinate (nEndRoute25) at (4.25cm, 3.25cm);
 
-\draw[double distance=\dd, double=colorRoute1] (nPalletTown) -- (nViridianCity);
-\draw[double distance=\dd, double=colorRoute2] (nViridianCity) -- (nPewterCity);
-\draw[double distance=\dd, double=colorRoute4] (nMountMoon) -- (nCeruleanCity);
-\draw[double distance=\dd, double=colorRoute3, line cap=rect] (nPewterCity) -- ++(1cm, 0cm) -- ++(0cm, 0.5cm) -- (nMountMoon);
-\draw[double distance=\dd] (nViridianCity) -- (nEndRoute22) -- (nIndigoPlateau);
-\draw[double distance=\dd, double=colorRoute23, cap=rect] (nEndRoute22) -- (nIndigoPlateau);
-\draw[double distance=\dd, double=colorRoute22, cap=rect] (nViridianCity) -- (nEndRoute22);
-\draw[double distance=\dd, double=colorRoute25, cap=rect] (nEndRoute24) -- ++(1.25cm, 0cm);
-\draw[double distance=\dd, double=colorRoute24, cap=rect] (nCeruleanCity) -- (nEndRoute24);
-\draw[double distance=\dd, double=colorRoute9, cap=rect] (nCeruleanCity) -- (nEndRoute9);
-\draw[double distance=\dd, double=colorRoute10, cap=rect] (nEndRoute9) -- (nLavenderTown);
-\draw[double distance=\dd, double=colorRoute8, cap=rect] (nSaffronCity) -- (nLavenderTown);
-\draw[double distance=\dd, double=colorRoute5, cap=rect] (nSaffronCity) -- (nCeruleanCity);
-\draw[double distance=\dd, double=colorRoute7, cap=rect] (nSaffronCity) -- (nCeladonCity);
-\draw[double distance=\dd, double=colorRoute6, cap=rect] (nSaffronCity) -- (nVermilionCity);
-\draw[double distance=\dd, double=colorRoute11, cap=rect] (nVermilionCity) -- (nEndRoute11);
-\draw[double distance=\dd, double=colorRoute12, cap=rect] (nLavenderTown) -- (nEndRoute12);
-\draw[double distance=\dd, double=colorRoute15, cap=rect] (nEndRoute14) -- (nFuchsiaCity);
-\draw[double distance=\dd, double=colorRoute14, cap=rect] (nEndRoute13) -- (nEndRoute14);
-\draw[double distance=\dd, double=colorRoute13, cap=rect] (nEndRoute12) -- (nEndRoute13);
-\draw[double distance=\dd, double=colorRoute17, cap=rect] (nEndRoute18) -- (nEndRoute16);
-\draw[double distance=\dd, double=colorRoute16, cap=rect] (nCeladonCity) -- (nEndRoute16);
-\draw[double distance=\dd, double=colorRoute18, cap=rect] (nFuchsiaCity) -- (nEndRoute18);
-\draw[double distance=\dd, double=colorRoute21, cap=rect] (nPalletTown) -- (nCinnabarIsland);
-\draw[double distance=\dd, double=colorRoute19, cap=rect] (nCinnabarIsland) -- (nEndRoute19);
-\draw[double distance=\dd, double=colorRoute18, cap=rect] (nFuchsiaCity) -- (nEndRoute19);
+\drawrectpath{colorRoute1}{nPalletTown}{nViridianCity}
+\drawrectpath{colorRoute2}{nViridianCity}{nPewterCity}
+\drawrectpath{colorRoute4}{nMountMoon}{nCeruleanCity}
+\draw[fill=colorRoute3] ($ (nPewterCity) + (0, {-\dd}) $) -- ($ (nRoute3stop1) + ({\dd}, {-\dd}) $) -- ($ (nRoute3stop2) + ({\dd}, {-\dd}) $) -- ($ (nMountMoon) + (0, {-\dd}) $) -- ($ (nMountMoon) + (0, {\dd}) $) -- ($ (nRoute3stop2) + ({-\dd}, {\dd}) $) -- ($ (nRoute3stop1) + ({-\dd}, {\dd}) $) -- ($ (nPewterCity) + (0, {\dd}) $) -- cycle;
+\drawrectpath{colorRoute23}{nEndRoute22}{nIndigoPlateau}
+\drawrectpath{colorRoute22}{nViridianCity}{nEndRoute22}
+\drawrectpath{colorRoute25}{nEndRoute24}{nEndRoute25}
+\drawrectpath{colorRoute24}{nCeruleanCity}{nEndRoute24}
+\drawrectpath{colorRoute9}{nCeruleanCity}{nEndRoute9}
+\drawrectpath{colorRoute10}{nEndRoute9}{nLavenderTown}
+\drawrectpath{colorRoute8}{nSaffronCity}{nLavenderTown}
+\drawrectpath{colorRoute5}{nSaffronCity}{nCeruleanCity}
+\drawrectpath{colorRoute7}{nSaffronCity}{nCeladonCity}
+\drawrectpath{colorRoute6}{nSaffronCity}{nVermilionCity}
+\drawrectpath{colorRoute11}{nVermilionCity}{nEndRoute11}
+\drawrectpath{colorRoute12}{nLavenderTown}{nEndRoute12}
+\drawrectpath{colorRoute15}{nEndRoute14}{nFuchsiaCity}
+\drawrectpath{colorRoute14}{nEndRoute13}{nEndRoute14}
+\drawrectpath{colorRoute13}{nEndRoute12}{nEndRoute13}
+\drawrectpath{colorRoute17}{nEndRoute18}{nEndRoute16}
+\drawrectpath{colorRoute16}{nCeladonCity}{nEndRoute16}
+\drawrectpath{colorRoute18}{nFuchsiaCity}{nEndRoute18}
+\drawrectpath{colorRoute21}{nPalletTown}{nCinnabarIsland}
+\drawrectpath{colorRoute19}{nCinnabarIsland}{nEndRoute19}
+\drawrectpath{colorRoute18}{nFuchsiaCity}{nEndRoute19}
 
 \node[fill=colorIndigoPlateau, draw, rectangle, minimum size=\ms, rounded corners=\rc] at (nIndigoPlateau) {};
 \node[fill=colorViridianCity, draw, rectangle, minimum size=\ms, rounded corners=\rc] at (nViridianCity) {};
@@ -337,7 +377,7 @@
 \node[fill=colorFuchsiaCity, draw, rectangle, minimum size=\ms, rounded corners=\rc] at (nFuchsiaCity) {};
 \node[fill=colorCinnabarIsland, draw, rectangle, minimum size=\ms, rounded corners=\rc] at (nCinnabarIsland) {};
 \node[left, fill=colorViridianForest, draw, rectangle, minimum size=\sq] at ($ (nViridianCity)!0.45!(nPewterCity) $) {};
-\node[above, fill=colorMountMoon, draw, rectangle, minimum size=\sq] at ($ (nMountMoon) + (0.125cm, 0cm) $) {};
+\node[above, fill=colorMountMoon, draw, rectangle, minimum size=\sq] at (nMountMoon) {};
 \node[left, fill=colorVictoryRoad, draw, rectangle, minimum size=\sq] at ($ (nIndigoPlateau) + (0cm, -1cm) $) {};
 \node[right, fill=colorPowerPlant, draw, rectangle, minimum size=\sq] at ($ (nEndRoute9)!0.6!(nLavenderTown) $) {};
 \node[left, fill=colorRockTunnel, draw, rectangle, minimum size=\sq] at ($ (nEndRoute9)!0.3!(nLavenderTown) $) {};
@@ -362,10 +402,9 @@
 \draw[fill=colorRoute18Gate] ($ (nEndRoute18) + ({\dd / \mapscale / 2}, 0) $) circle(\cir);
 }
 
-%\node[right] at ({4.5cm + \sq + 4.5 * \cir}, {\mapmidY}) {\phantom{\scriptsize{\textsc{MULTIPLE}}}};
-%\node[right] at ({4.5cm + \sq + 4.5 * \cir}, {\mapmidY}) {\phantom{\scriptsize{\textsc{PURCHASE}}}};
-%\node[left] at ({-1cm - \sq - 4.5 * \cir}, {\mapmidY}) {\phantom{\scriptsize{\textsc{MULTIPLE}}}};
-%\node[left] at ({-1cm - \sq - 4.5 * \cir}, {\mapmidY}) {\phantom{\scriptsize{\textsc{PURCHASE}}}};
+\node[right] at ({4.5cm + \sq + 3.5 * \cir}, {\mapmidY}) {\phantom{\scriptsize{\textsc{MULTIPLE}}}};
+\node[right] at ({4.5cm + \sq + 3.5 * \cir}, {\mapmidY}) {\phantom{\scriptsize{\textsc{PURCHASE}}}};
+\node[rotate=90] at ({-1cm - \sq - 4 * \cir}, \mapmidY) {\phantom{\underline{\small{\textsc{locations}}}}};
 }
 
 %% This is here to draw a map that shows availability
@@ -400,10 +439,10 @@
 
 \foreach \keycolor / \keytext [count=\keycount] in #1
 {
-\draw[\keycolor, fill=\keycolor] ({4.5cm + \sq + 4 * \cir}, {\mapmidY + (3 - \keycount) * 3.5 * \cir}) circle(\cir);
-\node[right] at ({4.5cm + \sq + 4.5 * \cir}, {\mapmidY + (3 - \keycount) * 3.5 * \cir}) {\scriptsize{\textsc{\keytext}}};
+\draw[\keycolor, fill=\keycolor] ({4.5cm + \sq + 3 * \cir}, {\mapmidY + (3 - \keycount) * 3.5 * \cir}) circle(\cir);
+\node[right] at ({4.5cm + \sq + 3.5 * \cir}, {\mapmidY + (3 - \keycount) * 3.5 * \cir}) {\scriptsize{\textsc{\keytext}}};
 }
-\node[rotate=90] at ({-1cm - \sq - 5 * \cir}, \mapmidY) {\underline{\small{\textsc{Locations}}}};
+\node[rotate=90] at ({-1cm - \sq - 4 * \cir}, \mapmidY) {\underline{\small{\textsc{locations}}}};
 \end{tikzpicture}
 }
 
@@ -414,7 +453,6 @@
 \tikzmaplines
 
 \node[fill=White, draw, thick, rectangle, inner sep = 0.5pt] at (\mapmidX, \mapmidY) {\normalsize{\textsc{\begin{tabular}{c} only \\ available \\ through \\ evolution \end{tabular}}}};
-\node[rotate=90] at ({-1cm - \sq - 5 * \cir}, \mapmidY) {\phantom{\underline{\small{\textsc{Locations}}}}};
 \end{tikzpicture}
 }
 
@@ -497,5 +535,9 @@
 \input{pokedex_test}
 \end{document}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%\pkmncard{Chansey}{normal}{normal}{113}{{--/normal/doubleslap, --/normal/growl, 12/normal/sing, 18/psychic/psybeam, 24/ice/ice punch, 30/fire/fire punch, 36/normal/softboiled, 42/normal/defense curl, 48/psychic/light screen, 54/grass/egg bomb, 60/normal/selfdestruct}}{\statimage{250}{5}{5}{50}{105}{415}}{\drawmap{{colorwild/wild}}{{colorSafariZone/colorwild, colorCeruleanCave/colorwild}}}{\noevoimg}
+
+\pkmncard{Dratini}{dragon}{dragon}{147}{{--/normal/leer, --/dragon/dragon rage, --/normal/wrap, 10/normal/body slam, 20/electric/thunder wave, 30/psychic/agility, 40/dragon/dragon claw, 50/normal/hyper beam}}{\statimage{41}{64}{45}{50}{50}{250}}{\drawmap{{colorfish/fish}}{{colorSafariZone/colorfish}}}{\evoimg{{148/DRAGONAIR/level 30}}}
 
 \end{document}
