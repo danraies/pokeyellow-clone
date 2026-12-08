@@ -13856,7 +13856,7 @@
         "Pokedex": "Its pincers are superb weapons. They sometimes break off during battle, but they grow back fast.",
         "Map Color Data": {
             "SeafoamIsland": [
-                "colorwild!50!colorfish",
+                "colorfish!50!colorwild",
                 "multiple"
             ],
             "MountMoon": [
@@ -14012,7 +14012,7 @@
         "Pokedex": "One claw grew massively and as hard as steel. It has 10,000-HP strength. However, it is too heavy.",
         "Map Color Data": {
             "SeafoamIsland": [
-                "colorwild!50!colorfish",
+                "colorfish!50!colorwild",
                 "multiple"
             ],
             "VictoryRoad": [
@@ -14149,7 +14149,7 @@
         "Pokedex": "It is said to camouflage itself as a pokeball. It will self-destruct with very little stimulus.",
         "Map Color Data": {
             "PowerPlant": [
-                "colorwild!50!colorstatic",
+                "colorstatic!50!colorwild",
                 "multiple"
             ]
         }

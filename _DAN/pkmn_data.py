@@ -482,6 +482,30 @@ if os.path.exists(fpath_pkmn_data_json):
 with open(fpath_pkmn_data_json, 'w', encoding="utf-8") as f:
     f.write(json.dumps(pkmn_data, indent=4))
 
+def latest_possible_evo(pkmn, level):
+    for type, param, evo in pkmn_data[pkmn]["Evolutions"]:
+        if type == "LEVEL":
+            if level > param:
+                return latest_possible_evo(evo, level)
+    return pkmn
+
+def get_default_learnset(pkmn, level):
+    moves_learned = []
+    for move in pkmn_data[pkmn]["Starting Moves"]:
+        moves_learned.append(move)
+    for learned_at, move in pkmn_data[pkmn]["Level-Up Moves"]:
+        if learned_at <= level:
+            moves_learned.append(move)
+    return moves_learned[-4:]
+
+# print(get_default_learnset("BULBASAUR", 2))
+# print(get_default_learnset("BULBASAUR", 100))
+# print(get_default_learnset("BULBASAUR", 42))
+
+# print(latest_possible_evo("BULBASAUR", 2))
+# print(latest_possible_evo("BULBASAUR", 20))
+# print(latest_possible_evo("BULBASAUR", 42))
+
 # ---------------------------------------------------------------------
 # Move Data
 # ---------------------------------------------------------------------
@@ -618,6 +642,63 @@ with open(fpath_move_data_json, 'w', encoding="utf-8") as f:
 
 
 
-# x = dict(sorted(pkmn_data.items(), key=lambda item: item[1]["Base EXP"]))
-# for k, d in x.items():
-#     print(f"{k}: {d['Base EXP']}")
+# ---------------------------------------------------------------------
+# Trainer Data
+# ---------------------------------------------------------------------
+
+
+fpath_trainer_constants = os.path.join(root, "constants/trainer_constants.asm")
+fpath_trainer_move_overrides = os.path.join(root, "data/trainers/special_moves.asm")
+fpath_trainer_names = os.path.join(root, "data/trainers/names.asm")
+fpath_trainer_parties = os.path.join(root, "data/trainers/parties.asm")
+
+trainer_data = {}
+
+with open(fpath_trainer_parties, "r", encoding="utf-8") as f:
+    lines = f.read().split('\n')
+    trainer = None
+    for line in lines:
+        clean_line = line.split(";")[0].strip()
+        if clean_line.endswith("Data:"):
+            if trainer is not None:
+                trainer_data[trainer] = all_trainer_teams
+            trainer = clean_line.replace("Data:", "")
+            all_trainer_teams = []
+        if trainer is not None and clean_line.startswith("db "):
+            list_of_bytes = [s.strip() for s in clean_line.replace("db ", "").split(",")]
+            if list_of_bytes[0] == "$FF":
+                level = []
+                pokemon = []
+                for i in range(1, len(list_of_bytes) - 1):
+                    if i % 2 == 1:
+                        level.append(int(list_of_bytes[i]))
+                    else:
+                        pokemon.append(list_of_bytes[i])
+                all_trainer_teams.append(list(zip(level, pokemon)))
+            else:
+                level = int(list_of_bytes[0])
+                pokemon = []
+                for i in range(1, len(list_of_bytes) - 1):
+                    pokemon.append(list_of_bytes[i])
+                all_trainer_teams.append([(level, pkmn) for pkmn in pokemon])
+
+# print(json.dumps(trainer_data, indent=2))
+
+for trainer, list_of_teams in trainer_data.items():
+    for i in range(0, len(list_of_teams)):
+        team = list_of_teams[i]
+        for level, pkmn in team:
+            best_pkmn = latest_possible_evo(pkmn, level)
+            if pkmn != best_pkmn:
+                base_moves = get_default_learnset(pkmn, level)
+                evo_moves = get_default_learnset(best_pkmn, level)
+                moves_common = [move for move in base_moves if move in evo_moves]
+                moves_ex_base = [move for move in base_moves if not move in moves_common]
+                moves_ex_evo = [move for move in evo_moves if not move in moves_common]
+                print_string = f"[{trainer}{i}] {pkmn} ({level}) > {best_pkmn}".ljust(50, " ")
+                if len(moves_ex_base) > 0 or len(moves_ex_evo) > 0:
+                    print_string += "{" + ", ".join(moves_ex_evo) + "} "
+                    print_string += ", ".join(moves_common)
+                    print_string += " {" + ", ".join(moves_ex_base) + "}"
+                print(print_string)
+
