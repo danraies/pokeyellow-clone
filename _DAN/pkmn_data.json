@@ -66,6 +66,7 @@
                 "IVYSAUR"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 45,
             "Atk": 49,
@@ -101,6 +102,7 @@
             "SUBSTITUTE",
             "CUT"
         ],
+        "Pokedex": "It can go for days without eating a single morsel. In the bulb on its back, it stores energy.",
         "Map Color Data": {
             "CeruleanCity": [
                 "colorgift",
@@ -169,6 +171,11 @@
                 "VENUSAUR"
             ]
         ],
+        "Pre-evolution": [
+            "LEVEL",
+            16,
+            "BULBASAUR"
+        ],
         "Stats": {
             "HP": 60,
             "Atk": 62,
@@ -204,6 +211,7 @@
             "SUBSTITUTE",
             "CUT"
         ],
+        "Pokedex": "The bulb on its back grows by drawing energy. It gives off an aroma when it is ready to bloom.",
         "Map Color Data": {}
     },
     "VENUSAUR": {
@@ -261,6 +269,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            32,
+            "IVYSAUR"
+        ],
         "Stats": {
             "HP": 80,
             "Atk": 82,
@@ -299,6 +312,7 @@
             "EARTHQUAKE",
             "ROCK_SLIDE"
         ],
+        "Pokedex": "The flower on its back catches the sun's rays. The sunlight is then absorbed and used for energy.",
         "Map Color Data": {}
     },
     "CHARMANDER": {
@@ -368,6 +382,7 @@
                 "CHARMELEON"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 39,
             "Atk": 52,
@@ -413,6 +428,7 @@
             "STRENGTH",
             "FLAMETHROWER"
         ],
+        "Pokedex": "The flame at the tip of its tail makes a sound as it burns. You can only hear it in quiet places.",
         "Map Color Data": {
             "Route24": [
                 "colorgift",
@@ -481,6 +497,11 @@
                 "CHARIZARD"
             ]
         ],
+        "Pre-evolution": [
+            "LEVEL",
+            16,
+            "CHARMANDER"
+        ],
         "Stats": {
             "HP": 58,
             "Atk": 64,
@@ -526,6 +547,7 @@
             "STRENGTH",
             "FLAMETHROWER"
         ],
+        "Pokedex": "Tough fights could excite this pokemon. When excited, it may blow out bluishwhite flames.",
         "Map Color Data": {}
     },
     "CHARIZARD": {
@@ -583,6 +605,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            36,
+            "CHARMELEON"
+        ],
         "Stats": {
             "HP": 78,
             "Atk": 84,
@@ -633,6 +660,7 @@
             "SKY_ATTACK",
             "FLAMETHROWER"
         ],
+        "Pokedex": "When expelling a blast of super hot fire, the red flame at the tip of its tail burns more intensely.",
         "Map Color Data": {}
     },
     "SQUIRTLE": {
@@ -702,6 +730,7 @@
                 "WARTORTLE"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 44,
             "Atk": 48,
@@ -746,6 +775,7 @@
             "SURF",
             "STRENGTH"
         ],
+        "Pokedex": "Shoots water at prey while in the water. Withdraws into its shell when in danger.",
         "Map Color Data": {
             "VermilionCity": [
                 "colorgift",
@@ -814,6 +844,11 @@
                 "BLASTOISE"
             ]
         ],
+        "Pre-evolution": [
+            "LEVEL",
+            16,
+            "SQUIRTLE"
+        ],
         "Stats": {
             "HP": 59,
             "Atk": 63,
@@ -858,6 +893,7 @@
             "SURF",
             "STRENGTH"
         ],
+        "Pokedex": "When tapped, this pokemon will pull in its head, but its tail will still stick out a little bit.",
         "Map Color Data": {}
     },
     "BLASTOISE": {
@@ -915,6 +951,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            34,
+            "WARTORTLE"
+        ],
         "Stats": {
             "HP": 79,
             "Atk": 83,
@@ -962,6 +1003,7 @@
             "SURF",
             "STRENGTH"
         ],
+        "Pokedex": "Once it takes aim at its enemy, it blasts out water with even more force than a fire hose.",
         "Map Color Data": {}
     },
     "CATERPIE": {
@@ -994,6 +1036,7 @@
                 "METAPOD"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 45,
             "Atk": 30,
@@ -1013,6 +1056,7 @@
             "STRING_SHOT"
         ],
         "TMHM Moves": [],
+        "Pokedex": "If you touch the feeler on top of its head, it will release a horrible stink to protect itself.",
         "Map Color Data": {
             "ViridianForest": [
                 "colorwild",
@@ -1055,6 +1099,11 @@
                 "BUTTERFREE"
             ]
         ],
+        "Pre-evolution": [
+            "LEVEL",
+            7,
+            "CATERPIE"
+        ],
         "Stats": {
             "HP": 50,
             "Atk": 20,
@@ -1073,6 +1122,7 @@
             "HARDEN"
         ],
         "TMHM Moves": [],
+        "Pokedex": "Hardens its shell to protect itself. However, a large impact may cause it to pop out of its shell.",
         "Map Color Data": {
             "ViridianForest": [
                 "colorwild",
@@ -1135,6 +1185,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            10,
+            "METAPOD"
+        ],
         "Stats": {
             "HP": 60,
             "Atk": 45,
@@ -1174,6 +1229,7 @@
             "SUBSTITUTE",
             "FLASH"
         ],
+        "Pokedex": "Its wings, covered with poisonous powders, repel water. This allows it to fly in the rain.",
         "Map Color Data": {}
     },
     "WEEDLE": {
@@ -1206,6 +1262,7 @@
                 "KAKUNA"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 40,
             "Atk": 35,
@@ -1225,6 +1282,7 @@
             "STRING_SHOT"
         ],
         "TMHM Moves": [],
+        "Pokedex": "Beware of the sharp stinger on its head. It hides in grass and bushes where it eats leaves.",
         "Map Color Data": {
             "ViridianForest": [
                 "colorwild",
@@ -1267,6 +1325,11 @@
                 "BEEDRILL"
             ]
         ],
+        "Pre-evolution": [
+            "LEVEL",
+            7,
+            "WEEDLE"
+        ],
         "Stats": {
             "HP": 45,
             "Atk": 25,
@@ -1285,6 +1348,7 @@
             "HARDEN"
         ],
         "TMHM Moves": [],
+        "Pokedex": "Able to move only slightly. When endangered, it may stick out its stinger and poison its enemy.",
         "Map Color Data": {
             "ViridianForest": [
                 "colorwild",
@@ -1339,6 +1403,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            10,
+            "KAKUNA"
+        ],
         "Stats": {
             "HP": 65,
             "Atk": 80,
@@ -1374,6 +1443,7 @@
             "SUBSTITUTE",
             "CUT"
         ],
+        "Pokedex": "It has 3 poisonous stingers on its forelegs and its tail. They are used to jab its enemy repeatedly.",
         "Map Color Data": {}
     },
     "PIDGEY": {
@@ -1585,6 +1655,7 @@
                 "PIDGEOTTO"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 40,
             "Atk": 45,
@@ -1621,6 +1692,7 @@
             "FLY",
             "BODY_SLAM"
         ],
+        "Pokedex": "Very docile. If attacked, it will often kick up sand to protect itself rather than fight back.",
         "Map Color Data": {
             "Route21": [
                 "colorwild",
@@ -1809,6 +1881,11 @@
                 "PIDGEOT"
             ]
         ],
+        "Pre-evolution": [
+            "LEVEL",
+            18,
+            "PIDGEY"
+        ],
         "Stats": {
             "HP": 63,
             "Atk": 60,
@@ -1845,6 +1922,7 @@
             "FLY",
             "BODY_SLAM"
         ],
+        "Pokedex": "This pokemon is full of vitality. It constantly flies around its large territory in search of prey.",
         "Map Color Data": {
             "Route21": [
                 "colorwild",
@@ -1943,6 +2021,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            36,
+            "PIDGEOTTO"
+        ],
         "Stats": {
             "HP": 83,
             "Atk": 80,
@@ -1980,6 +2063,7 @@
             "FLY",
             "BODY_SLAM"
         ],
+        "Pokedex": "This pokemon flies at Mach 2 speed, seeking prey. Its large talons are feared as wicked weapons.",
         "Map Color Data": {}
     },
     "RATTATA": {
@@ -2172,6 +2256,7 @@
                 "RATICATE"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 30,
             "Atk": 56,
@@ -2210,6 +2295,7 @@
             "REST",
             "SUBSTITUTE"
         ],
+        "Pokedex": "Will chew on anything with its fangs. If you see one, it is certain that 40 more live in the area.",
         "Map Color Data": {
             "Route21": [
                 "colorwild",
@@ -2403,6 +2489,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            20,
+            "RATTATA"
+        ],
         "Stats": {
             "HP": 55,
             "Atk": 81,
@@ -2443,6 +2534,7 @@
             "REST",
             "SUBSTITUTE"
         ],
+        "Pokedex": "Its hind feet are webbed. They act as flippers, so it can swim in rivers and hunt for prey.",
         "Map Color Data": {
             "Route21": [
                 "colorwild",
@@ -2574,6 +2666,7 @@
                 "FEAROW"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 40,
             "Atk": 60,
@@ -2609,6 +2702,7 @@
             "FLY",
             "BODY_SLAM"
         ],
+        "Pokedex": "Inept at flying high. However, it can fly around very fast to protect its territory.",
         "Map Color Data": {
             "Route9": [
                 "colorwild",
@@ -2719,6 +2813,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            20,
+            "SPEAROW"
+        ],
         "Stats": {
             "HP": 65,
             "Atk": 90,
@@ -2755,6 +2854,7 @@
             "FLY",
             "BODY_SLAM"
         ],
+        "Pokedex": "A pokemon that dates back many years. If it senses danger, it flies high and away, instantly.",
         "Map Color Data": {
             "Route9": [
                 "colorwild",
@@ -2878,6 +2978,7 @@
                 "ARBOK"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 35,
             "Atk": 60,
@@ -2916,6 +3017,7 @@
             "SUBSTITUTE",
             "STRENGTH"
         ],
+        "Pokedex": "The older it gets, the longer it grows. At night, it wraps its long body around tree branches to rest.",
         "Map Color Data": {
             "MountMoon": [
                 "colorwild",
@@ -2978,6 +3080,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            22,
+            "EKANS"
+        ],
         "Stats": {
             "HP": 60,
             "Atk": 85,
@@ -3017,6 +3124,7 @@
             "SUBSTITUTE",
             "STRENGTH"
         ],
+        "Pokedex": "The frightening patterns on its belly have been studied. Six variations have been confirmed.",
         "Map Color Data": {}
     },
     "PIKACHU": {
@@ -3086,6 +3194,7 @@
                 "RAICHU"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 50,
             "Atk": 65,
@@ -3130,6 +3239,7 @@
             "SURF",
             "DIG"
         ],
+        "Pokedex": "It keeps its tail raised to monitor its surroundings. If you yank its tail, it will try to bite you.",
         "Map Color Data": {
             "PalletTown": [
                 "colorgift",
@@ -3198,6 +3308,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "STONE",
+            "THUNDER_STONE",
+            "PIKACHU"
+        ],
         "Stats": {
             "HP": 75,
             "Atk": 95,
@@ -3243,6 +3358,7 @@
             "SURF",
             "DIG"
         ],
+        "Pokedex": "When electricity builds up inside its body, it becomes feisty. It also glows in the dark.",
         "Map Color Data": {
             "CinnabarIsland": [
                 "colortrade",
@@ -3311,6 +3427,7 @@
                 "SANDSLASH"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 50,
             "Atk": 75,
@@ -3352,6 +3469,7 @@
             "CUT",
             "STRENGTH"
         ],
+        "Pokedex": "Its body is dry. When it gets cold at night, its hide is said to become coated with a fine dew.",
         "Map Color Data": {
             "Route4": [
                 "colorwild",
@@ -3413,6 +3531,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            22,
+            "SANDSHREW"
+        ],
         "Stats": {
             "HP": 75,
             "Atk": 100,
@@ -3455,6 +3578,7 @@
             "CUT",
             "STRENGTH"
         ],
+        "Pokedex": "It is skilled at slashing enemies with its claws. If broken, they start to grow back in a day.",
         "Map Color Data": {
             "CeruleanCave": [
                 "colorwild",
@@ -3565,6 +3689,7 @@
                 "NIDORINA"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 55,
             "Atk": 47,
@@ -3600,6 +3725,7 @@
             "REST",
             "SUBSTITUTE"
         ],
+        "Pokedex": "A mild-mannered pokemon that does not like to fight. Beware, its small horns secrete venom.",
         "Map Color Data": {
             "SafariZone": [
                 "colorwild",
@@ -3706,6 +3832,11 @@
                 "NIDOQUEEN"
             ]
         ],
+        "Pre-evolution": [
+            "LEVEL",
+            16,
+            "NIDORAN_F"
+        ],
         "Stats": {
             "HP": 70,
             "Atk": 62,
@@ -3745,6 +3876,7 @@
             "REST",
             "SUBSTITUTE"
         ],
+        "Pokedex": "When resting deep in its burrow, its thorns always retract. This is proof that it is relaxed.",
         "Map Color Data": {
             "Route9": [
                 "colorwild",
@@ -3811,6 +3943,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "STONE",
+            "MOON_STONE",
+            "NIDORINA"
+        ],
         "Stats": {
             "HP": 90,
             "Atk": 82,
@@ -3864,6 +4001,7 @@
             "STRENGTH",
             "FLAMETHROWER"
         ],
+        "Pokedex": "Tough scales cover the sturdy body of this pokemon. It appears that the scales grow in cycles.",
         "Map Color Data": {}
     },
     "NIDORAN_M": {
@@ -3969,6 +4107,7 @@
                 "NIDORINO"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 46,
             "Atk": 57,
@@ -4005,6 +4144,7 @@
             "REST",
             "SUBSTITUTE"
         ],
+        "Pokedex": "Its large ears are always kept upright. If it senses danger, it will attack with a poisonous sting.",
         "Map Color Data": {
             "SafariZone": [
                 "colorwild",
@@ -4111,6 +4251,11 @@
                 "NIDOKING"
             ]
         ],
+        "Pre-evolution": [
+            "LEVEL",
+            16,
+            "NIDORAN_M"
+        ],
         "Stats": {
             "HP": 61,
             "Atk": 72,
@@ -4150,6 +4295,7 @@
             "REST",
             "SUBSTITUTE"
         ],
+        "Pokedex": "Its horns contain venom. If they are stabbed into an enemy, the impact makes the poison leak out.",
         "Map Color Data": {
             "SafariZone": [
                 "colorwild",
@@ -4216,6 +4362,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "STONE",
+            "MOON_STONE",
+            "NIDORINO"
+        ],
         "Stats": {
             "HP": 81,
             "Atk": 92,
@@ -4269,6 +4420,7 @@
             "STRENGTH",
             "FLAMETHROWER"
         ],
+        "Pokedex": "Its steel-like hide adds to its powerful tackle. Its horns are so hard, they can pierce a diamond.",
         "Map Color Data": {}
     },
     "CLEFAIRY": {
@@ -4364,6 +4516,7 @@
                 "CLEFABLE"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 70,
             "Atk": 45,
@@ -4418,6 +4571,7 @@
             "FLASH",
             "FLAMETHROWER"
         ],
+        "Pokedex": "Adored for their cute looks and playfulness. They are thought to be rare, as they do not appear often.",
         "Map Color Data": {
             "MountMoon": [
                 "colorwild",
@@ -4476,6 +4630,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "STONE",
+            "MOON_STONE",
+            "CLEFAIRY"
+        ],
         "Stats": {
             "HP": 95,
             "Atk": 70,
@@ -4531,6 +4690,7 @@
             "FLASH",
             "FLAMETHROWER"
         ],
+        "Pokedex": "They appear to be very protective of their own world. It is a kind of fairy, rarely seen by people.",
         "Map Color Data": {}
     },
     "VULPIX": {
@@ -4588,6 +4748,7 @@
                 "NINETALES"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 38,
             "Atk": 41,
@@ -4630,6 +4791,7 @@
             "MEGA_DRAIN",
             "RAZOR_WIND"
         ],
+        "Pokedex": "Both its fur and its tails are beautiful. As it grows, the tails split and form more tails.",
         "Map Color Data": {
             "Route5UndergroundPath": [
                 "colortrade",
@@ -4680,6 +4842,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "STONE",
+            "FIRE_STONE",
+            "VULPIX"
+        ],
         "Stats": {
             "HP": 73,
             "Atk": 76,
@@ -4723,6 +4890,7 @@
             "MEGA_DRAIN",
             "RAZOR_WIND"
         ],
+        "Pokedex": "According to an enduring legend, 9 noble saints were united and reincarnated as this pokemon.",
         "Map Color Data": {}
     },
     "JIGGLYPUFF": {
@@ -4834,6 +5002,7 @@
                 "WIGGLYTUFF"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 115,
             "Atk": 45,
@@ -4885,6 +5054,7 @@
             "STRENGTH",
             "FLASH"
         ],
+        "Pokedex": "Uses its alluring eyes to enrapture its foe. It then sings a pleasing melody that lulls the foe to sleep.",
         "Map Color Data": {
             "Route6": [
                 "colorwild",
@@ -4951,6 +5121,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "STONE",
+            "MOON_STONE",
+            "JIGGLYPUFF"
+        ],
         "Stats": {
             "HP": 140,
             "Atk": 70,
@@ -5004,6 +5179,7 @@
             "FLASH",
             "FLAMETHROWER"
         ],
+        "Pokedex": "Its body is full of elasticity. By inhaling deeply, it can continue to inflate itself without limit.",
         "Map Color Data": {}
     },
     "ZUBAT": {
@@ -5131,11 +5307,6 @@
                     5.078125
                 ],
                 [
-                    "VictoryRoad2F",
-                    44,
-                    9.765625
-                ],
-                [
                     "SeafoamIslandsB3F",
                     36,
                     19.921875
@@ -5143,16 +5314,6 @@
                 [
                     "SeafoamIslandsB3F",
                     27,
-                    9.765625
-                ],
-                [
-                    "VictoryRoad1F",
-                    39,
-                    9.765625
-                ],
-                [
-                    "VictoryRoad1F",
-                    44,
                     9.765625
                 ],
                 [
@@ -5215,6 +5376,7 @@
                 "GOLBAT"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 40,
             "Atk": 45,
@@ -5249,6 +5411,7 @@
             "SUBSTITUTE",
             "FLY"
         ],
+        "Pokedex": "Emits ultrasonic cries while it flies. They act as a sonar used to check for objects in its way.",
         "Map Color Data": {
             "SeafoamIsland": [
                 "colorwild",
@@ -5259,10 +5422,6 @@
                 "wild"
             ],
             "MountMoon": [
-                "colorwild",
-                "wild"
-            ],
-            "VictoryRoad": [
                 "colorwild",
                 "wild"
             ]
@@ -5285,7 +5444,12 @@
                 [
                     "VictoryRoad3F",
                     44,
-                    19.921875
+                    15.234375
+                ],
+                [
+                    "VictoryRoad3F",
+                    48,
+                    5.078125
                 ],
                 [
                     "CeruleanCaveB1F",
@@ -5324,13 +5488,28 @@
                 ],
                 [
                     "VictoryRoad2F",
-                    39,
-                    9.765625
+                    42,
+                    15.234375
+                ],
+                [
+                    "VictoryRoad2F",
+                    50,
+                    5.078125
                 ],
                 [
                     "SeafoamIslandsB3F",
                     27,
                     19.921875
+                ],
+                [
+                    "VictoryRoad1F",
+                    38,
+                    15.234375
+                ],
+                [
+                    "VictoryRoad1F",
+                    44,
+                    5.078125
                 ],
                 [
                     "SeafoamIslandsB2F",
@@ -5396,6 +5575,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            22,
+            "ZUBAT"
+        ],
         "Stats": {
             "HP": 75,
             "Atk": 80,
@@ -5431,6 +5615,7 @@
             "SUBSTITUTE",
             "FLY"
         ],
+        "Pokedex": "It attacks in a stealthy manner, without warning. Its sharp fangs are used to bite and suck blood.",
         "Map Color Data": {
             "SeafoamIsland": [
                 "colorwild",
@@ -5568,6 +5753,7 @@
                 "GLOOM"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 45,
             "Atk": 50,
@@ -5603,6 +5789,7 @@
             "SUBSTITUTE",
             "CUT"
         ],
+        "Pokedex": "It may be mistaken for a clump of weeds. If you try to yank it out of the ground, it shrieks horribly.",
         "Map Color Data": {
             "Route12": [
                 "colorwild",
@@ -5722,6 +5909,11 @@
                 "VILEPLUME"
             ]
         ],
+        "Pre-evolution": [
+            "LEVEL",
+            22,
+            "ODDISH"
+        ],
         "Stats": {
             "HP": 60,
             "Atk": 65,
@@ -5757,6 +5949,7 @@
             "SUBSTITUTE",
             "CUT"
         ],
+        "Pokedex": "Smells incredibly foul! However, around 1 out of 1,000 people enjoy sniffing its nosebending stink.",
         "Map Color Data": {
             "Route12": [
                 "colorwild",
@@ -5783,7 +5976,13 @@
     "VILEPLUME": {
         "Pokedex Number": 45,
         "Location": {
-            "Wild": [],
+            "Wild": [
+                [
+                    "VictoryRoad2F",
+                    48,
+                    19.921875
+                ]
+            ],
             "Surf": [],
             "Old Rod": [],
             "Good Rod": [],
@@ -5835,6 +6034,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "STONE",
+            "LEAF_STONE",
+            "GLOOM"
+        ],
         "Stats": {
             "HP": 75,
             "Atk": 80,
@@ -5872,7 +6076,13 @@
             "SUBSTITUTE",
             "CUT"
         ],
-        "Map Color Data": {}
+        "Pokedex": "Flaps its broad flower petals to scatter its poisonous pollen. The flapping sound is very loud.",
+        "Map Color Data": {
+            "VictoryRoad": [
+                "colorwild",
+                "wild"
+            ]
+        }
     },
     "PARAS": {
         "Pokedex Number": 46,
@@ -5953,6 +6163,7 @@
                 "PARASECT"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 35,
             "Atk": 70,
@@ -5992,6 +6203,7 @@
             "CUT",
             "SHADOW_BALL"
         ],
+        "Pokedex": "Burrows under the ground to gnaw on tree roots. The mushrooms on its back absorb most of the nutrition.",
         "Map Color Data": {
             "SafariZone": [
                 "colorwild",
@@ -6024,6 +6236,11 @@
                     "SafariZoneCenter",
                     32,
                     5.078125
+                ],
+                [
+                    "VictoryRoad2F",
+                    46,
+                    9.765625
                 ],
                 [
                     "CeruleanCave1F",
@@ -6074,6 +6291,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            17,
+            "PARAS"
+        ],
         "Stats": {
             "HP": 60,
             "Atk": 95,
@@ -6118,8 +6340,13 @@
             "DREAM_EATER",
             "SHADOW_BALL"
         ],
+        "Pokedex": "The bug host is drained of energy by the mushrooms on its back. They appear to do all the thinking.",
         "Map Color Data": {
             "SafariZone": [
+                "colorwild",
+                "wild"
+            ],
+            "VictoryRoad": [
                 "colorwild",
                 "wild"
             ],
@@ -6266,6 +6493,7 @@
                 "VENOMOTH"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 60,
             "Atk": 55,
@@ -6307,6 +6535,7 @@
             "ICE_BEAM",
             "BLIZZARD"
         ],
+        "Pokedex": "Its large eyes act as radars. In a bright place, you can see that they are clusters of many tiny eyes.",
         "Map Color Data": {
             "Route4": [
                 "colorwild",
@@ -6409,6 +6638,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            25,
+            "VENONAT"
+        ],
         "Stats": {
             "HP": 70,
             "Atk": 65,
@@ -6455,6 +6689,7 @@
             "ICE_BEAM",
             "BLIZZARD"
         ],
+        "Pokedex": "The powdery scales on its wings are hard to remove. They also contain poison that leaks out on contact.",
         "Map Color Data": {
             "Route15": [
                 "colorwild",
@@ -6565,6 +6800,7 @@
                 "DUGTRIO"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 10,
             "Atk": 55,
@@ -6600,6 +6836,7 @@
             "SUBSTITUTE",
             "CUT"
         ],
+        "Pokedex": "It prefers dark places. It spends most of its time underground, though it may pop up in caves.",
         "Map Color Data": {
             "MountMoon": [
                 "colorwild",
@@ -6624,6 +6861,11 @@
                     "DiglettsCave",
                     31,
                     1.171875
+                ],
+                [
+                    "VictoryRoad1F",
+                    41,
+                    19.921875
                 ]
             ],
             "Surf": [],
@@ -6665,6 +6907,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            26,
+            "DIGLETT"
+        ],
         "Stats": {
             "HP": 35,
             "Atk": 80,
@@ -6701,8 +6948,13 @@
             "SUBSTITUTE",
             "CUT"
         ],
+        "Pokedex": "A team of triplets that can burrow over 60 MPH. Due to this, some people think it's an earthquake.",
         "Map Color Data": {
             "DiglettsCave": [
+                "colorwild",
+                "wild"
+            ],
+            "VictoryRoad": [
                 "colorwild",
                 "wild"
             ]
@@ -6753,6 +7005,7 @@
                 "PERSIAN"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 40,
             "Atk": 45,
@@ -6790,6 +7043,7 @@
             "REST",
             "SUBSTITUTE"
         ],
+        "Pokedex": "Appears to be more active at night. It loves round and shiny things. It can't stop from picking them up.",
         "Map Color Data": {}
     },
     "PERSIAN": {
@@ -6831,6 +7085,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            28,
+            "MEOWTH"
+        ],
         "Stats": {
             "HP": 65,
             "Atk": 70,
@@ -6869,6 +7128,7 @@
             "REST",
             "SUBSTITUTE"
         ],
+        "Pokedex": "The gem in its forehead glows on its own! It walks with all the grace and elegance of a proud queen.",
         "Map Color Data": {}
     },
     "PSYDUCK": {
@@ -6990,6 +7250,7 @@
                 "GOLDUCK"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 50,
             "Atk": 52,
@@ -7037,6 +7298,7 @@
             "STRENGTH",
             "PSYCHIC_M"
         ],
+        "Pokedex": "Always tormented by headaches. It uses psychic powers, but it is not known if it intends to do so.",
         "Map Color Data": {
             "Route3": [
                 "colorwild",
@@ -7114,6 +7376,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            33,
+            "PSYDUCK"
+        ],
         "Stats": {
             "HP": 80,
             "Atk": 82,
@@ -7162,6 +7429,7 @@
             "STRENGTH",
             "PSYCHIC_M"
         ],
+        "Pokedex": "Its slim and long limbs end in broad flippers. They are used for swimming gracefully in lakes.",
         "Map Color Data": {
             "Route6": [
                 "colorsurf",
@@ -7258,6 +7526,7 @@
                 "PRIMEAPE"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 40,
             "Atk": 80,
@@ -7302,6 +7571,7 @@
             "SUBSTITUTE",
             "STRENGTH"
         ],
+        "Pokedex": "An agile pokemon that lives in trees. It angers easily and will not hesitate to attack anything.",
         "Map Color Data": {
             "Route4": [
                 "colorwild",
@@ -7379,6 +7649,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            28,
+            "MANKEY"
+        ],
         "Stats": {
             "HP": 65,
             "Atk": 105,
@@ -7424,6 +7699,7 @@
             "SUBSTITUTE",
             "STRENGTH"
         ],
+        "Pokedex": "It stops being angry only when nobody else is around. To view this moment is very difficult.",
         "Map Color Data": {
             "Route23": [
                 "colorwild",
@@ -7501,6 +7777,7 @@
                 "ARCANINE"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 55,
             "Atk": 70,
@@ -7537,6 +7814,7 @@
             "SUBSTITUTE",
             "FLAMETHROWER"
         ],
+        "Pokedex": "A pokemon with a friendly nature. However, it will bark fiercely at anything invading its territory.",
         "Map Color Data": {
             "CinnabarIsland": [
                 "colorwild",
@@ -7547,7 +7825,23 @@
     "ARCANINE": {
         "Pokedex Number": 59,
         "Location": {
-            "Wild": [],
+            "Wild": [
+                [
+                    "VictoryRoad3F",
+                    44,
+                    5.078125
+                ],
+                [
+                    "VictoryRoad3F",
+                    47,
+                    4.296875
+                ],
+                [
+                    "VictoryRoad3F",
+                    50,
+                    1.171875
+                ]
+            ],
             "Surf": [],
             "Old Rod": [],
             "Good Rod": [],
@@ -7587,6 +7881,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "STONE",
+            "FIRE_STONE",
+            "GROWLITHE"
+        ],
         "Stats": {
             "HP": 90,
             "Atk": 110,
@@ -7625,7 +7924,13 @@
             "SUBSTITUTE",
             "FLAMETHROWER"
         ],
-        "Map Color Data": {}
+        "Pokedex": "A legendary pokemon in China. Many people are charmed by its grace and beauty while running.",
+        "Map Color Data": {
+            "VictoryRoad": [
+                "colorwild",
+                "wild"
+            ]
+        }
     },
     "POLIWAG": {
         "Pokedex Number": 60,
@@ -7878,6 +8183,7 @@
                 "POLIWHIRL"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 40,
             "Atk": 50,
@@ -7915,6 +8221,7 @@
             "SUBSTITUTE",
             "SURF"
         ],
+        "Pokedex": "The direction of the spiral on the belly differs by area. It is more adept at swimming than walking.",
         "Map Color Data": {
             "PalletTown": [
                 "colorfish",
@@ -8087,6 +8394,11 @@
                 "POLIWRATH"
             ]
         ],
+        "Pre-evolution": [
+            "LEVEL",
+            25,
+            "POLIWAG"
+        ],
         "Stats": {
             "HP": 65,
             "Atk": 65,
@@ -8133,6 +8445,7 @@
             "SURF",
             "STRENGTH"
         ],
+        "Pokedex": "Under attack, it uses its belly spiral to put the foe to sleep. It then makes its escape.",
         "Map Color Data": {
             "Route22": [
                 "colorfish",
@@ -8187,6 +8500,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "STONE",
+            "WATER_STONE",
+            "POLIWHIRL"
+        ],
         "Stats": {
             "HP": 90,
             "Atk": 85,
@@ -8234,6 +8552,7 @@
             "SURF",
             "STRENGTH"
         ],
+        "Pokedex": "Swims powerfully using all the muscles in its body. It can even overtake champion swimmers.",
         "Map Color Data": {}
     },
     "ABRA": {
@@ -8300,6 +8619,7 @@
                 "KADABRA"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 25,
             "Atk": 20,
@@ -8343,6 +8663,7 @@
             "SUBSTITUTE",
             "FLASH"
         ],
+        "Pokedex": "Sleeps 18 hours a day. If it senses danger, it will teleport itself to safety even as it sleeps.",
         "Map Color Data": {
             "Route6": [
                 "colorwild",
@@ -8431,6 +8752,11 @@
                 "ALAKAZAM"
             ]
         ],
+        "Pre-evolution": [
+            "LEVEL",
+            16,
+            "ABRA"
+        ],
         "Stats": {
             "HP": 40,
             "Atk": 35,
@@ -8475,6 +8801,7 @@
             "SUBSTITUTE",
             "FLASH"
         ],
+        "Pokedex": "Many odd things happen if this pokemon is close by. For example, it makes clocks run backwards.",
         "Map Color Data": {
             "Route8": [
                 "colorwild",
@@ -8533,6 +8860,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            45,
+            "KADABRA"
+        ],
         "Stats": {
             "HP": 55,
             "Atk": 50,
@@ -8578,6 +8910,7 @@
             "SUBSTITUTE",
             "FLASH"
         ],
+        "Pokedex": "A pokemon that can memorize anything. It never forgets what it learns-that's why this pokemon is smart.",
         "Map Color Data": {}
     },
     "MACHOP": {
@@ -8669,6 +9002,7 @@
                 "MACHOKE"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 70,
             "Atk": 80,
@@ -8712,6 +9046,7 @@
             "SUBSTITUTE",
             "STRENGTH"
         ],
+        "Pokedex": "Very powerful in spite of its small size. Its mastery of many types of martial arts makes it very tough.",
         "Map Color Data": {
             "RockTunnel": [
                 "colorwild",
@@ -8726,28 +9061,7 @@
     "MACHOKE": {
         "Pokedex Number": 67,
         "Location": {
-            "Wild": [
-                [
-                    "VictoryRoad3F",
-                    42,
-                    5.078125
-                ],
-                [
-                    "VictoryRoad3F",
-                    45,
-                    5.078125
-                ],
-                [
-                    "VictoryRoad2F",
-                    39,
-                    4.296875
-                ],
-                [
-                    "VictoryRoad2F",
-                    42,
-                    1.171875
-                ]
-            ],
+            "Wild": [],
             "Surf": [],
             "Old Rod": [],
             "Good Rod": [],
@@ -8794,8 +9108,13 @@
             [
                 "LEVEL",
                 50,
-                "MACHOKE"
+                "MACHAMP"
             ]
+        ],
+        "Pre-evolution": [
+            "LEVEL",
+            28,
+            "MACHOP"
         ],
         "Stats": {
             "HP": 80,
@@ -8841,17 +9160,44 @@
             "STRENGTH",
             "FLAMETHROWER"
         ],
-        "Map Color Data": {
-            "VictoryRoad": [
-                "colorwild",
-                "wild"
-            ]
-        }
+        "Pokedex": "The belt around its waist holds back its energy. Without it, this pokemon would be unstoppable.",
+        "Map Color Data": {}
     },
     "MACHAMP": {
         "Pokedex Number": 68,
         "Location": {
-            "Wild": [],
+            "Wild": [
+                [
+                    "VictoryRoad3F",
+                    46,
+                    9.765625
+                ],
+                [
+                    "VictoryRoad3F",
+                    48,
+                    9.765625
+                ],
+                [
+                    "VictoryRoad2F",
+                    44,
+                    9.765625
+                ],
+                [
+                    "VictoryRoad2F",
+                    48,
+                    9.765625
+                ],
+                [
+                    "VictoryRoad1F",
+                    40,
+                    9.765625
+                ],
+                [
+                    "VictoryRoad1F",
+                    43,
+                    9.765625
+                ]
+            ],
             "Surf": [],
             "Old Rod": [],
             "Good Rod": [],
@@ -8895,6 +9241,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            50,
+            "MACHOKE"
+        ],
         "Stats": {
             "HP": 90,
             "Atk": 130,
@@ -8940,7 +9291,13 @@
             "STRENGTH",
             "FLAMETHROWER"
         ],
-        "Map Color Data": {}
+        "Pokedex": "One arm alone can move mountains. Using all four arms, this pokemon fires off awesome punches.",
+        "Map Color Data": {
+            "VictoryRoad": [
+                "colorwild",
+                "wild"
+            ]
+        }
     },
     "BELLSPROUT": {
         "Pokedex Number": 69,
@@ -9056,6 +9413,7 @@
                 "WEEPINBELL"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 50,
             "Atk": 75,
@@ -9092,6 +9450,7 @@
             "CUT",
             "BODY_SLAM"
         ],
+        "Pokedex": "Prefers hot and humid places. It ensnares tiny insects with its vines and devours them.",
         "Map Color Data": {
             "Route12": [
                 "colorwild",
@@ -9203,6 +9562,11 @@
                 "VICTREEBEL"
             ]
         ],
+        "Pre-evolution": [
+            "LEVEL",
+            21,
+            "BELLSPROUT"
+        ],
         "Stats": {
             "HP": 65,
             "Atk": 90,
@@ -9239,6 +9603,7 @@
             "CUT",
             "BODY_SLAM"
         ],
+        "Pokedex": "When hungry, it swallows anything that moves. Its hapless prey is melted inside by strong acids.",
         "Map Color Data": {
             "Route12": [
                 "colorwild",
@@ -9309,6 +9674,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "STONE",
+            "LEAF_STONE",
+            "WEEPINBELL"
+        ],
         "Stats": {
             "HP": 80,
             "Atk": 105,
@@ -9346,6 +9716,7 @@
             "SUBSTITUTE",
             "CUT"
         ],
+        "Pokedex": "Lures prey with the sweet aroma of honey. Swallowed whole, the prey is melted in a day, bones and all.",
         "Map Color Data": {}
     },
     "TENTACOOL": {
@@ -9702,6 +10073,7 @@
                 "TENTACRUEL"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 40,
             "Atk": 40,
@@ -9741,9 +10113,10 @@
             "CUT",
             "SURF"
         ],
+        "Pokedex": "It can sometimes be found all dry and shriveled up on a beach. Toss it back into the sea to revive it.",
         "Map Color Data": {
             "Route21": [
-                "colorsurf!50!colorfish",
+                "colorfish!50!colorsurf",
                 "multiple"
             ],
             "SeafoamIsland": [
@@ -9751,11 +10124,11 @@
                 "surf"
             ],
             "Route19": [
-                "colorsurf!50!colorfish",
+                "colorfish!50!colorsurf",
                 "multiple"
             ],
             "Route20": [
-                "colorsurf!50!colorfish",
+                "colorfish!50!colorsurf",
                 "multiple"
             ],
             "PalletTown": [
@@ -9860,6 +10233,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            30,
+            "TENTACOOL"
+        ],
         "Stats": {
             "HP": 80,
             "Atk": 70,
@@ -9900,6 +10278,7 @@
             "CUT",
             "SURF"
         ],
+        "Pokedex": "Its 80 tentacles can stretch and contract freely. They wrap around prey and weaken it with poison.",
         "Map Color Data": {
             "Route19": [
                 "colorfish",
@@ -9927,21 +10306,6 @@
                 [
                     "RockTunnelB1F",
                     21,
-                    9.765625
-                ],
-                [
-                    "VictoryRoad3F",
-                    36,
-                    19.921875
-                ],
-                [
-                    "VictoryRoad3F",
-                    41,
-                    15.234375
-                ],
-                [
-                    "VictoryRoad3F",
-                    46,
                     9.765625
                 ],
                 [
@@ -9978,41 +10342,6 @@
                     "MtMoonB1F",
                     9,
                     19.921875
-                ],
-                [
-                    "VictoryRoad2F",
-                    31,
-                    19.921875
-                ],
-                [
-                    "VictoryRoad2F",
-                    36,
-                    19.921875
-                ],
-                [
-                    "VictoryRoad2F",
-                    41,
-                    15.234375
-                ],
-                [
-                    "VictoryRoad1F",
-                    26,
-                    19.921875
-                ],
-                [
-                    "VictoryRoad1F",
-                    31,
-                    19.921875
-                ],
-                [
-                    "VictoryRoad1F",
-                    36,
-                    15.234375
-                ],
-                [
-                    "VictoryRoad1F",
-                    41,
-                    9.765625
                 ]
             ],
             "Surf": [],
@@ -10049,7 +10378,11 @@
                 "EARTHQUAKE"
             ],
             [
-                36,
+                34,
+                "SKULL_BASH"
+            ],
+            [
+                37,
                 "EXPLOSION"
             ]
         ],
@@ -10060,6 +10393,7 @@
                 "GRAVELER"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 40,
             "Atk": 80,
@@ -10103,12 +10437,9 @@
             "STRENGTH",
             "FLAMETHROWER"
         ],
+        "Pokedex": "Commonly found near mountain trails, etc. If you step on one by accident, it gets angry.",
         "Map Color Data": {
             "RockTunnel": [
-                "colorwild",
-                "wild"
-            ],
-            "VictoryRoad": [
                 "colorwild",
                 "wild"
             ],
@@ -10123,21 +10454,6 @@
         "Location": {
             "Wild": [
                 [
-                    "VictoryRoad3F",
-                    41,
-                    9.765625
-                ],
-                [
-                    "VictoryRoad3F",
-                    47,
-                    4.296875
-                ],
-                [
-                    "VictoryRoad3F",
-                    47,
-                    1.171875
-                ],
-                [
                     "CeruleanCaveB1F",
                     55,
                     15.234375
@@ -10146,21 +10462,6 @@
                     "CeruleanCave2F",
                     50,
                     15.234375
-                ],
-                [
-                    "VictoryRoad2F",
-                    44,
-                    9.765625
-                ],
-                [
-                    "VictoryRoad1F",
-                    41,
-                    4.296875
-                ],
-                [
-                    "VictoryRoad1F",
-                    47,
-                    1.171875
                 ],
                 [
                     "CeruleanCave1F",
@@ -10203,6 +10504,10 @@
             ],
             [
                 43,
+                "SKULL_BASH"
+            ],
+            [
+                50,
                 "EXPLOSION"
             ]
         ],
@@ -10212,6 +10517,11 @@
                 41,
                 "GOLEM"
             ]
+        ],
+        "Pre-evolution": [
+            "LEVEL",
+            25,
+            "GEODUDE"
         ],
         "Stats": {
             "HP": 55,
@@ -10256,11 +10566,8 @@
             "STRENGTH",
             "FLAMETHROWER"
         ],
+        "Pokedex": "Often seen rolling down mountain trails. Obstacles are just things to roll straight over, not avoid.",
         "Map Color Data": {
-            "VictoryRoad": [
-                "colorwild",
-                "wild"
-            ],
             "CeruleanCave": [
                 "colorwild",
                 "wild"
@@ -10270,7 +10577,23 @@
     "GOLEM": {
         "Pokedex Number": 76,
         "Location": {
-            "Wild": [],
+            "Wild": [
+                [
+                    "VictoryRoad3F",
+                    44,
+                    19.921875
+                ],
+                [
+                    "VictoryRoad2F",
+                    46,
+                    19.921875
+                ],
+                [
+                    "VictoryRoad1F",
+                    38,
+                    19.921875
+                ]
+            ],
             "Surf": [],
             "Old Rod": [],
             "Good Rod": [],
@@ -10306,10 +10629,19 @@
             ],
             [
                 47,
+                "SKULL_BASH"
+            ],
+            [
+                55,
                 "EXPLOSION"
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            41,
+            "GRAVELER"
+        ],
         "Stats": {
             "HP": 80,
             "Atk": 110,
@@ -10355,7 +10687,13 @@
             "STRENGTH",
             "FLAMETHROWER"
         ],
-        "Map Color Data": {}
+        "Pokedex": "Once it sheds its skin, its body turns tender and whitish. Its hide hardens when it's exposed to air.",
+        "Map Color Data": {
+            "VictoryRoad": [
+                "colorwild",
+                "wild"
+            ]
+        }
     },
     "PONYTA": {
         "Pokedex Number": 77,
@@ -10426,6 +10764,7 @@
                 "RAPIDASH"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 50,
             "Atk": 85,
@@ -10464,6 +10803,7 @@
             "FLAMETHROWER",
             "EARTHQUAKE"
         ],
+        "Pokedex": "Capable of jumping incredibly high. Its hooves and sturdy legs absorb the impact of a hard landing.",
         "Map Color Data": {
             "Route17": [
                 "colorwild",
@@ -10518,6 +10858,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            40,
+            "PONYTA"
+        ],
         "Stats": {
             "HP": 65,
             "Atk": 100,
@@ -10557,6 +10902,7 @@
             "FLAMETHROWER",
             "EARTHQUAKE"
         ],
+        "Pokedex": "Just loves to run. If it sees something faster than itself, it will give chase at top speed.",
         "Map Color Data": {}
     },
     "SLOWPOKE": {
@@ -10722,6 +11068,7 @@
                 "SLOWBRO"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 90,
             "Atk": 65,
@@ -10771,6 +11118,7 @@
             "FLASH",
             "FLAMETHROWER"
         ],
+        "Pokedex": "Incredibly slow and sluggish. It is quite content to loll about without worrying about the time.",
         "Map Color Data": {
             "SeafoamIsland": [
                 "colorwild",
@@ -10872,6 +11220,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            37,
+            "SLOWPOKE"
+        ],
         "Stats": {
             "HP": 95,
             "Atk": 75,
@@ -10927,6 +11280,7 @@
             "FLASH",
             "FLAMETHROWER"
         ],
+        "Pokedex": "Lives lazily by the sea. If the SHELLDER on its tail comes off, it becomes a SLOWPOKE again.",
         "Map Color Data": {
             "SeafoamIsland": [
                 "colorwild",
@@ -11026,6 +11380,7 @@
                 "MAGNETON"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 25,
             "Atk": 35,
@@ -11061,6 +11416,7 @@
             "SUBSTITUTE",
             "FLASH"
         ],
+        "Pokedex": "It is born with the ability to defy gravity. It floats in air on powerful electromagnetic waves.",
         "Map Color Data": {
             "PowerPlant": [
                 "colorwild",
@@ -11130,6 +11486,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            30,
+            "MAGNEMITE"
+        ],
         "Stats": {
             "HP": 50,
             "Atk": 60,
@@ -11166,6 +11527,7 @@
             "SUBSTITUTE",
             "FLASH"
         ],
+        "Pokedex": "Generates strange radio signals. It raises the temperature by 3.6F degrees within 3,300 feet.",
         "Map Color Data": {
             "PowerPlant": [
                 "colorwild",
@@ -11243,6 +11605,7 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 52,
             "Atk": 65,
@@ -11283,6 +11646,7 @@
             "CUT",
             "FLY"
         ],
+        "Pokedex": "Lives where reedy plants grow. They are rarely seen, so it's thought their numbers are decreasing.",
         "Map Color Data": {
             "Route12": [
                 "colorwild",
@@ -11407,6 +11771,7 @@
                 "DODRIO"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 35,
             "Atk": 85,
@@ -11445,6 +11810,7 @@
             "MEGA_KICK",
             "EARTHQUAKE"
         ],
+        "Pokedex": "Its short wings make flying difficult. Instead, this pokemon runs at high speed on developed legs.",
         "Map Color Data": {
             "Route4": [
                 "colorwild",
@@ -11517,6 +11883,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            31,
+            "DODUO"
+        ],
         "Stats": {
             "HP": 60,
             "Atk": 110,
@@ -11556,6 +11927,7 @@
             "MEGA_KICK",
             "EARTHQUAKE"
         ],
+        "Pokedex": "One of DODUO's 2 heads splits to form a unique species. It runs close to 40 MPH in prairies.",
         "Map Color Data": {
             "Route17": [
                 "colorwild",
@@ -11648,6 +12020,7 @@
                 "DEWGONG"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 65,
             "Atk": 45,
@@ -11688,6 +12061,7 @@
             "SURF",
             "STRENGTH"
         ],
+        "Pokedex": "Loves freezing cold conditions. Relishes swimming in a frigid climate of around 14F degrees.",
         "Map Color Data": {
             "SeafoamIsland": [
                 "colorwild",
@@ -11759,6 +12133,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            34,
+            "SEEL"
+        ],
         "Stats": {
             "HP": 90,
             "Atk": 70,
@@ -11800,6 +12179,7 @@
             "SURF",
             "STRENGTH"
         ],
+        "Pokedex": "Its entire body is a snowy-white. Unharmed by even intense cold, it swims powerfully in icy waters.",
         "Map Color Data": {
             "SeafoamIsland": [
                 "colorwild",
@@ -11939,6 +12319,7 @@
                 "MUK"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 80,
             "Atk": 80,
@@ -11974,6 +12355,7 @@
             "SUBSTITUTE",
             "FLAMETHROWER"
         ],
+        "Pokedex": "Made of hardened sludge. It smells too putrid to touch. Even weeds won't grow in its path.",
         "Map Color Data": {
             "PowerPlant": [
                 "colorwild",
@@ -12076,6 +12458,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            38,
+            "GRIMER"
+        ],
         "Stats": {
             "HP": 105,
             "Atk": 105,
@@ -12112,6 +12499,7 @@
             "SUBSTITUTE",
             "FLAMETHROWER"
         ],
+        "Pokedex": "Smells so awful, it can cause fainting. Through degeneration, it lost its sense of smell.",
         "Map Color Data": {
             "PowerPlant": [
                 "colorwild",
@@ -12198,6 +12586,7 @@
                 "CLOYSTER"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 30,
             "Atk": 65,
@@ -12239,6 +12628,7 @@
             "SUBSTITUTE",
             "SURF"
         ],
+        "Pokedex": "The shell can withstand any attack. However, when it is open, the tender body is exposed.",
         "Map Color Data": {
             "Route17": [
                 "colorfish",
@@ -12253,7 +12643,13 @@
     "CLOYSTER": {
         "Pokedex Number": 91,
         "Location": {
-            "Wild": [],
+            "Wild": [
+                [
+                    "VictoryRoad3F",
+                    48,
+                    19.921875
+                ]
+            ],
             "Surf": [],
             "Old Rod": [],
             "Good Rod": [],
@@ -12293,6 +12689,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "STONE",
+            "WATER_STONE",
+            "SHELLDER"
+        ],
         "Stats": {
             "HP": 50,
             "Atk": 95,
@@ -12335,7 +12736,13 @@
             "SUBSTITUTE",
             "SURF"
         ],
-        "Map Color Data": {}
+        "Pokedex": "For protection, it uses its harderthan-diamonds shell. It also shoots spikes from the shell.",
+        "Map Color Data": {
+            "VictoryRoad": [
+                "colorwild",
+                "wild"
+            ]
+        }
     },
     "GASTLY": {
         "Pokedex Number": 92,
@@ -12609,6 +13016,7 @@
                 "HAUNTER"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 30,
             "Atk": 35,
@@ -12650,6 +13058,7 @@
             "FIRE_BLAST",
             "THUNDER_WAVE"
         ],
+        "Pokedex": "Said to appear in decrepit, deserted buildings. It has no real shape as it appears to be made of a gas.",
         "Map Color Data": {
             "LavenderTown": [
                 "colorwild",
@@ -12777,6 +13186,11 @@
                 "GENGAR"
             ]
         ],
+        "Pre-evolution": [
+            "LEVEL",
+            25,
+            "GASTLY"
+        ],
         "Stats": {
             "HP": 45,
             "Atk": 50,
@@ -12818,6 +13232,7 @@
             "FIRE_BLAST",
             "THUNDER_WAVE"
         ],
+        "Pokedex": "By licking, it saps the victim's life. It causes shaking that won't stop until the victim's demise.",
         "Map Color Data": {
             "LavenderTown": [
                 "colorwild",
@@ -12880,6 +13295,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            50,
+            "HAUNTER"
+        ],
         "Stats": {
             "HP": 60,
             "Atk": 65,
@@ -12933,6 +13353,7 @@
             "FIRE_BLAST",
             "THUNDER_WAVE"
         ],
+        "Pokedex": "A GENGAR is close by if you feel a sudden chill. It may be trying to lay a curse on you.",
         "Map Color Data": {}
     },
     "ONIX": {
@@ -12953,31 +13374,6 @@
                     "RockTunnelB1F",
                     22,
                     1.171875
-                ],
-                [
-                    "VictoryRoad3F",
-                    49,
-                    9.765625
-                ],
-                [
-                    "VictoryRoad2F",
-                    45,
-                    5.078125
-                ],
-                [
-                    "VictoryRoad2F",
-                    47,
-                    5.078125
-                ],
-                [
-                    "VictoryRoad1F",
-                    43,
-                    5.078125
-                ],
-                [
-                    "VictoryRoad1F",
-                    45,
-                    5.078125
                 ]
             ],
             "Surf": [],
@@ -13023,6 +13419,7 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 35,
             "Atk": 45,
@@ -13061,12 +13458,9 @@
             "SUBSTITUTE",
             "STRENGTH"
         ],
+        "Pokedex": "Burrows at high speed in search of food. The tunnels it leaves are used as homes by DIGLETTs.",
         "Map Color Data": {
             "RockTunnel": [
-                "colorwild",
-                "wild"
-            ],
-            "VictoryRoad": [
                 "colorwild",
                 "wild"
             ]
@@ -13137,6 +13531,7 @@
                 "HYPNO"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 60,
             "Atk": 48,
@@ -13184,6 +13579,7 @@
             "FLASH",
             "STRENGTH"
         ],
+        "Pokedex": "If you sleep by it all the time, it will sometimes show you dreams it has eaten in the past.",
         "Map Color Data": {
             "Route11": [
                 "colorwild",
@@ -13234,6 +13630,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            26,
+            "DROWZEE"
+        ],
         "Stats": {
             "HP": 85,
             "Atk": 73,
@@ -13282,6 +13683,7 @@
             "FLASH",
             "STRENGTH"
         ],
+        "Pokedex": "Avoid eye contact if you come across one. It will try to put you to sleep by using its pendulum.",
         "Map Color Data": {}
     },
     "KRABBY": {
@@ -13411,6 +13813,7 @@
                 "KINGLER"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 30,
             "Atk": 105,
@@ -13450,9 +13853,10 @@
             "SURF",
             "STRENGTH"
         ],
+        "Pokedex": "Its pincers are superb weapons. They sometimes break off during battle, but they grow back fast.",
         "Map Color Data": {
             "SeafoamIsland": [
-                "colorfish!50!colorwild",
+                "colorwild!50!colorfish",
                 "multiple"
             ],
             "MountMoon": [
@@ -13486,6 +13890,11 @@
                 [
                     "SeafoamIslandsB3F",
                     30,
+                    9.765625
+                ],
+                [
+                    "VictoryRoad1F",
+                    40,
                     9.765625
                 ],
                 [
@@ -13555,6 +13964,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            28,
+            "KRABBY"
+        ],
         "Stats": {
             "HP": 55,
             "Atk": 130,
@@ -13595,10 +14009,15 @@
             "SURF",
             "STRENGTH"
         ],
+        "Pokedex": "One claw grew massively and as hard as steel. It has 10,000-HP strength. However, it is too heavy.",
         "Map Color Data": {
             "SeafoamIsland": [
-                "colorfish!50!colorwild",
+                "colorwild!50!colorfish",
                 "multiple"
+            ],
+            "VictoryRoad": [
+                "colorwild",
+                "wild"
             ],
             "Route25": [
                 "colorfish",
@@ -13688,6 +14107,7 @@
                 "ELECTRODE"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 40,
             "Atk": 30,
@@ -13726,6 +14146,7 @@
             "FLASH",
             "EGG_BOMB"
         ],
+        "Pokedex": "It is said to camouflage itself as a pokeball. It will self-destruct with very little stimulus.",
         "Map Color Data": {
             "PowerPlant": [
                 "colorwild!50!colorstatic",
@@ -13794,6 +14215,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            30,
+            "VOLTORB"
+        ],
         "Stats": {
             "HP": 60,
             "Atk": 50,
@@ -13834,6 +14260,7 @@
             "FLASH",
             "EGG_BOMB"
         ],
+        "Pokedex": "Stores electrical energy inside its body. Even the slightest shock could trigger a huge explosion.",
         "Map Color Data": {
             "PowerPlant": [
                 "colorstatic",
@@ -13963,6 +14390,7 @@
                 "EXEGGUTOR"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 60,
             "Atk": 40,
@@ -14001,6 +14429,7 @@
             "FLAMETHROWER",
             "FIRE_BLAST"
         ],
+        "Pokedex": "The heads attract each other and spin around. There must be 6 heads for it to maintain balance.",
         "Map Color Data": {
             "Route4": [
                 "colorwild",
@@ -14071,6 +14500,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "STONE",
+            "LEAF_STONE",
+            "EXEGGCUTE"
+        ],
         "Stats": {
             "HP": 95,
             "Atk": 95,
@@ -14113,6 +14547,7 @@
             "FLAMETHROWER",
             "FIRE_BLAST"
         ],
+        "Pokedex": "Its cries are very noisy. This is because each of the 3 heads thinks about whatever it likes.",
         "Map Color Data": {}
     },
     "CUBONE": {
@@ -14203,6 +14638,7 @@
                 "MAROWAK"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 50,
             "Atk": 50,
@@ -14249,6 +14685,7 @@
             "STRENGTH",
             "FLAMETHROWER"
         ],
+        "Pokedex": "Wears the skull of its deceased mother. Its cries echo inside the skull and come out as a sad melody.",
         "Map Color Data": {
             "LavenderTown": [
                 "colorwild",
@@ -14322,6 +14759,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            28,
+            "CUBONE"
+        ],
         "Stats": {
             "HP": 60,
             "Atk": 80,
@@ -14369,6 +14811,7 @@
             "STRENGTH",
             "FLAMETHROWER"
         ],
+        "Pokedex": "Small and weak, this pokemon is adept with its bone club. It has grown more vicious over the ages.",
         "Map Color Data": {
             "SafariZone": [
                 "colorwild",
@@ -14421,6 +14864,7 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 60,
             "Atk": 120,
@@ -14462,6 +14906,7 @@
             "STRENGTH",
             "ROCK_SLIDE"
         ],
+        "Pokedex": "When kicking, the sole of its foot turns as hard as a diamond on impact and destroys its enemy.",
         "Map Color Data": {
             "SaffronCity": [
                 "colorreward",
@@ -14514,6 +14959,7 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 60,
             "Atk": 90,
@@ -14554,6 +15000,7 @@
             "STRENGTH",
             "ROCK_SLIDE"
         ],
+        "Pokedex": "Punches in corkscrew fashion. It can punch its way through a concrete wall in the same way as a drill.",
         "Map Color Data": {
             "SaffronCity": [
                 "colorreward",
@@ -14619,6 +15066,7 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 90,
             "Atk": 55,
@@ -14670,6 +15118,7 @@
             "STRENGTH",
             "FLAMETHROWER"
         ],
+        "Pokedex": "Its tongue spans almost 7 feet and moves more freely than its forelegs. Its licks can cause paralysis.",
         "Map Color Data": {
             "CeruleanCave": [
                 "colorwild",
@@ -14744,6 +15193,7 @@
                 "WEEZING"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 40,
             "Atk": 65,
@@ -14777,6 +15227,7 @@
             "SUBSTITUTE",
             "FLAMETHROWER"
         ],
+        "Pokedex": "In hot places, its internal gases could expand and explode without any warning. Be very careful.",
         "Map Color Data": {
             "CeladonCity": [
                 "colorpurchase",
@@ -14839,6 +15290,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            35,
+            "KOFFING"
+        ],
         "Stats": {
             "HP": 65,
             "Atk": 90,
@@ -14873,6 +15329,7 @@
             "SUBSTITUTE",
             "FLAMETHROWER"
         ],
+        "Pokedex": "It lives and grows by absorbing dust, germs and poison gases that are contained in toxic waste and garbage.",
         "Map Color Data": {}
     },
     "RHYHORN": {
@@ -14965,6 +15422,7 @@
                 "RHYDON"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 80,
             "Atk": 85,
@@ -15005,6 +15463,7 @@
             "STRENGTH",
             "FLAMETHROWER"
         ],
+        "Pokedex": "A pokemon with a one-track mind. Once it charges, it won't stop running until it falls asleep.",
         "Map Color Data": {
             "SafariZone": [
                 "colorwild",
@@ -15095,6 +15554,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            42,
+            "RHYHORN"
+        ],
         "Stats": {
             "HP": 105,
             "Atk": 130,
@@ -15147,6 +15611,7 @@
             "STRENGTH",
             "FLAMETHROWER"
         ],
+        "Pokedex": "Walks on its hind legs. Shows signs of intelligence. Its armor-like hide even repels molten lava.",
         "Map Color Data": {
             "CeruleanCave": [
                 "colorwild",
@@ -15172,6 +15637,21 @@
                     "SafariZoneEast",
                     21,
                     4.296875
+                ],
+                [
+                    "VictoryRoad2F",
+                    48,
+                    5.078125
+                ],
+                [
+                    "VictoryRoad2F",
+                    52,
+                    4.296875
+                ],
+                [
+                    "VictoryRoad2F",
+                    56,
+                    1.171875
                 ]
             ],
             "Surf": [],
@@ -15221,10 +15701,11 @@
             ],
             [
                 60,
-                "SELFDESTRUCT"
+                "EXPLOSION"
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 250,
             "Atk": 5,
@@ -15281,12 +15762,17 @@
             "FLASH",
             "EXPLOSION"
         ],
+        "Pokedex": "A gentle and kindhearted pokemon that shares its nutritious eggs if it sees an injured pokemon.",
         "Map Color Data": {
             "SafariZone": [
                 "colorwild",
                 "wild"
             ],
             "CeruleanCave": [
+                "colorwild",
+                "wild"
+            ],
+            "VictoryRoad": [
                 "colorwild",
                 "wild"
             ]
@@ -15358,6 +15844,7 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 65,
             "Atk": 55,
@@ -15394,6 +15881,7 @@
             "CUT",
             "SHADOW_BALL"
         ],
+        "Pokedex": "Its identity is obscured by masses of thick, blue vines. The vines are said to never stop growing.",
         "Map Color Data": {
             "SafariZone": [
                 "colorwild",
@@ -15463,6 +15951,7 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 105,
             "Atk": 95,
@@ -15513,6 +16002,7 @@
             "STRENGTH",
             "FLAMETHROWER"
         ],
+        "Pokedex": "Raises its young in its belly pouch. Won't run from any fight to keep its young protected.",
         "Map Color Data": {
             "SafariZone": [
                 "colorwild",
@@ -15601,6 +16091,7 @@
                 "SEADRA"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 30,
             "Atk": 40,
@@ -15641,6 +16132,7 @@
             "FLAMETHROWER",
             "FIRE_BLAST"
         ],
+        "Pokedex": "If it senses any danger, it will vigorously spray water or a special type of ink from its mouth.",
         "Map Color Data": {
             "VermilionCity": [
                 "colorfish",
@@ -15719,6 +16211,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            32,
+            "HORSEA"
+        ],
         "Stats": {
             "HP": 55,
             "Atk": 65,
@@ -15760,6 +16257,7 @@
             "FLAMETHROWER",
             "FIRE_BLAST"
         ],
+        "Pokedex": "Touching the back fin causes numbness. It hooks its tail to coral to stay in place while sleeping.",
         "Map Color Data": {
             "Route12": [
                 "colorfish",
@@ -16067,6 +16565,7 @@
                 "SEAKING"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 45,
             "Atk": 67,
@@ -16105,6 +16604,7 @@
             "SUBSTITUTE",
             "SURF"
         ],
+        "Pokedex": "When it is time for them to lay eggs, they can be seen swimming up rivers and falls in large groups.",
         "Map Color Data": {
             "PalletTown": [
                 "colorfish",
@@ -16306,6 +16806,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            33,
+            "GOLDEEN"
+        ],
         "Stats": {
             "HP": 80,
             "Atk": 92,
@@ -16345,6 +16850,7 @@
             "SUBSTITUTE",
             "SURF"
         ],
+        "Pokedex": "It is the male's job to make a nest by carving out boulders in a stream using the horn on its head.",
         "Map Color Data": {
             "CeruleanCity": [
                 "colorfish",
@@ -16528,6 +17034,7 @@
                 "STARMIE"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 30,
             "Atk": 45,
@@ -16571,9 +17078,10 @@
             "SURF",
             "FLASH"
         ],
+        "Pokedex": "As long as the center section is unharmed, it can grow back fully even if it is chopped to bits.",
         "Map Color Data": {
             "SeafoamIsland": [
-                "colorsurf!50!colorfish",
+                "colorfish!50!colorsurf",
                 "multiple"
             ],
             "PalletTown": [
@@ -16649,6 +17157,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "STONE",
+            "WATER_STONE",
+            "STARYU"
+        ],
         "Stats": {
             "HP": 60,
             "Atk": 75,
@@ -16693,6 +17206,7 @@
             "SURF",
             "FLASH"
         ],
+        "Pokedex": "The center section is named the core. People think it is communicating when it glows in 7 colors.",
         "Map Color Data": {}
     },
     "MR_MIME": {
@@ -16744,6 +17258,7 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 40,
             "Atk": 45,
@@ -16791,6 +17306,7 @@
             "SUBSTITUTE",
             "FLASH"
         ],
+        "Pokedex": "Always practices its pantomime act. It makes enemies believe something exists that really doesn't.",
         "Map Color Data": {
             "Route11Gate": [
                 "colortrade",
@@ -16811,6 +17327,21 @@
                     "SafariZoneNorth",
                     25,
                     4.296875
+                ],
+                [
+                    "VictoryRoad1F",
+                    38,
+                    5.078125
+                ],
+                [
+                    "VictoryRoad1F",
+                    40,
+                    4.296875
+                ],
+                [
+                    "VictoryRoad1F",
+                    44,
+                    1.171875
                 ]
             ],
             "Surf": [],
@@ -16860,6 +17391,7 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 70,
             "Atk": 110,
@@ -16895,8 +17427,13 @@
             "CUT",
             "FLY"
         ],
+        "Pokedex": "Leaps out of tall grass and slices prey with its scythes. The movement looks like that of a ninja.",
         "Map Color Data": {
             "SafariZone": [
+                "colorwild",
+                "wild"
+            ],
+            "VictoryRoad": [
                 "colorwild",
                 "wild"
             ]
@@ -16955,6 +17492,7 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 65,
             "Atk": 50,
@@ -17003,6 +17541,7 @@
             "DREAM_EATER",
             "FLASH"
         ],
+        "Pokedex": "Appears to move to a rhythm of its own, as if it were dancing. It wiggles its hips as it walks.",
         "Map Color Data": {
             "CeladonCity": [
                 "colorpurchase",
@@ -17063,6 +17602,7 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 65,
             "Atk": 83,
@@ -17111,6 +17651,7 @@
             "STRENGTH",
             "FLASH"
         ],
+        "Pokedex": "If a major power outage occurs, it is certain that this pokemon has eaten electricity at a power plant.",
         "Map Color Data": {
             "CeladonCity": [
                 "colorpurchase",
@@ -17171,6 +17712,7 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 65,
             "Atk": 95,
@@ -17214,6 +17756,7 @@
             "SUBSTITUTE",
             "STRENGTH"
         ],
+        "Pokedex": "Born in an active volcano. Its body is always cloaked in flames, so it looks like a big ball of fire.",
         "Map Color Data": {
             "CeladonCity": [
                 "colorpurchase",
@@ -17225,6 +17768,11 @@
         "Pokedex Number": 127,
         "Location": {
             "Wild": [
+                [
+                    "VictoryRoad3F",
+                    46,
+                    9.765625
+                ],
                 [
                     "SafariZoneNorth",
                     15,
@@ -17283,6 +17831,7 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 65,
             "Atk": 125,
@@ -17319,7 +17868,12 @@
             "CUT",
             "STRENGTH"
         ],
+        "Pokedex": "Grips its prey in its pincers and squeezes hard! It can't move if it's cold, so it lives in warm places.",
         "Map Color Data": {
+            "VictoryRoad": [
+                "colorwild",
+                "wild"
+            ],
             "SafariZone": [
                 "colorwild",
                 "wild"
@@ -17382,6 +17936,7 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 75,
             "Atk": 100,
@@ -17424,6 +17979,7 @@
             "STRENGTH",
             "FLAMETHROWER"
         ],
+        "Pokedex": "A rowdy pokemon with a lot of stamina. Once running, it won't stop until it hits something.",
         "Map Color Data": {
             "SafariZone": [
                 "colorwild",
@@ -17697,6 +18253,7 @@
                 "GYARADOS"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 20,
             "Atk": 10,
@@ -17715,6 +18272,7 @@
             "SPLASH"
         ],
         "TMHM Moves": [],
+        "Pokedex": "Famous for being very unreliable. It can be found swimming in seas, lakes, rivers and shallow puddles.",
         "Map Color Data": {
             "PalletTown": [
                 "colorfish",
@@ -17883,6 +18441,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            20,
+            "MAGIKARP"
+        ],
         "Stats": {
             "HP": 95,
             "Atk": 125,
@@ -17927,6 +18490,7 @@
             "EARTHQUAKE",
             "FLAMETHROWER"
         ],
+        "Pokedex": "Brutally vicious and enormously destructive. Known for totally destroying cities in ancient times.",
         "Map Color Data": {
             "FuchsiaCity": [
                 "colorfish",
@@ -17983,6 +18547,7 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 130,
             "Atk": 85,
@@ -18029,6 +18594,7 @@
             "SURF",
             "STRENGTH"
         ],
+        "Pokedex": "A gentle soul that can read the minds of people. It can ferry people across the sea on its back.",
         "Map Color Data": {
             "SaffronCity": [
                 "colorgift",
@@ -18095,6 +18661,7 @@
         "Name": "DITTO",
         "Level-Up Moves": [],
         "Evolutions": [],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 48,
             "Atk": 48,
@@ -18113,6 +18680,7 @@
             "TRANSFORM"
         ],
         "TMHM Moves": [],
+        "Pokedex": "When it spots an enemy, its body transfigures into an almost perfect copy of its opponent.",
         "Map Color Data": {
             "CinnabarIsland": [
                 "colorwild",
@@ -18201,6 +18769,7 @@
                 "VAPOREON"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 55,
             "Atk": 55,
@@ -18236,6 +18805,7 @@
             "PAY_DAY",
             "DIG"
         ],
+        "Pokedex": "Its genetic code is unstable, so it could evolve in a variety of ways. There are only a few alive.",
         "Map Color Data": {
             "CeladonCity": [
                 "colorgift",
@@ -18302,6 +18872,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "STONE",
+            "WATER_STONE",
+            "EEVEE"
+        ],
         "Stats": {
             "HP": 130,
             "Atk": 65,
@@ -18343,6 +18918,7 @@
             "PAY_DAY",
             "DIG"
         ],
+        "Pokedex": "Its cell structure is similar to water molecules. It will melt away and become invisible in water.",
         "Map Color Data": {}
     },
     "JOLTEON": {
@@ -18404,6 +18980,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "STONE",
+            "THUNDER_STONE",
+            "EEVEE"
+        ],
         "Stats": {
             "HP": 65,
             "Atk": 65,
@@ -18444,6 +19025,7 @@
             "PAY_DAY",
             "DIG"
         ],
+        "Pokedex": "A sensitive pokemon that easily becomes sad or angry. Every time its mood changes, it charges power.",
         "Map Color Data": {}
     },
     "FLAREON": {
@@ -18505,6 +19087,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "STONE",
+            "FIRE_STONE",
+            "EEVEE"
+        ],
         "Stats": {
             "HP": 65,
             "Atk": 130,
@@ -18543,6 +19130,7 @@
             "PAY_DAY",
             "DIG"
         ],
+        "Pokedex": "It has a flame chamber inside its body. It inhales, then blows out fire that is over 3,000F degrees.",
         "Map Color Data": {}
     },
     "PORYGON": {
@@ -18602,6 +19190,7 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 75,
             "Atk": 60,
@@ -18646,6 +19235,7 @@
             "SUBSTITUTE",
             "FLASH"
         ],
+        "Pokedex": "The only pokemon people anticipate can fly into space. None has managed the feat yet, however.",
         "Map Color Data": {
             "CeladonCity": [
                 "colorpurchase",
@@ -18710,6 +19300,7 @@
                 "OMASTAR"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 35,
             "Atk": 40,
@@ -18747,9 +19338,10 @@
             "SUBSTITUTE",
             "SURF"
         ],
+        "Pokedex": "An ancient pokemon that was recovered from a fossil. It swims by cleverly twisting its 10 tentacles about.",
         "Map Color Data": {
             "CinnabarIsland": [
-                "colortrade!50!colorfossil",
+                "colorfossil!50!colortrade",
                 "multiple"
             ]
         }
@@ -18793,6 +19385,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            39,
+            "OMANYTE"
+        ],
         "Stats": {
             "HP": 70,
             "Atk": 60,
@@ -18835,6 +19432,7 @@
             "SUBSTITUTE",
             "SURF"
         ],
+        "Pokedex": "Sharp beaks ring its mouth. Its shell was too big for it to move freely, so it became extinct.",
         "Map Color Data": {}
     },
     "KABUTO": {
@@ -18894,6 +19492,7 @@
                 "KABUTOPS"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 30,
             "Atk": 80,
@@ -18931,9 +19530,10 @@
             "SUBSTITUTE",
             "SURF"
         ],
+        "Pokedex": "A pokemon that was recovered from a fossil. It uses the eyes on its back while hiding on the sea floor.",
         "Map Color Data": {
             "CinnabarIsland": [
-                "colortrade!50!colorfossil",
+                "colorfossil!50!colortrade",
                 "multiple"
             ]
         }
@@ -18977,6 +19577,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            39,
+            "KABUTO"
+        ],
         "Stats": {
             "HP": 60,
             "Atk": 115,
@@ -19022,6 +19627,7 @@
             "CUT",
             "SURF"
         ],
+        "Pokedex": "A slim and fast swimmer. It slices its prey with its sharp sickles and drinks the body fluids.",
         "Map Color Data": {}
     },
     "AERODACTYL": {
@@ -19077,6 +19683,7 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 80,
             "Atk": 105,
@@ -19119,6 +19726,7 @@
             "ROCK_SLIDE",
             "SWORDS_DANCE"
         ],
+        "Pokedex": "A savage pokemon that died out in ancient times. It was resurrected using DNA taken from amber.",
         "Map Color Data": {
             "CinnabarIsland": [
                 "colorfossil",
@@ -19180,6 +19788,7 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 160,
             "Atk": 110,
@@ -19238,6 +19847,7 @@
             "STRENGTH",
             "FLAMETHROWER"
         ],
+        "Pokedex": "Will eat anything, even if the food happens to be a little moldy. It never gets an upset stomach.",
         "Map Color Data": {
             "Route16Gate": [
                 "colorstatic",
@@ -19286,6 +19896,7 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 90,
             "Atk": 85,
@@ -19327,6 +19938,7 @@
             "SUBSTITUTE",
             "FLY"
         ],
+        "Pokedex": "A legendary bird pokemon. It freezes water that is contained in winter air and makes it snow.",
         "Map Color Data": {
             "SeafoamIsland": [
                 "colorstatic",
@@ -19371,6 +19983,7 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 90,
             "Atk": 90,
@@ -19412,6 +20025,7 @@
             "FLY",
             "FLASH"
         ],
+        "Pokedex": "This legendary bird pokemon is said to appear when the sky turns dark and lightning showers down.",
         "Map Color Data": {
             "PowerPlant": [
                 "colorstatic",
@@ -19456,6 +20070,7 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 90,
             "Atk": 100,
@@ -19495,6 +20110,7 @@
             "FLY",
             "FLAMETHROWER"
         ],
+        "Pokedex": "A legendary bird pokemon. As it flaps its flaming wings, even the night sky will turn red.",
         "Map Color Data": {
             "VictoryRoad": [
                 "colorstatic",
@@ -19568,6 +20184,7 @@
                 "DRAGONAIR"
             ]
         ],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 41,
             "Atk": 64,
@@ -19613,6 +20230,7 @@
             "SURF",
             "FLAMETHROWER"
         ],
+        "Pokedex": "The existence of this mythical pokemon was only recently confirmed by a fisherman who caught one.",
         "Map Color Data": {
             "SafariZone": [
                 "colorfish",
@@ -19671,6 +20289,11 @@
                 "DRAGONITE"
             ]
         ],
+        "Pre-evolution": [
+            "LEVEL",
+            30,
+            "DRATINI"
+        ],
         "Stats": {
             "HP": 61,
             "Atk": 84,
@@ -19717,6 +20340,7 @@
             "SURF",
             "FLAMETHROWER"
         ],
+        "Pokedex": "According to a witness, its body was surrounded by a strange aura that gave it a mystical look.",
         "Map Color Data": {
             "SafariZone": [
                 "colorfish",
@@ -19763,6 +20387,11 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": [
+            "LEVEL",
+            55,
+            "DRAGONAIR"
+        ],
         "Stats": {
             "HP": 91,
             "Atk": 134,
@@ -19813,6 +20442,7 @@
             "FLAMETHROWER",
             "FLY"
         ],
+        "Pokedex": "It is said that this pokemon lives somewhere in the sea and that it flies. However, it is only a rumor.",
         "Map Color Data": {}
     },
     "MEWTWO": {
@@ -19852,6 +20482,7 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 106,
             "Atk": 110,
@@ -19910,6 +20541,7 @@
             "FLASH",
             "FLAMETHROWER"
         ],
+        "Pokedex": "Its DNA is almost the same as MEW's. However, its size and disposition are vastly different.",
         "Map Color Data": {
             "CeruleanCave": [
                 "colorstatic",
@@ -19997,6 +20629,7 @@
             ]
         ],
         "Evolutions": [],
+        "Pre-evolution": null,
         "Stats": {
             "HP": 100,
             "Atk": 100,
@@ -20072,6 +20705,7 @@
             "STRENGTH",
             "FLASH"
         ],
+        "Pokedex": "When viewed through a microscope, this pokemon's short, fine, delicate hair can be seen.",
         "Map Color Data": {
             "VermilionDock": [
                 "colorfish",

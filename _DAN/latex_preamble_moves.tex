@@ -1,0 +1,66 @@
+
+\def\movenamewidth{3cm}
+\def\movetypewidth{2.4cm}
+\def\movepowerwidth{1.2cm}
+\def\moveaccuracywidth{1.2cm}
+\def\moveppwidth{1.2cm}
+\def\moveeffectwidth{9cm}
+\pgfmathsetlengthmacro{\movetypex}{\movetypewidth / 2}
+\pgfmathsetlengthmacro{\movenamex}{\movetypewidth}
+\pgfmathsetlengthmacro{\movepowerx}{\movenamewidth + \movetypewidth + \movepowerwidth / 2}
+\pgfmathsetlengthmacro{\moveaccuracyx}{\movenamewidth + \movetypewidth + \movepowerwidth + \moveaccuracywidth / 2}
+\pgfmathsetlengthmacro{\moveppx}{\movenamewidth + \movetypewidth + \movepowerwidth + \moveaccuracywidth + \moveppwidth / 2}
+\pgfmathsetlengthmacro{\moveeffectx}{\movenamewidth + \movetypewidth + \movepowerwidth + \moveaccuracywidth + \moveppwidth}
+\pgfmathsetlengthmacro{\movetotalwidth}{\movenamewidth + \movetypewidth + \movepowerwidth + \moveaccuracywidth + \moveppwidth + \moveeffectwidth}
+
+\newcommand{\singlemovechart}[2]{
+%#1: total rows
+%#2: list
+\begin{tikzpicture}
+\pgfmathsetlengthmacro{\midy}{0.5cm * \yscale}
+\draw[fill=Black] (0, 0) rectangle (\movetotalwidth, {2 * \midy});
+\node[White, right] at (\movenamex, \midy) {\textsc{\textbf{Name}}};
+\node[White] at (\movetypex, \midy) {\textsc{\textbf{Type}}};
+\node[White] at (\movepowerx, \midy) {\textsc{\textbf{B.P.}}};
+\node[White] at (\moveaccuracyx, \midy) {\textsc{\textbf{ACC.}}};
+\node[White] at (\moveppx, \midy) {\textsc{\textbf{P.P.}}};
+\node[White, right] at (\moveeffectx, \midy) {\textsc{\textbf{Effect}}};
+
+\foreach \name / \type / \power / \accuracy / \pp / \effect [count=\count] in #2
+{
+\pgfmathsetlengthmacro{\boty}{-1cm * \yscale * \count}
+\pgfmathsetlengthmacro{\topy}{\boty + 1cm * \yscale}
+\pgfmathsetlengthmacro{\midy}{\boty + 0.5cm * \yscale}
+\ifnumodd{\count}{}{
+\fill[fill=Gray!30!White] (0, \topy) rectangle (\movetotalwidth, \boty);
+}
+\node[right] at (\movenamex, \midy) {\textsc{\name}};
+\node at (\movepowerx, \midy) {\power};
+\node at (\moveaccuracyx, \midy) {\accuracy};
+\node at (\moveppx, \midy) {\pp};
+\node[anchor=base west,] at (\moveeffectx, {\boty + 0.25 * (1cm * \yscale)}) {\effect};
+\fill[color\type, opacity=0.5] (0, {\boty}) rectangle ({\movetypewidth}, {\topy});
+\draw (\movetypex, \midy) node[rectangle, rounded corners, fill=color\type !30!White, inner sep = 2pt]{\small{\textsc{\type}}};
+}
+\draw (0, {2 * \midy}) rectangle (\movetotalwidth, {#1 * -1cm * \yscale});
+\draw (\moveeffectx, {2 * \midy}) -- (\moveeffectx, {#1 * -1cm * \yscale});
+\draw (\movetypewidth, {2 * \midy}) -- (\movetypewidth, {#1 * -1cm * \yscale});
+\end{tikzpicture}
+}
+
+\newcommand{\allmovecharts}[1]{
+\foreach \chartcommand in #1
+{
+\begin{center}
+~
+
+\vfill
+\centering
+\chartcommand
+\vfill
+
+~
+\end{center}
+\clearpage
+}
+}

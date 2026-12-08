@@ -115,7 +115,7 @@ DEF ANY_FACING EQU $d0
 	db -1 ; end
 
 	hidden_events_for SILPH_CO_5F
-	hidden_event 12,  3, HiddenItems, ELIXER
+	hidden_event 12,  3, HiddenItems, MAX_ETHER
 	db -1 ; end
 
 	hidden_events_for SILPH_CO_9F
@@ -150,7 +150,7 @@ DEF ANY_FACING EQU $d0
 	db -1 ; end
 
 	hidden_events_for UNUSED_MAP_6F
-	hidden_event 14, 11, HiddenItems, MAX_ELIXER
+	hidden_event 14, 11, HiddenItems, MAX_ETHER
 	db -1 ; end
 
 	hidden_events_for SEAFOAM_ISLANDS_B2F
@@ -158,7 +158,7 @@ DEF ANY_FACING EQU $d0
 	db -1 ; end
 
 	hidden_events_for SEAFOAM_ISLANDS_B3F
-	hidden_event  9, 16, HiddenItems, MAX_ELIXER
+	hidden_event  9, 16, HiddenItems, MAX_ETHER
 	db -1 ; end
 
 	hidden_events_for SEAFOAM_ISLANDS_B4F
@@ -172,7 +172,7 @@ DEF ANY_FACING EQU $d0
 
 	hidden_events_for MT_MOON_B2F
 	hidden_event 18, 12, HiddenItems, MOON_STONE
-	hidden_event 33,  9, HiddenItems, ETHER
+	hidden_event 33,  9, HiddenItems, MAX_ETHER
 	db -1 ; end
 
 	hidden_events_for SS_ANNE_B1F_ROOMS
@@ -192,7 +192,7 @@ DEF ANY_FACING EQU $d0
 
 	hidden_events_for UNDERGROUND_PATH_WEST_EAST
 	hidden_event 12,  2, HiddenItems, NUGGET
-	hidden_event 21,  5, HiddenItems, ELIXER
+	hidden_event 21,  5, HiddenItems, MAX_ETHER
 	db -1 ; end
 
 	hidden_events_for ROCKET_HIDEOUT_B1F
@@ -218,7 +218,7 @@ DEF ANY_FACING EQU $d0
 	db -1 ; end
 
 	hidden_events_for POWER_PLANT
-	hidden_event 17, 16, HiddenItems, MAX_ELIXER
+	hidden_event 17, 16, HiddenItems, MAX_ETHER
 	hidden_event 12,  1, HiddenItems, PP_UP
 	db -1 ; end
 
@@ -244,7 +244,7 @@ DEF ANY_FACING EQU $d0
 	hidden_event  8,  45, HiddenItems, FULL_RESTORE
 	hidden_event 17,  72, HiddenItems, PP_UP
 	hidden_event  4,  91, HiddenItems, MAX_REVIVE
-	hidden_event  8, 121, HiddenItems, MAX_ELIXER
+	hidden_event  8, 121, HiddenItems, MAX_ETHER
 	db -1 ; end
 
 	hidden_events_for ROUTE_23
@@ -259,8 +259,8 @@ DEF ANY_FACING EQU $d0
 	db -1 ; end
 
 	hidden_events_for ROUTE_25
-	hidden_event 38,  3, HiddenItems, ETHER
-	hidden_event 10,  1, HiddenItems, ELIXER
+	hidden_event 38,  3, HiddenItems, MAX_ETHER
+	hidden_event 10,  1, HiddenItems, MAX_ETHER
 	db -1 ; end
 
 	hidden_events_for BILLS_HOUSE
@@ -277,7 +277,7 @@ DEF ANY_FACING EQU $d0
 	db -1 ; end
 
 	hidden_events_for ROUTE_9
-	hidden_event 14,  7, HiddenItems, ETHER
+	hidden_event 14,  7, HiddenItems, MAX_ETHER
 	db -1 ; end
 
 	hidden_events_for TRADE_CENTER
@@ -404,7 +404,7 @@ DEF ANY_FACING EQU $d0
 	db -1 ; end
 
 	hidden_events_for POKEMON_TOWER_5F
-	hidden_event  4, 12, HiddenItems, ELIXER
+	hidden_event  4, 12, HiddenItems, MAX_ETHER
 	db -1 ; end
 
 	hidden_events_for MR_FUJIS_HOUSE

@@ -22,6 +22,7 @@ fpath_super_rod = os.path.join(root, "data/wild/super_rod.asm")
 fpath_good_rod = os.path.join(root, "data/wild/good_rod.asm")
 fpath_gc_prices = os.path.join(root, "data/events/prize_mon_levels.asm")
 fpath_trades = os.path.join(root, "data/events/trades.asm")
+fpath_dex_entries = os.path.join(root, "data/pokemon/dex_text.asm")
 
 pkmn_data = {}
 
@@ -103,6 +104,7 @@ with open(fpath_pkmn_evos_moves, "r", encoding="utf-8") as f:
                     key = key_lookup[clean_line.split("EvosMoves:")[0].upper()]
                     pkmn_data[key]["Level-Up Moves"] = []
                     pkmn_data[key]["Evolutions"] = [] 
+                    pkmn_data[key]["Pre-evolution"] = None
                 else:
                     if clean_line == "db 0":
                         READING_EVOS = not READING_EVOS
@@ -110,11 +112,16 @@ with open(fpath_pkmn_evos_moves, "r", encoding="utf-8") as f:
                         evolution_data = clean_line.split(",")
                         if evolution_data[0] == "db EVOLVE_LEVEL":
                             pkmn_data[key]["Evolutions"].append(["LEVEL", int(evolution_data[1].strip()), evolution_data[2].strip()])
+                            # pkmn_data[evolution_data[2].strip()]["Pre-evolution"].append(["LEVEL", int(evolution_data[1].strip()), key])
                         elif evolution_data[0] == "db EVOLVE_ITEM":
                             pkmn_data[key]["Evolutions"].append(["STONE", evolution_data[1].strip(), evolution_data[3].strip()])
                     else:
                         move_data = clean_line.split("db ")[1].split(",")
                         pkmn_data[key]["Level-Up Moves"].append([int(move_data[0]), move_data[1].strip()])
+
+for key in pkmn_data.keys():
+    for type, level, evo in pkmn_data[key]["Evolutions"]:
+        pkmn_data[evo]["Pre-evolution"] = [type, level, key]
 
 ### Pulling stats, types, catch rate, base exp, starting moves, and tm/hm moves from individual files.
 
@@ -166,6 +173,20 @@ for file in os.listdir(dpath_pkmn_data):
             if not READING_TMHM and tmhm_string is not None:
                 pkmn_data[key]["TMHM Moves"] = [move.strip() for move in tmhm_string.replace("\\", "").split(",")] if tmhm_string != "" else []
                 tmhm_string = None
+
+### Dex entries
+with open(fpath_dex_entries, "r", encoding="utf-8") as f:
+    lines = f.read().split('\n')
+    for line in lines:
+        clean_line = line.split(";")[0].strip()
+        if clean_line.startswith("_"):
+            current_pkmn = key_lookup[clean_line.replace("_", "").replace("DexEntry::", "").upper().strip()]
+            pokedex_lines = []
+        elif clean_line == "dex":
+            this_dex_entry = (" ".join(pokedex_lines).replace("- ", "").replace("#MON", "pokemon").replace("# BALL", "pokeball").replace("  ", " ") + ".").replace("..", ".")
+            pkmn_data[current_pkmn]["Pokedex"] = this_dex_entry
+        elif clean_line.startswith("text") or clean_line.startswith("next") or clean_line.startswith("page"):
+            pokedex_lines.append(clean_line.split("\"")[1])
 
 ### Populating encounter locations.
 # (Location, Level, Probability)
@@ -475,35 +496,35 @@ move_data = {}
 MOVE_EFFECT_REPLACEMENT = {
     "ACCURACY_DOWN1_EFFECT":        "Drops the target's accuracy by one stage.",
     "ATTACK_DOWN1_EFFECT":          "Drops the target's attack by one stage.",
-    "ATTACK_DOWN_SIDE_EFFECT":      "33% chance to drop the target's attack by one stage.",
+    "ATTACK_DOWN_SIDE_EFFECT":      "33\\% chance to drop the target's attack by one stage.",
     "ATTACK_TWICE_EFFECT":          "Attacks twice.",
     "ATTACK_UP1_EFFECT":            "Increases the user's attack by one stage.",
     "ATTACK_UP2_EFFECT":            "Increases the user's attack by two stages.",
     "BIDE_EFFECT":                  "Returns double the damage taken to the target.",
-    "BURN_SIDE_EFFECT1":            "10% chance to burn the target.",
-    "BURN_SIDE_EFFECT2":            "30% chance to burn the target.",
+    "BURN_SIDE_EFFECT1":            "10\\% chance to burn the target.",
+    "BURN_SIDE_EFFECT2":            "30\\% chance to burn the target.",
     "CHARGE_EFFECT":                "Charges on this turn and attacks next turn.",
     "CONFUSION_EFFECT":             "Confuses the target.",
-    "CONFUSION_SIDE_EFFECT":        "10% chance to confuse the target.",
+    "CONFUSION_SIDE_EFFECT":        "10\\% chance to confuse the target.",
     "CONVERSION_EFFECT":            "The user copies the target's type.",
     "DEFENSE_DOWN1_EFFECT":         "Drops the target's defense by one stage.",
     "DEFENSE_DOWN2_EFFECT":         "Drops the target's defense by two stages.",
-    "DEFENSE_DOWN_SIDE_EFFECT":     "33% chance to drop the target's attack by one stage.",
+    "DEFENSE_DOWN_SIDE_EFFECT":     "33\\% chance to drop the target's attack by one stage.",
     "DEFENSE_UP1_EFFECT":           "Increases the user's defense by one stage.",
     "DEFENSE_UP2_EFFECT":           "Increases the user's defense by two stages.",
     "DISABLE_EFFECT":               "Disables one of the target's moves.",
-    "DRAIN_HP_EFFECT":              "Heals the user by 50% of the damage dealt.",
+    "DRAIN_HP_EFFECT":              "Heals the user by 50\\% of the damage dealt.",
     "DREAM_EATER_EFFECT":           "Heals the user and fails if the target is not asleep.",
     "EVASION_UP1_EFFECT":           "Increases the user's evaison by one stage.",
     "EXPLODE_EFFECT":               "The user faints after damaging the target.",
-    "FLINCH_SIDE_EFFECT1":          "10% chance to cause the target to flinch.",
-    "FLINCH_SIDE_EFFECT2":          "30% chance to cause the target to flinch.",
+    "FLINCH_SIDE_EFFECT1":          "10\\% chance to cause the target to flinch.",
+    "FLINCH_SIDE_EFFECT2":          "30\\% chance to cause the target to flinch.",
     "FLY_EFFECT":                   "Flies in the air on this turn and attacks next turn.",
-    "FREEZE_SIDE_EFFECT1":          "10% chance to freeze the target.",
+    "FREEZE_SIDE_EFFECT1":          "10\\% chance to freeze the target.",
     "HAZE_EFFECT":                  "Resets stat stages of all pokemon.",
-    "HEAL_EFFECT":                  "Restores 50% of the user's HP.",
+    "HEAL_EFFECT":                  "Restores 50\\% of the user's HP.",
     "HYPER_BEAM_EFFECT":            "The user must recharge on the next turn.",
-    "JUMP_KICK_EFFECT":             "If this attack misses, the user damages itself.",
+    "JUMP_KICK_EFFECT":             "The user damages itself if this attack misses.",
     "LEECH_SEED_EFFECT":            "Drains a bit of the target's HP each turn.",
     "LIGHT_SCREEN_EFFECT":          "Reduces damage from special attacks.",
     "METRONOME_EFFECT":             "The user uses any random move.",
@@ -513,32 +534,32 @@ MOVE_EFFECT_REPLACEMENT = {
     "NO_ADDITIONAL_EFFECT":         "No additional effect.",
     "OHKO_EFFECT":                  "Causes the target to faint.",
     "PARALYZE_EFFECT":              "Paralyzes the target.",
-    "PARALYZE_SIDE_EFFECT1":        "10% chance to paralyze the target.",
-    "PARALYZE_SIDE_EFFECT2":        "30% chance to paralyze the target.",
+    "PARALYZE_SIDE_EFFECT1":        "10\\% chance to paralyze the target.",
+    "PARALYZE_SIDE_EFFECT2":        "30\\% chance to paralyze the target.",
     "PAY_DAY_EFFECT":               "Scatters coins that get collected after the battle.",
     "POISON_EFFECT":                "Poisons the target.",
-    "POISON_SIDE_EFFECT1":          "20% chance to poison the target.",
-    "POISON_SIDE_EFFECT2":          "40% chance to poison the target.",
+    "POISON_SIDE_EFFECT1":          "20\\% chance to poison the target.",
+    "POISON_SIDE_EFFECT2":          "40\\% chance to poison the target.",
     "RAGE_EFFECT":                  "Attack is increased when the user is damaged.",
-    "RECOIL_EFFECT":                "Causes recoil, damaging the user.",
+    "RECOIL_EFFECT":                "Causes recoil which damaging the user.",
     "REFLECT_EFFECT":               "Reduces damage from physical attacks.",
     "SLEEP_EFFECT":                 "Puts the target to sleep.",
     "SPECIAL_DAMAGE_EFFECT":        "",
-    "SPECIAL_DOWN_SIDE_EFFECT":     "33% chance to drop the target's special by one stage.",
+    "SPECIAL_DOWN_SIDE_EFFECT":     "33\\% chance to drop the target's special by one stage.",
     "SPECIAL_UP1_EFFECT":           "Increases the user's special by one stage.",
     "SPECIAL_UP2_EFFECT":           "Increases the user's special by two stages.",
     "SPEED_DOWN1_EFFECT":           "Drops the target's speed by one stage.",
-    "SPEED_DOWN_SIDE_EFFECT":       "33% chance to drop the target's speed by one stage.",
+    "SPEED_DOWN_SIDE_EFFECT":       "33\\% chance to drop the target's speed by one stage.",
     "SPEED_UP2_EFFECT":             "Increases the user's speed by two stages.",
     "SPLASH_EFFECT":                "Has no effect.",
-    "SUBSTITUTE_EFFECT":            "Creates a substitute at the cost of 25% max HP.",
+    "SUBSTITUTE_EFFECT":            "Creates a substitute at the cost of 25\\% max HP.",
     "SUPER_FANG_EFFECT":            "Halves the target's current HP.",
     "SWIFT_EFFECT":                 "Guaranteed to hit.",
     "SWITCH_AND_TELEPORT_EFFECT":   "Causes a wild battle to end.",
     "THRASH_PETAL_DANCE_EFFECT":    "Attacks for 3-4 turns and then confuses the user.",
     "TRANSFORM_EFFECT":             "Transforms the user into the target.",
     "TRAPPING_EFFECT":              "Prevents the target from acting until the effect ends.",
-    "TWINEEDLE_EFFECT":             "Hits twice and has a 33% chance to poison the target.",
+    "TWINEEDLE_EFFECT":             "Hits twice and has a 33\\% chance to poison the target.",
     "TWO_TO_FIVE_ATTACKS_EFFECT":   "Hits 2-5 times.",
 }
 
@@ -548,12 +569,13 @@ MOVE_EFFECT_REPLACEMENT_EXCEPTIONS = {
     "SEISMIC_TOSS": "Deals damage equal to the user's level.",
     "NIGHT_SHADE": "Deals damage equal to the user's level.",
     "DRAGON_RAGE": "Deals 40 damage.",
-    "PSYWAVE": "Deals a random amount of damage, up to 150% of the user's level.",
+    "PSYWAVE": "Deals a random amount of damage.",
     "QUICK_ATTACK": "Usually moves first.",
     "HAYMAKER": "Increased critical hit ratio.",
     "RAZOR_LEAF": "Increased critical hit ratio.",
     "CRABHAMMER": "Increased critical hit ratio.",
     "SLASH": "Increased critical hit ratio.",
+    "COUNTER": "The user retaliates with double damage.",
 }
 
 move_name_dict = {}
@@ -594,14 +616,8 @@ if os.path.exists(fpath_move_data_json):
 with open(fpath_move_data_json, 'w', encoding="utf-8") as f:
     f.write(json.dumps(move_data, indent=4))
 
-# max_learnset = -1
-# max_moves_pkmn = None
-# for pkmn in pkmn_data.keys():
-#     n_level = len(pkmn_data[pkmn]["Level-Up Moves"])
-#     n_start = len(pkmn_data[pkmn]["Starting Moves"])
-#     n_moves = n_level + n_start
-#     if n_moves > max_learnset:
-#         max_moves_pkmn = pkmn
-#         max_learnset = n_moves
-# print(f"{max_moves_pkmn}: {max_learnset}")
-# tentacool
+
+
+# x = dict(sorted(pkmn_data.items(), key=lambda item: item[1]["Base EXP"]))
+# for k, d in x.items():
+#     print(f"{k}: {d['Base EXP']}")

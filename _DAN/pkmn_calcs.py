@@ -13,13 +13,11 @@ fpath_move_data_json = os.path.join(root, "_DAN/move_data.json")
 with open(fpath_move_data_json, "r", encoding="utf-8") as f:
     move_data = json.load(f)
 
+############################
+# Building the pokedex
+############################
+
 pkmn_stat_info = {key: {"all": [], "max": 0, "min": 256} for key in ["HP", "Atk", "Def", "Spd", "Spc", "BST"]}
-pkmn_stat_info["HP"]["Expected Tables"] = 2
-pkmn_stat_info["Atk"]["Expected Tables"] = 1
-pkmn_stat_info["Def"]["Expected Tables"] = 1
-pkmn_stat_info["Spd"]["Expected Tables"] = 1
-pkmn_stat_info["Spc"]["Expected Tables"] = 1
-pkmn_stat_info["BST"]["Expected Tables"] = 2
 
 N = 150
 sample_x = [x * 250 / N for x in range(0, N + 1)]
@@ -82,6 +80,7 @@ for pkmn, this_data in pkmn_data.items():
         "NUM": this_data["Pokedex Number"],
         "Name": this_data["Name"].replace("♀", " (F)").replace("♂", " (M)").replace("MR.MIME", "MR. MIME"),
         "Types": this_data["Types"],
+        "DEX": this_data["Pokedex"],
     }
     learnset_strings = []
     for move in this_data["Starting Moves"]:
@@ -100,24 +99,25 @@ for pkmn, this_data in pkmn_data.items():
     this_pkmn_stats = [this_data["Stats"]["HP"], this_data["Stats"]["Atk"], this_data["Stats"]["Def"], this_data["Stats"]["Spd"], this_data["Stats"]["Spc"], this_data["Stats"]["BST"]]
     this_pkmn_stat_strings = [str(s) for s in this_pkmn_stats]
     pokedex_entry_data[pkmn]["Stat Image"] = "\\statimage{" + '}{'.join(this_pkmn_stat_strings) + "}"
-    evo_data = []
-    for evo_method, evo_param, evo_pkmn in this_data["Evolutions"]:
+    if this_data["Pre-evolution"] is not None:
+        pre_evo_data = this_data["Pre-evolution"]
+        evo_method = pre_evo_data[0]
+        evo_param = pre_evo_data[1]
+        evo_pkmn = pre_evo_data[2]
         if evo_method == "LEVEL":
-            evo_data.append(f"{pkmn_data[evo_pkmn]["Pokedex Number"]}/{evo_pkmn}/level {evo_param}")
+            method_string = f"at level {evo_param}"
         elif evo_method == "STONE":
-            evo_data.append(f"{pkmn_data[evo_pkmn]["Pokedex Number"]}/{evo_pkmn}/{evo_param.replace("_", " ").lower()}")
+            method_string = evo_param.replace("_", " ").lower()
         else:
             print(f"[INVALID EVOLUTION] {pkmn}")
-    if len(evo_data) > 0:
-        pokedex_entry_data[pkmn]["Evo Command"] = "\\evoimg{{" + ", ".join(evo_data) + "}}"
+        name_string = pkmn_data[evo_pkmn]["Name"].title()
+        pokedex_number = pkmn_data[evo_pkmn]["Pokedex Number"]
+        pokedex_entry_data[pkmn]["Evo Command"] = f"\\mapevolines{{{name_string}}}{{{method_string}}}{{{pokedex_number}}}"
     else:
-        pokedex_entry_data[pkmn]["Evo Command"] = "\\noevoimg"
+        pokedex_entry_data[pkmn]["Evo Command"] = ""
     this_location_colors = {}
     key_data = set()
     found_colors = set()
-    if len(this_data["Map Color Data"]) == 0:
-        pokedex_entry_data[pkmn]["Map Data"] = "\\unavailablemap"
-        continue
     for loc, color_data in this_data["Map Color Data"].items():
         color = color_data[0]
         text = color_data[1]
@@ -127,9 +127,7 @@ for pkmn, this_data in pkmn_data.items():
             found_colors.add(color)
     all_map_colors = "{" + ', '.join([f"color{loc}/{color}" for loc, color in this_location_colors.items()]) + "}"
     all_key_colors = "{" + ', '.join(list(key_data)) + "}"
-    pokedex_entry_data[pkmn]["Map Data"] = f"\\drawmap{{{all_key_colors}}}{{{all_map_colors}}}"
-    # print(pkmn)
-    # print(pokedex_entry_data[pkmn]["Evo Command"])
+    pokedex_entry_data[pkmn]["Map Data"] = f"\\mapwithevo{{{all_key_colors}}}{{{all_map_colors}}}{{{pokedex_entry_data[pkmn]['Evo Command']}}}"
 
 pokedex_entry_data_sorted = dict(sorted(pokedex_entry_data.items(), key=lambda item: item[1]["NUM"]))
 
@@ -143,13 +141,85 @@ for pkmn, this_data in pokedex_entry_data_sorted.items():
         this_data['Learnset Image'],
         this_data['Stat Image'],
         this_data['Map Data'],
-        this_data['Evo Command'],
+        this_data['DEX'],
     ]
     list_of_latex_lines.append("\\pkmncard{" + "}{".join(list_of_args) + "}")
     list_of_latex_lines.append("")
     
-fpath_pkmn_data_json = os.path.join(root, "_DAN/pokedex_test.tex")
+fpath_pkmn_data_json = os.path.join(root, "_DAN/latex_content_pokedex.tex")
 if os.path.exists(fpath_pkmn_data_json):
     os.remove(fpath_pkmn_data_json)
 with open(fpath_pkmn_data_json, 'w', encoding="utf-8") as f:
     f.write("\n".join(list_of_latex_lines))
+
+############################
+# Building the moves
+############################
+
+    # "POUND": {
+    #     "Effect": "No additional effect.",
+    #     "Power": 40,
+    #     "Type": "NORMAL",
+    #     "Accuracy": 100,
+    #     "PP": 35,
+    #     "Name": "POUND"
+    # },
+
+PHYSICAL_TYPES = [s.lower() for s in ["NORMAL", "GROUND", "ROCK", "FIGHTING", "DRAGON", "FLYING", "BUG", "POISON"]]
+SPECIAL_TYPES = [s.lower() for s in ["PSYCHIC", "GHOST", "FIRE", "WATER", "GRASS", "ELECTRIC", "ICE"]]
+type_order_dict = {}
+counter = 1
+for t in PHYSICAL_TYPES + SPECIAL_TYPES:
+    type_order_dict[t] = counter
+    counter += 1
+
+for move_key in move_data.keys():
+    effect = move_data[move_key]["Effect"]
+    power = move_data[move_key]["Power"]
+    power_str = str(power)
+    move_data[move_key]["Sort Var"] = power
+    type = move_data[move_key]["Type"].lower()
+    accuracy = move_data[move_key]["Accuracy"]
+    pp = move_data[move_key]["PP"]
+    name = move_data[move_key]["Name"].lower()
+    move_data[move_key]["Is Status"] = power < 1
+    move_data[move_key]["Is Phys"] = power > 0 and type in PHYSICAL_TYPES
+    move_data[move_key]["Is Spec"] = power > 0 and type in SPECIAL_TYPES
+    if move_data[move_key]["Is Status"]:
+        power_str = "--"
+    if effect == "Guaranteed to hit.":
+        accuracy = "$\\infty$"
+    if power == 1:
+        power_str = "--"
+    if effect == "Causes the target to faint.":
+        power_str = "$\\infty$"
+        move_data[move_key]["Sort Var"] = 99999
+    move_data[move_key]["latex"] = f"{name}/{type}/{power_str}/{accuracy}/{pp}/{effect}"
+    
+move_data_sorted = dict(sorted(move_data.items(), key=lambda item: (item[1]["Sort Var"], item[0])))
+
+n_rows = 42
+counter = 1
+lists = []
+this_chunk=[]
+for _, this_move_data in move_data_sorted.items():
+    this_chunk.append(this_move_data["latex"])
+    if counter % n_rows == 0 or counter == len(move_data_sorted):
+        lists.append(this_chunk)
+        this_chunk = []
+    counter += 1
+
+# print(lists)
+
+# print("{" + ", ".join(lists[1]) + "}")
+
+all_latex_lists = []
+for chunk in lists:
+    all_latex_lists.append(f"\\singlemovechart{{{len(chunk)}}}{{{{" + ", ".join(chunk) + "}}")
+move_chart_latex_command = "\\allmovecharts{{" + ", ".join(all_latex_lists) + "}}"
+
+fpath_move_chart_json = os.path.join(root, "_DAN/latex_content_moves.tex")
+if os.path.exists(fpath_move_chart_json):
+    os.remove(fpath_move_chart_json)
+with open(fpath_move_chart_json, 'w', encoding="utf-8") as f:
+    f.write(move_chart_latex_command)

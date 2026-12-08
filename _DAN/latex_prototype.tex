@@ -1,0 +1,83 @@
+\documentclass{article}
+%\usepackage{fourier} % utopia
+%\usepackage{tgbonum} % bonum
+%\usepackage{tgschola} % schola
+%\usepackage{librebaskerville} % baskerville
+%\usepackage{bookman} % bookman
+
+%\usepackage[sfmath]{kpfonts} %% sfmath option only to make math in sans serif. Probablye only for use when base font is sans serif.
+%\renewcommand*\familydefault{\sfdefault} %% Only if the base font of the document is to be sans serif
+%\usepackage[T1]{fontenc}
+
+\usepackage{fontspec}
+\setmainfont{Andika}
+
+\usepackage[margin=1cm]{geometry}
+\usepackage[export]{adjustbox}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usetikzlibrary{calc}
+\usetikzlibrary{backgrounds}
+\usetikzlibrary{fadings}
+\usetikzlibrary{matrix,fit}
+\usepackage[svgnames]{xcolor}
+
+\usepackage{contour}
+\contourlength{0.08em}
+\contournumber{32}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins}
+
+\usepackage{etoolbox}
+
+\graphicspath{{SPRITES/}{ART/}}
+
+\input{latex_preamble_pokedex}
+\input{latex_preamble_moves}
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{latex_content_pokedex}
+\clearpage
+\input{latex_content_moves}
+\end{document}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Big Changes
+\begin{itemize}
+\item The set of usable moves has been improved so that every move is useful.
+\begin{itemize}
+\item Some moves have been upgraded. For example, Leech Life is 80 base power and Egg Bomb is a Grass-type move.
+\item Useless or broken moves, like Focus Energy, have been removed.
+\item Moves like Shadow Ball, Dragon Claw, and Haymaker have been added to improve game balance.
+\end{itemize}
+\item Ghost-type moves (Shadow Ball and Lick) have been reclassified as ``Special'' moves and Dragon-type moves (Dragon Claw) have been reclassified as ``Physical'' moves.
+\item Pokemon learnsets have been improved.
+\begin{itemize}
+\item All pokemon should naturally learn at least one viable late-game move that matches one of their types. For example, Aerodactyl learns Drill Peck and Rock Slide.
+\item An attempt was made to maintain each Pokemon's design and vision, but I can get carried away sometimes.
+\end{itemize}
+\item Some quality of life changes have been made to improve the overall experience.
+\begin{itemize}
+\item All Pokemon that originally evolved through trading now evolve by level-up.
+\item All 151 Pokemon in the Pokedex are available naturally.
+\item The price of Game Corner prizes has been reduced.
+\item Safari Balls are now guaranteed to catch pokemon.
+\item All non-legendary Pokemon have the maximum possible catch rate.
+\end{itemize}
+\item Some aspects of the game have been rebalanced.
+\begin{itemize}
+\item Basic potions are nearly free, but all other healing items are more expensive. This is to encourage healing outside of battle but make item use in battle more strategic.
+\item All status healing items have been converted to Full Heals, all PP restoring items have been converted to Max Ethers, and all Repels have been converted to Max Repels. This is done to conserve bag space.
+\end{itemize}
+\item Two pokemon have had their types changed:
+\begin{itemize}
+\item Parasect (but not Paras) is now Bug/Ghost instead of Bug/Grass.
+\item Gyarados is now Water/Dragon instead of Water/Flying.
+\end{itemize}
+\end{itemize}
+
+\end{document}

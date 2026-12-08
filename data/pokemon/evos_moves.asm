@@ -1185,7 +1185,8 @@ GeodudeEvosMoves:
 	db 21, SELFDESTRUCT
 	db 26, ROLLING_KICK
 	db 31, EARTHQUAKE
-	db 36, EXPLOSION
+	db 34, SKULL_BASH
+	db 37, EXPLOSION
 	db 0
 
 GravelerEvosMoves:
@@ -1198,7 +1199,8 @@ GravelerEvosMoves:
 	db 21, SELFDESTRUCT
 	db 29, ROLLING_KICK
 	db 36, EARTHQUAKE
-	db 43, EXPLOSION
+	db 43, SKULL_BASH
+	db 50, EXPLOSION
 	db 0
 
 GolemEvosMoves:
@@ -1210,7 +1212,8 @@ GolemEvosMoves:
 	db 21, SELFDESTRUCT
 	db 29, ROLLING_KICK
 	db 36, EARTHQUAKE
-	db 47, EXPLOSION
+	db 47, SKULL_BASH
+	db 55, EXPLOSION
 	db 0
 
 MachopEvosMoves:
@@ -1229,7 +1232,7 @@ MachopEvosMoves:
 
 MachokeEvosMoves:
 ; Evolutions
-	db EVOLVE_LEVEL, 50, MACHOKE
+	db EVOLVE_LEVEL, 50, MACHAMP
 	db 0
 ; Learnset
 	db 20, LOW_KICK
@@ -2151,7 +2154,7 @@ ChanseyEvosMoves:
 	db 42, DEFENSE_CURL
 	db 48, LIGHT_SCREEN
 	db 54, EGG_BOMB
-	db 60, SELFDESTRUCT
+	db 60, EXPLOSION
 	db 0
 
 MewEvosMoves:

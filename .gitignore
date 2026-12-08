@@ -41,4 +41,5 @@ _DAN/*.pdf
 _DAN/ART/*
 _DAN/SPRITES/*
 _DAN/*.dvi
+_DAN/*.toc
 .virt

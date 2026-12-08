@@ -1,39 +1,3 @@
-\documentclass{article}
-%\usepackage{fourier} % utopia
-%\usepackage{tgbonum} % bonum
-%\usepackage{tgschola} % schola
-%\usepackage{librebaskerville} % baskerville
-%\usepackage{bookman} % bookman
-
-%\usepackage[sfmath]{kpfonts} %% sfmath option only to make math in sans serif. Probablye only for use when base font is sans serif.
-%\renewcommand*\familydefault{\sfdefault} %% Only if the base font of the document is to be sans serif
-%\usepackage[T1]{fontenc}
-
-\usepackage{fontspec}
-\setmainfont{Andika}
-%\setmainfont{Blue Highway}
-
-\usepackage[margin=1cm]{geometry}
-\usepackage[export]{adjustbox}
-
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta}
-\usetikzlibrary{calc}
-\usetikzlibrary{backgrounds}
-\usetikzlibrary{fadings}
-\usepackage[svgnames]{xcolor}
-
-\usepackage{contour}
-\contourlength{0.08em}
-\contournumber{32}
-
-\usepackage{tcolorbox}
-\tcbuselibrary{skins}
-
-\usepackage{etoolbox}
-
-\graphicspath{{SPRITES/}{ART/}}
-
 %%% Fixed Colors
 
 \colorlet{color_HP}{GreenYellow}
@@ -91,6 +55,7 @@
 
 % Used in the map
 \def\mapscale{0.5}
+\def\mapeps{1pt}
 \pgfmathsetlengthmacro{\rc}{2pt * \mapscale}
 \pgfmathsetlengthmacro{\ms}{0.7cm * \mapscale}
 \pgfmathsetlengthmacro{\dd}{\ms / 2}
@@ -98,13 +63,51 @@
 \pgfmathsetlengthmacro{\cir}{0.6 * \sq / \mapscale}
 \pgfmathsetlengthmacro{\mapmidX}{((-1cm - \sq) + (4.5cm + \sq)) / 2}
 \pgfmathsetlengthmacro{\mapmidY}{((-2.25cm - \ms / 2) + (3.25cm + \dd / 2)) / 2}
+\def\maplabeltext{{\scriptsize{\textsc{locations}}}}
+\pgfmathsetlengthmacro{\maplabelwidth}{width("\maplabeltext")}
+\def\mapevoimgwidth{1cm}
+\def\mapevotextwidth{3.25cm}
+\pgfmathsetlengthmacro{\calcmapevoimgwidth}{\mapevoimgwidth * \mapscale}
+
+\newtcolorbox{MapBox}{
+title=\textsc{Availability},
+lower separated=false,
+colback=white,
+colframe=black,
+colbacktitle=white,
+coltitle=black,
+width=155pt,
+center upper,
+left=2pt,
+right=1pt,
+bottom=1pt,
+enhanced,
+attach boxed title to top left={yshift=-0.1in, xshift=0.1in},
+boxed title style={boxrule=0pt, colframe=white,},
+}
+
+% this is the box that wraps around the pokedex
+\newtcolorbox{PokedexBox}{
+title=\textsc{Pokedex},
+lower separated=false,
+colback=white,
+colframe=black,
+colbacktitle=white,
+coltitle=black,
+%hbox,
+left=2pt,
+right=1pt,
+bottom=1pt,
+width=155pt,
+flushleft upper,
+enhanced,
+attach boxed title to top left={yshift=-0.1in, xshift=0.1in},
+boxed title style={boxrule=0pt, colframe=white,},
+}
 
 % used in the cards
 \def\maxnumberofmoves{12}
 \def\imagewidth{3cm}
-
-% used in the evolution image
-\def\evolistinnersep{3pt}
 
 %%% Helper functions
 
@@ -131,22 +134,11 @@
 }
 \makeatother
 
-\newcommand{\densityfunction}[2]{%
-\draw[#1!50!Black, fill=#1!50!White, ultra thin] plot[yshift={-\count cm}] file {#2.table};
-}
-\newcommand{\statlabel}[2]{%
-\draw (0, {-#1 + 0.5}) node[left, inner sep=2pt] {\textsc{#2}};
-}
-\newcommand{\statdecorators}[4]{%
-\ifnumcomp{#2}{>}{#3}{%
-\draw[fill=#4, fill opacity=0.6] (0, {-\count}) rectangle (1, {-\count + 1});
-\filldraw[red, fill=red, path fading=west] (0.8, {-\count}) rectangle (1, {-\count + 1});
-}{%
-\draw[fill=#4, fill opacity=0.6] (0, {-\count}) rectangle ({#2 / #3}, {-\count + 1});
-}
-\draw (0, {-#1 + 0.5}) node[right] {\contour{White}{\texttt{#2}}};
-\draw[ultra thin] (0, {-#1})--(1, {-#1});
-}
+\def\spriteheight{1.2cm}
+\def\borderthickness{1.5pt}
+\def\raiseboxheightsprite{-2pt}
+\pgfmathsetlengthmacro{\raiseboxheightnum}{\raiseboxheightsprite - \borderthickness}
+\pgfmathsetlengthmacro{\numheight}{\spriteheight + \borderthickness}
 
 % This is the tcolorbox definition that gets used in each card.
 \newtcolorbox{PKMNCard}[4]{%
@@ -156,13 +148,47 @@
   top=2pt,
   bottom=3pt,
   colback=white,
-  colbacktitle=#2,
+  coltitle=Black,
   colframe=Black,
   toptitle=1pt,
   fonttitle=\scshape,
   before skip=2em,
-  title={\smash{\raisebox{-2pt}{\includegraphics[height=1.2cm, cframe=Black 1.5pt]{#3}}}%
-  	\hspace{1em}\Huge #1\phantom{('qQ)}\hfill\##4},
+%  % ex 1
+%  title style={left color=#2!25!White, right color=#2!25!Black},
+%  title={\smash{\raisebox{\raiseboxheightsprite}{\includegraphics[height=\spriteheight, cframe=Black \borderthickness]{#3}}}%
+%  	\hspace{1em}\Huge \textcolor{Black}{#1}\phantom{('qQ)}\hfill\textcolor{White}{\##4}},
+%  % ex 2
+%  title style={left color=#2!25!Black, right color=#2!25!White},
+%  title={\smash{\raisebox{\raiseboxheightsprite}{\includegraphics[height=\spriteheight, cframe=Black \borderthickness]{#3}}}%
+%  	\hspace{1em}\Huge \textcolor{White}{#1}\phantom{('qQ)}\hfill\textcolor{Black}{\##4}},
+  % ex 3
+  title style={left color=Black!75!#2, right color=#2},
+  title={\smash{\raisebox{\raiseboxheightsprite}{\includegraphics[height=\spriteheight, cframe=Black \borderthickness]{#3}}}%
+  	\hspace{1em}\Huge \textcolor{White}{#1}\phantom{('qQ)}\hfill\smash{\raisebox{\raiseboxheightnum}{\begin{tikzpicture}\node[fill=White, draw, line width=\borderthickness, rectangle, minimum height=\numheight] at (0, 0){\huge{\##4}};\end{tikzpicture}}}},
+%  % ex 4
+%  title style={left color=White!75!#2, right color=#2},
+%  title={\smash{\raisebox{\raiseboxheightsprite}{\includegraphics[height=\spriteheight, cframe=Black \borderthickness]{#3}}}%
+%  	\hspace{1em}\Huge \textcolor{Black}{#1}\phantom{('qQ)}\hfill\smash{\raisebox{\raiseboxheightnum}{\begin{tikzpicture}\node[fill=White, draw, line width=\borderthickness, rectangle, minimum height=\numheight] at (0, 0){\huge{\##4}};\end{tikzpicture}}}},
+}
+
+% used in the stat image
+\newcommand{\densityfunction}[3]{%
+\draw[#1!50!Black, fill=#1!50!White, ultra thin] plot[yshift={-#3 cm}] file {#2.table};
+}
+\newcommand{\statlabel}[2]{%
+\draw (0, {-#1 + 0.5}) node[left, inner sep=2pt] {\textsc{#2}};
+}
+\newcommand{\statdecorators}[4]{%
+\ifnumcomp{#2}{>}{#3}{%
+\draw[left color=White, right color=#4, fill opacity=0.7] (0, {-\count}) rectangle (1, {-\count + 1});
+\filldraw[red, fill=red, path fading=west] (0.8, {-\count}) rectangle (1, {-\count + 1});
+}{%
+\draw[left color=White, right color=#4, fill opacity=0.7] (0, {-\count}) rectangle ({#2 / #3}, {-\count + 1});
+%\filldraw[fill=#4, fill opacity=0.8, path fading=west] (0, {-\count}) rectangle ({#2 / #3}, {-\count + 1});
+%\draw (0, {-\count}) rectangle ({#2 / #3}, {-\count + 1});
+}
+\draw (0, {-#1 + 0.5}) node[right] {\contour{White}{\texttt{#2}}};
+\draw[ultra thin] (0, {-#1})--(1, {-#1});
 }
 
 %%% Main graphical macros
@@ -172,32 +198,32 @@
 \newcommand{\statimage}[6]{
 \begin{tikzpicture}[xscale=\xscale, yscale=\yscale]
 \def\count{1}
-\densityfunction{color_HP}{pdf_HP}
+\densityfunction{color_HP}{pdf_HP}{\count}
 \statlabel{\count}{hit points}
 \statdecorators{\count}{#1}{\MAXSTAT}{color_HP}
 
 \def\count{2}
-\densityfunction{color_Atk}{pdf_Atk}
+\densityfunction{color_Atk}{pdf_Atk}{\count}
 \statlabel{\count}{attack}
 \statdecorators{\count}{#2}{\MAXSTAT}{color_Atk}
 
 \def\count{3}
-\densityfunction{color_Def}{pdf_Def}
+\densityfunction{color_Def}{pdf_Def}{\count}
 \statlabel{\count}{defense}
 \statdecorators{\count}{#3}{\MAXSTAT}{color_Def}
 
 \def\count{4}
-\densityfunction{color_Spd}{pdf_Spd}
+\densityfunction{color_Spd}{pdf_Spd}{\count}
 \statlabel{\count}{speed}
 \statdecorators{\count}{#4}{\MAXSTAT}{color_Spd}
 
 \def\count{5}
-\densityfunction{color_Spc}{pdf_Spc}
+\densityfunction{color_Spc}{pdf_Spc}{\count}
 \statlabel{\count}{special}
 \statdecorators{\count}{#5}{\MAXSTAT}{color_Spc}
 
 \def\count{6}
-\densityfunction{color_BST}{pdf_BST}
+\densityfunction{color_BST}{pdf_BST}{\count}
 \statlabel{\count}{total}
 \statdecorators{\count}{#6}{\MAXBST}{color_BST}
 
@@ -307,12 +333,34 @@
 }
 }
 
-% This is a helper function used to make the maps.
-% It is a series of lines to be used in a tikzpicture.
-% There are two map functions that use it.
-\newcommand{\tikzmaplines}{%
-\tiny
+\newcommand{\mapevolines}[3]{
+% #1: name
+% #2: method
+% #3: pokedex number
+\node[below right] at ( $ (nEVO) + ({\mapevoimgwidth}, {0.5 * \mapevoimgwidth}) $ ) {\scriptsize{#1}};
+\node[right] at ( $ (nEVO) + ({\mapevoimgwidth}, {-0.25 * \mapevoimgwidth}) $ ) {\tiny{\textsc{#2}}};
+\draw[fill=Black!65!White] ( $ (nEVO) + ({-\mapeps}, {\mapevoimgwidth / 2 + \mapeps}) $ ) -- %
+( $ (nEVO) + ({-0.5 * \mapevoimgwidth - 2 * \mapeps}, {\mapevoimgwidth / 2 + \mapeps}) $ ) -- %
+( $ (nEVO) + ({-0.5 * \mapevoimgwidth - 2 * \mapeps}, {-\mapevoimgwidth / 2 - \mapeps}) $ ) -- %
+( $ (nEVO) + ({-\mapeps}, {-\mapevoimgwidth / 2 - \mapeps}) $ );
+\node at ( $ (nEVO) + ({\mapevoimgwidth / 2}, 0)$ ) {\includegraphics[height=\calcmapevoimgwidth, width=\calcmapevoimgwidth]{ART#3.png}};
+\draw[Black!65!White] ( $ (nEVO) + ({-0.5 * \mapevoimgwidth - 2 * \mapeps}, {\mapevoimgwidth / 2 + \mapeps}) $ ) rectangle ( $ (nEVO) + ({\mapevoimgwidth + \mapevotextwidth}, {-\mapevoimgwidth / 2 - \mapeps}) $ );
+\node[color=White, rotate=90] at ( $ (nEVO) + ({-0.25 * \mapevoimgwidth - 1.5 * \mapeps}, 0) $ ) {\textbf{EVO}};
+}
 
+\newcommand{\mapwithevo}[3]{
+% #1: map legend data
+% #2: color list for the locations
+% #3: evo command
+\begin{MapBox}
+\begin{tikzpicture}[scale=\mapscale]
+\resetmapcolors
+\foreach \thecolorkey / \thecolor in #2
+{
+\xglobal\colorlet{\thecolorkey}{\thecolor}
+}
+
+\tiny
 \coordinate (nViridianCity) at (0, 0);
 \coordinate (nPalletTown) at (0, -1cm);
 \coordinate (nPewterCity) at (0, 2cm);
@@ -338,6 +386,7 @@
 \coordinate (nEndRoute22) at (-1cm, 0);
 \coordinate (nEndRoute24) at (3cm, 3.25cm);
 \coordinate (nEndRoute25) at (4.25cm, 3.25cm);
+\coordinate (nEVO) at ({4.275cm}, {-2cm});
 
 \drawrectpath{colorRoute1}{nPalletTown}{nViridianCity}
 \drawrectpath{colorRoute2}{nViridianCity}{nPewterCity}
@@ -404,87 +453,21 @@
 
 \node[right] at ({4.5cm + \sq + 3.5 * \cir}, {\mapmidY}) {\phantom{\scriptsize{\textsc{MULTIPLE}}}};
 \node[right] at ({4.5cm + \sq + 3.5 * \cir}, {\mapmidY}) {\phantom{\scriptsize{\textsc{PURCHASE}}}};
-\node[rotate=90] at ({-1cm - \sq - 4 * \cir}, \mapmidY) {\phantom{\underline{\small{\textsc{locations}}}}};
-}
-
-%% This is here to draw a map that shows availability
-%\newcommand{\drawmap}[2]{
-%\begin{tikzpicture}[scale=\mapscale]
-%\resetmapcolors
-%\foreach \thecolorkey / \thecolor in #2
-%{
-%\xglobal\colorlet{\thecolorkey}{\thecolor}
-%}
-%
-%\tikzmaplines
-%
-%\foreach \keycount / \keycolor / \keytext in #1
-%{
-%\draw[\keycolor, fill=\keycolor] ({2.5cm}, {-2cm - \keycount * 3.5 * \cir}) circle(\cir);
-%\node[right] at ({2.5cm + \cir}, {-2cm - \keycount * 3.5 * \cir}) {\scriptsize{\textsc{\keytext}}};
-%}
-%\end{tikzpicture}
-%}
-
-% This is here to draw a map that shows availability
-\newcommand{\drawmap}[2]{
-\begin{tikzpicture}[scale=\mapscale]
-\resetmapcolors
-\foreach \thecolorkey / \thecolor in #2
-{
-\xglobal\colorlet{\thecolorkey}{\thecolor}
-}
-
-\tikzmaplines
+\draw[White] ( $ (nEVO) + ({-0.5 * \mapevoimgwidth - 2 * \mapeps}, {\mapevoimgwidth / 2 + \mapeps}) $ ) rectangle ( $ (nEVO) + ({\mapevoimgwidth + \mapevotextwidth}, {-\mapevoimgwidth / 2 - \mapeps}) $ );
 
 \foreach \keycolor / \keytext [count=\keycount] in #1
 {
-\draw[\keycolor, fill=\keycolor] ({4.5cm + \sq + 3 * \cir}, {\mapmidY + (3 - \keycount) * 3.5 * \cir}) circle(\cir);
-\node[right] at ({4.5cm + \sq + 3.5 * \cir}, {\mapmidY + (3 - \keycount) * 3.5 * \cir}) {\scriptsize{\textsc{\keytext}}};
-}
-\node[rotate=90] at ({-1cm - \sq - 4 * \cir}, \mapmidY) {\underline{\small{\textsc{locations}}}};
-\end{tikzpicture}
+\draw[\keycolor, fill=\keycolor] ({4.5cm + \sq + 3 * \cir}, {\mapmidY + (2.5 - \keycount) * 3.5 * \cir}) circle(\cir);
+\node[right] at ({4.5cm + \sq + 3.5 * \cir}, {\mapmidY + (2.5 - \keycount) * 3.5 * \cir}) {\scriptsize{\textsc{\keytext}}};
 }
 
-% THis is a map showing that a pokemon is not available.
-\newcommand{\unavailablemap}{
-\begin{tikzpicture}[scale=\mapscale]
-\resetmapcolors
-\tikzmaplines
-
-\node[fill=White, draw, thick, rectangle, inner sep = 0.5pt] at (\mapmidX, \mapmidY) {\normalsize{\textsc{\begin{tabular}{c} only \\ available \\ through \\ evolution \end{tabular}}}};
+#3 % EX: \mapevolines{bulbasaur}{at level 16}{1}
 \end{tikzpicture}
+\end{MapBox}
 }
 
-\newcommand{\evolist}[1]{%
-\begin{tikzpicture}
-\def\evoscalingfactorY{1.6}
-\pgfmathsetlengthmacro{\evoimgsize}{1cm * \yscale * \evoscalingfactorY * 0.7}
-\foreach \dex / \name / \method [count=\count] in #1
-{
-\draw ({-\evoimgsize - 2 * \evolistinnersep}, {-1cm * \evoscalingfactorY * \yscale}) -- ({2.6cm}, {-1cm * \evoscalingfactorY * \yscale});
-\node[right] at (0, {-1cm * \evoscalingfactorY * (\count + 0.3) * \yscale}) {\small{\textsc{\name}}};
-\node[right] at (0, {-1cm * \evoscalingfactorY * (\count + 0.7) * \yscale}) {\small{\textsc{\method}}};
-\node[left, inner sep=\evolistinnersep] at (0, {-1cm * \evoscalingfactorY * (\count + 0.5) * \yscale}) {\includegraphics[height=\evoimgsize, width=\evoimgsize]{ART\dex .png}};
-\draw ({-\evoimgsize - 2 * \evolistinnersep}, {-1cm * \evoscalingfactorY * (\count) * \yscale}) -- ({-\evoimgsize - 2 * \evolistinnersep}, {-1cm * \evoscalingfactorY * (\count + 1) * \yscale}) -- ({2.6cm}, {-1cm * \evoscalingfactorY * (\count + 1) * \yscale}) -- ({2.6cm}, {-1cm * \evoscalingfactorY * (\count) * \yscale});
-}
-\end{tikzpicture}
-}%{1/5/jolteon/thunder stone, 2/6/vaporeon/water stone, 3/7/flareon/fire stone}
-
-\newtcolorbox{TypeBox}[1]{colback=#1!15!white, colframe=#1, halign=flush center, boxrule=2pt, width=\imagewidth, fontupper=\scshape}
-\newcommand{\typebox}[1]{\begin{TypeBox}{color#1}#1\end{TypeBox}}
-
-\newcommand{\evoimg}[1]{%
-\begin{tikzpicture}
-\node[above, inner sep=0] at (0, 0) {\textsc{evolves into\ldots}};
-\node[below] at (0, 0) {\evolist{#1}};
-\end{tikzpicture}
-}
-\newcommand{\noevoimg}{%
-\begin{tikzpicture}
-\node[draw, rectangle] at (0, 0) {\normalsize{\textsc{\begin{tabular}{c} no known \\ evolution \end{tabular}}}};
-\end{tikzpicture}
-}
+\newtcolorbox{TypeBox}[1]{colback=#1!75!white, colframe=#1!50!Black, halign=flush center, boxrule=2pt, width=\imagewidth, fontupper=\scshape}
+\newcommand{\typebox}[1]{\begin{TypeBox}{color#1}\contour{White}{#1}\end{TypeBox}}
 
 % This builds the tikzpicture that governs the layout of each card.
 \newcommand{\pkmncard}[8]{%
@@ -495,7 +478,7 @@
 %#5: learnset data
 %#6: stats command
 %#7: map command
-%#8: Evo info {5/jolteon/thunder stone, 6/vaporeon/water stone, 7/flareon/fire stone}
+%#8: pokedex text
 \colorlet{thispkmncolor}{color#2!50!color#3}
 \begin{PKMNCard}{#1}{thispkmncolor}{SPRITE#4.png}{#4}
 \begin{tikzpicture}
@@ -507,7 +490,7 @@
 \pgfmathsetlengthmacro{\statsX}{(\statlabelwidth + 1cm * \xscale) / 2}
 \pgfmathsetlengthmacro{\statsY}{-\bbheight + (1cm * 6 * \yscale / 2)}
 \pgfmathsetlengthmacro{\mapX}{((\statlabelwidth + 1cm * \xscale) + (\linewidth - (\learnsettablelevelwidth + \learnsettabletypewidth + \learnsettablemovewidth))) / 2}
-\pgfmathsetlengthmacro{\mapY}{\statsY}
+\pgfmathsetlengthmacro{\mapY}{\statsY + 0.65cm * \yscale}
 \pgfmathsetlengthmacro{\imageY}{(-\bbheight + (1cm * 6 * \yscale)) / 2}
 \pgfmathsetlengthmacro{\imageX}{\statsX / 2}
 \pgfmathsetlengthmacro{\typeX}{\statsX * 3 / 2}
@@ -520,24 +503,15 @@
 \node at (\typeX, {2 * \imageY / 3}) {\typebox{#2}};
 \node at (\typeX, {4 * \imageY / 3}) {\typebox{#3}};
 }
-\node at (\evoX, \evoY) {#8};
-\node at (\imageX, \imageY) {\includegraphics[height=\imagewidth, width=\imagewidth]{ART#4.png}};
+%\node at (\evoX, \evoY) {#8};
+\node (artNODE) at (\imageX, \imageY) {\includegraphics[height=\imagewidth, width=\imagewidth]{ART#4.png}};
+%\node[below right, fill=white, draw, rectangle] at (0, 0) {\Huge{\##4}};
 \node at (\learnsetX, \learnsetY) {\learnsetimage{#5}};
 \node at (\statsX, \statsY) {#6};
-\node at (\mapX, \mapY) {#7};
+\node (mapNODE) at (\mapX, \mapY) {#7};
+%  \path ($(mapNODE.north east)-(mapNODE.south west)$);
+%  \pgfgetlastxy{\mapNODEwidth}{\mapNODEheight}
+\node at ( $(mapNODE.north)!.50!(\mapX, 0)$ ) {\begin{PokedexBox}#8\end{PokedexBox}};
 \end{tikzpicture}
 \end{PKMNCard}
 }
-
-\begin{document}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\input{pokedex_test}
-\end{document}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-%\pkmncard{Chansey}{normal}{normal}{113}{{--/normal/doubleslap, --/normal/growl, 12/normal/sing, 18/psychic/psybeam, 24/ice/ice punch, 30/fire/fire punch, 36/normal/softboiled, 42/normal/defense curl, 48/psychic/light screen, 54/grass/egg bomb, 60/normal/selfdestruct}}{\statimage{250}{5}{5}{50}{105}{415}}{\drawmap{{colorwild/wild}}{{colorSafariZone/colorwild, colorCeruleanCave/colorwild}}}{\noevoimg}
-
-\pkmncard{Dratini}{dragon}{dragon}{147}{{--/normal/leer, --/dragon/dragon rage, --/normal/wrap, 10/normal/body slam, 20/electric/thunder wave, 30/psychic/agility, 40/dragon/dragon claw, 50/normal/hyper beam}}{\statimage{41}{64}{45}{50}{50}{250}}{\drawmap{{colorfish/fish}}{{colorSafariZone/colorfish}}}{\evoimg{{148/DRAGONAIR/level 30}}}
-
-\end{document}

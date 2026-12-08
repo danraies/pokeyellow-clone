@@ -19,7 +19,7 @@ ItemPrices::
 	bcd3 4000  ; MAX_POTION
 	bcd3 2400  ; HYPER_POTION
 	bcd3 1200  ; SUPER_POTION
-	bcd3 25    ; POTION
+	bcd3 5     ; POTION
 	bcd3 0     ; BOULDERBADGE
 	bcd3 0     ; CASCADEBADGE
 	bcd3 0     ; THUNDERBADGE
@@ -80,7 +80,7 @@ ItemPrices::
 	bcd3 0     ; SUPER_ROD
 	bcd3 9999  ; PP_UP
 	bcd3 0     ; ETHER
-	bcd3 0     ; MAX_ETHER
+	bcd3 9999  ; MAX_ETHER
 	bcd3 0     ; ELIXER
 	bcd3 0     ; MAX_ELIXER
 	assert_table_length NUM_ITEMS
