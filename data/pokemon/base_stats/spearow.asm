@@ -16,7 +16,8 @@
 	; tm/hm learnset
 	tmhm RAZOR_WIND,   WHIRLWIND,    TOXIC,        TAKE_DOWN,    DOUBLE_EDGE,  \
 	     RAGE,         MIMIC,        DOUBLE_TEAM,  BIDE,         SWIFT,        \
-	     SKY_ATTACK,   REST,         SUBSTITUTE,   FLY,          BODY_SLAM
+	     SKY_ATTACK,   REST,         SUBSTITUTE,   FLY,          BODY_SLAM,    \
+		 DRAGON_CLAW
 	; end
 
 	db 0 ; padding

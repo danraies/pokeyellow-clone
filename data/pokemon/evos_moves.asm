@@ -385,9 +385,9 @@ SpearowEvosMoves:
 ; Learnset
 	db 9, LEER
 	db 15, FURY_ATTACK
-	db 22, MIRROR_MOVE
+	db 22, DRAGON_CLAW
 	db 29, DRILL_PECK
-	db 36, RAZOR_WIND
+	db 36, TAKE_DOWN
 	db 45, AGILITY
 	db 0
 
@@ -397,9 +397,9 @@ FearowEvosMoves:
 ; Learnset
 	db 9, LEER
 	db 15, FURY_ATTACK
-	db 25, MIRROR_MOVE
+	db 25, DRAGON_CLAW
 	db 34, DRILL_PECK
-	db 43, RAZOR_WIND
+	db 43, TAKE_DOWN
 	db 51, AGILITY
 	db 0
 
@@ -412,12 +412,10 @@ VoltorbEvosMoves:
 	db 15, THUNDERSHOCK
 	db 20, SONICBOOM
 	db 25, SELFDESTRUCT
-	db 30, THUNDER_WAVE
-	db 35, SWIFT
+	db 30, SWIFT
+	db 35, LIGHT_SCREEN
 	db 40, THUNDERBOLT
-	db 45, LIGHT_SCREEN
-	db 50, TAKE_DOWN
-	db 55, EXPLOSION
+	db 45, EXPLOSION
 	db 0
 
 ElectrodeEvosMoves:
@@ -427,12 +425,10 @@ ElectrodeEvosMoves:
 	db 15, THUNDERSHOCK
 	db 20, SONICBOOM
 	db 25, SELFDESTRUCT
-	db 30, THUNDER_WAVE
-	db 35, SWIFT
-	db 42, THUNDERBOLT
-	db 49, LIGHT_SCREEN
-	db 56, TAKE_DOWN
-	db 63, EXPLOSION
+	db 30, SWIFT
+	db 37, LIGHT_SCREEN
+	db 43, THUNDERBOLT
+	db 50, EXPLOSION
 	db 0
 
 SlowpokeEvosMoves:
@@ -681,7 +677,7 @@ LickitungEvosMoves:
 	db 11, STOMP
 	db 19, LICK
 	db 27, DEFENSE_CURL
-	db 35, SUBMISSION
+	db 35, SKULL_BASH
 	db 43, SCREECH
 	db 51, HAYMAKER
 	db 59, DOUBLE_EDGE
@@ -1105,11 +1101,11 @@ PidgeyEvosMoves:
 ; Learnset
 	db 5, SAND_ATTACK
 	db 12, QUICK_ATTACK
-	db 19, WHIRLWIND
-	db 27, WING_ATTACK
-	db 33, RAZOR_WIND
+	db 19, WING_ATTACK
+	db 27, RAZOR_WIND
+	db 33, EGG_BOMB
 	db 39, AGILITY
-	db 44, MIRROR_MOVE
+	db 44, SHADOW_BALL
 	db 0
 
 PidgeottoEvosMoves:
@@ -1119,11 +1115,11 @@ PidgeottoEvosMoves:
 ; Learnset
 	db 5, SAND_ATTACK
 	db 12, QUICK_ATTACK
-	db 21, WHIRLWIND
-	db 30, WING_ATTACK
-	db 36, RAZOR_WIND
+	db 21, WING_ATTACK
+	db 30, RAZOR_WIND
+	db 36, EGG_BOMB
 	db 42, AGILITY
-	db 49, MIRROR_MOVE
+	db 49, SHADOW_BALL
 	db 0
 
 PidgeotEvosMoves:
@@ -1132,11 +1128,11 @@ PidgeotEvosMoves:
 ; Learnset
 	db 5, SAND_ATTACK
 	db 12, QUICK_ATTACK
-	db 21, WHIRLWIND
-	db 30, WING_ATTACK
-	db 38, RAZOR_WIND
+	db 21, WING_ATTACK
+	db 30, RAZOR_WIND
+	db 38, EGG_BOMB
 	db 46, AGILITY
-	db 54, MIRROR_MOVE
+	db 54, SHADOW_BALL
 	db 0
 
 AbraEvosMoves:
@@ -1172,7 +1168,7 @@ AlakazamEvosMoves:
 	db 27, PSYBEAM
 	db 31, RECOVER
 	db 38, PSYCHIC_M
-	db 42, REFLECT
+	db 46, REFLECT
 	db 0
 
 GeodudeEvosMoves:
@@ -1353,9 +1349,9 @@ DrowzeeEvosMoves:
 	db 0
 ; Learnset
 	db 12, CONFUSION
-	db 17, POISON_GAS
-	db 24, HEADBUTT
-	db 29, MEDITATE
+	db 17, MEDITATE
+	db 24, HYPNOSIS
+	db 29, HEADBUTT
 	db 32, PSYCHIC_M
 	db 37, DREAM_EATER
 	db 0
@@ -1365,9 +1361,9 @@ HypnoEvosMoves:
 	db 0
 ; Learnset
 	db 12, CONFUSION
-	db 17, POISON_GAS
-	db 24, HEADBUTT
-	db 33, MEDITATE
+	db 17, MEDITATE
+	db 24, HYPNOSIS
+	db 33, HEADBUTT
 	db 37, PSYCHIC_M
 	db 43, DREAM_EATER
 	db 0

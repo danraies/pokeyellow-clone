@@ -485,9 +485,23 @@ with open(fpath_pkmn_data_json, 'w', encoding="utf-8") as f:
 def latest_possible_evo(pkmn, level):
     for type, param, evo in pkmn_data[pkmn]["Evolutions"]:
         if type == "LEVEL":
-            if level > param:
+            if level >= param:
                 return latest_possible_evo(evo, level)
     return pkmn
+
+def is_move_legal(pkmn, move, level):
+    for learned_at, learned_move in pkmn_data[pkmn]["Level-Up Moves"]:
+        if learned_move == move and learned_at <= level:
+            return True
+    if move in pkmn_data[pkmn]["Starting Moves"]:
+        return True
+    if move in pkmn_data[pkmn]["TMHM Moves"]:
+        return True
+    if pkmn_data[pkmn]["Pre-evolution"] is not None:
+    # for type, param, pre_evo in pkmn_data[pkmn]["Pre-evolution"]:
+        if pkmn_data[pkmn]["Pre-evolution"][0] == "LEVEL":
+            return is_move_legal(pkmn_data[pkmn]["Pre-evolution"][2], move, level)
+    return False
 
 def get_default_learnset(pkmn, level):
     moves_learned = []
@@ -505,6 +519,13 @@ def get_default_learnset(pkmn, level):
 # print(latest_possible_evo("BULBASAUR", 2))
 # print(latest_possible_evo("BULBASAUR", 20))
 # print(latest_possible_evo("BULBASAUR", 42))
+
+# print(is_move_legal("BULBASAUR", "BODY_SLAM", 2))
+# print(is_move_legal("IVYSAUR", "WRAP", 20))
+# print(is_move_legal("IVYSAUR", "WRAP", 42))
+# print(is_move_legal("VENUSAUR", "SLEEP_POWDER", 42))
+# print(is_move_legal("BULBASAUR", "", 20))
+# print(is_move_legal("BULBASAUR", "", 42))
 
 # ---------------------------------------------------------------------
 # Move Data
@@ -684,21 +705,21 @@ with open(fpath_trainer_parties, "r", encoding="utf-8") as f:
 
 # print(json.dumps(trainer_data, indent=2))
 
-for trainer, list_of_teams in trainer_data.items():
-    for i in range(0, len(list_of_teams)):
-        team = list_of_teams[i]
-        for level, pkmn in team:
-            best_pkmn = latest_possible_evo(pkmn, level)
-            if pkmn != best_pkmn:
-                base_moves = get_default_learnset(pkmn, level)
-                evo_moves = get_default_learnset(best_pkmn, level)
-                moves_common = [move for move in base_moves if move in evo_moves]
-                moves_ex_base = [move for move in base_moves if not move in moves_common]
-                moves_ex_evo = [move for move in evo_moves if not move in moves_common]
-                print_string = f"[{trainer}{i}] {pkmn} ({level}) > {best_pkmn}".ljust(50, " ")
-                if len(moves_ex_base) > 0 or len(moves_ex_evo) > 0:
-                    print_string += "{" + ", ".join(moves_ex_evo) + "} "
-                    print_string += ", ".join(moves_common)
-                    print_string += " {" + ", ".join(moves_ex_base) + "}"
-                print(print_string)
+# for trainer, list_of_teams in trainer_data.items():
+#     for i in range(0, len(list_of_teams)):
+#         team = list_of_teams[i]
+#         for level, pkmn in team:
+#             best_pkmn = latest_possible_evo(pkmn, level)
+#             if pkmn != best_pkmn:
+#                 base_moves = get_default_learnset(pkmn, level)
+#                 evo_moves = get_default_learnset(best_pkmn, level)
+#                 moves_common = [move for move in base_moves if move in evo_moves]
+#                 moves_ex_base = [move for move in base_moves if not move in moves_common]
+#                 moves_ex_evo = [move for move in evo_moves if not move in moves_common]
+#                 print_string = f"[{trainer}{i+1}] {pkmn} ({level}) > {best_pkmn}".ljust(50, " ")
+#                 if len(moves_ex_base) > 0 or len(moves_ex_evo) > 0:
+#                     print_string += "{" + ", ".join(moves_ex_evo) + "} "
+#                     print_string += ", ".join(moves_common)
+#                     print_string += " {" + ", ".join(moves_ex_base) + "}"
+#                 print(print_string)
 
