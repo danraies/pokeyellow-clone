@@ -1085,7 +1085,7 @@ OnixEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
-	db 15, BIND
+	db 12, BIND
 	db 19, ROCK_THROW
 	db 25, RAGE
 	db 33, SLAM

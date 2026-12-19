@@ -12,7 +12,7 @@ Route6WildMons:
 	db  7, JIGGLYPUFF
 	end_grass_wildmons
 
-	def_water_wildmons 3 ; encounter rate
+	def_water_wildmons 5 ; encounter rate
 	db 15, PSYDUCK
 	db 15, PSYDUCK
 	db 15, PSYDUCK

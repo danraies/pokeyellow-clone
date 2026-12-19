@@ -3,7 +3,7 @@
 	db  35,  70,  55,  25,  55
 	;   hp  atk  def  spd  spc
 
-	db BUG, GHOST ; type
+	db BUG, GRASS ; type
 	db 255 ; catch rate
 	db 70 ; base exp
 

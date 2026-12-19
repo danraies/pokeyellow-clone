@@ -99,7 +99,7 @@ for pkmn, this_data in pkmn_data.items():
     this_pkmn_stats = [this_data["Stats"]["HP"], this_data["Stats"]["Atk"], this_data["Stats"]["Def"], this_data["Stats"]["Spd"], this_data["Stats"]["Spc"], this_data["Stats"]["BST"]]
     this_pkmn_stat_strings = [str(s) for s in this_pkmn_stats]
     pokedex_entry_data[pkmn]["Stat Image"] = "\\statimage{" + '}{'.join(this_pkmn_stat_strings) + "}"
-    if this_data["Pre-evolution"] is not None:
+    if this_data["Pre-evolution"] is not None and pkmn != "RAICHU":
         pre_evo_data = this_data["Pre-evolution"]
         evo_method = pre_evo_data[0]
         evo_param = pre_evo_data[1]
@@ -155,15 +155,6 @@ with open(fpath_pkmn_data_json, 'w', encoding="utf-8") as f:
 ############################
 # Building the moves
 ############################
-
-    # "POUND": {
-    #     "Effect": "No additional effect.",
-    #     "Power": 40,
-    #     "Type": "NORMAL",
-    #     "Accuracy": 100,
-    #     "PP": 35,
-    #     "Name": "POUND"
-    # },
 
 PHYSICAL_TYPES = [s.lower() for s in ["NORMAL", "GROUND", "ROCK", "FIGHTING", "DRAGON", "FLYING", "BUG", "POISON"]]
 SPECIAL_TYPES = [s.lower() for s in ["PSYCHIC", "GHOST", "FIRE", "WATER", "GRASS", "ELECTRIC", "ICE"]]

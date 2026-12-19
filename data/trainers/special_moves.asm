@@ -46,16 +46,16 @@ SpecialTrainerMoves:
 	db 1, 2, MEGA_DRAIN
 	db 1, 3, BIND
 	db 1, 4, TOXIC
-	; weepinbell
-	db 2, 1, STUN_SPORE
-	db 2, 2, WRAP
-	db 2, 3, SLUDGE
-	db 2, 4, RAZOR_LEAF
 	; gloom
 	db 2, 1, LEECH_SEED
 	db 2, 2, SLEEP_POWDER
 	db 2, 3, SLUDGE
-	db 2, 4, PETAL_DANCE
+	db 2, 4, MEGA_DRAIN
+	; weepinbell
+	db 3, 1, STUN_SPORE
+	db 3, 2, WRAP
+	db 3, 3, SLUDGE
+	db 3, 4, RAZOR_LEAF
 	db 0
 
 	db KOGA, 1
@@ -88,10 +88,10 @@ SpecialTrainerMoves:
 	db 1, 3, MEGA_DRAIN
 	db 1, 4, CONFUSE_RAY
 	; rapidash
-	db 1, 4, LICK
 	db 2, 1, FLAMETHROWER
-	db 3, 2, FIRE_SPIN
-	db 4, 3, STOMP
+	db 2, 2, FIRE_SPIN
+	db 2, 3, STOMP
+	db 2, 4, LICK
 	; arcanine
 	db 3, 1, BODY_SLAM
 	db 3, 2, FIRE_BLAST
@@ -132,12 +132,12 @@ SpecialTrainerMoves:
 	db 3, 1, EARTHQUAKE
 	db 3, 2, SLUDGE
 	db 3, 3, THUNDER
-	db 3, 4, THRASH
+	db 3, 4, BODY_SLAM
 	; nidoking
 	db 4, 1, EARTHQUAKE
-	db 4, 2, LEER
+	db 4, 2, SHARPEN
 	db 4, 3, THUNDER
-	db 4, 4, BODY_SLAM
+	db 4, 4, THRASH
 	; rhydon
 	db 5, 1, ROCK_SLIDE
 	db 5, 2, HORN_DRILL
@@ -183,9 +183,9 @@ SpecialTrainerMoves:
 	db 2, 1, STRENGTH
 	db 2, 2, ICE_PUNCH
 	db 2, 3, THUNDERPUNCH
-	db 2, 4, MEDITATE
+	db 2, 4, AGILITY
 	; hitmonlee
-	db 3, 1, AGILITY
+	db 3, 1, MEDITATE
 	db 3, 2, SKULL_BASH
 	db 3, 3, HI_JUMP_KICK
 	db 3, 4, DOUBLE_TEAM
@@ -244,7 +244,7 @@ SpecialTrainerMoves:
 	; aerodactyl
 	db 4, 1, DRILL_PECK
 	db 4, 2, ROCK_SLIDE
-	db 4, 3, SWIFT
+	db 4, 3, SWORDS_DANCE
 	db 4, 4, HYPER_BEAM
 	; dragonite
 	db 5, 1, BLIZZARD
@@ -262,7 +262,7 @@ SpecialTrainerMoves:
 	; alakazam
 	db 2, 1, PSYCHIC_M
 	db 2, 2, RECOVER
-	db 2, 3, SEISMIC_TOSS
+	db 2, 3, SHADOW_BALL
 	db 2, 4, KINESIS
 	; exeggutor
 	db 3, 1, LEECH_SEED
@@ -295,7 +295,7 @@ SpecialTrainerMoves:
 	; alakazam
 	db 2, 1, PSYCHIC_M
 	db 2, 2, RECOVER
-	db 2, 3, SEISMIC_TOSS
+	db 2, 3, SHADOW_BALL
 	db 2, 4, KINESIS
 	; exeggutor
 	db 3, 1, LEECH_SEED
@@ -328,7 +328,7 @@ SpecialTrainerMoves:
 	; alakazam
 	db 2, 1, PSYCHIC_M
 	db 2, 2, RECOVER
-	db 2, 3, SEISMIC_TOSS
+	db 2, 3, SHADOW_BALL
 	db 2, 4, KINESIS
 	; exeggutor
 	db 3, 1, LEECH_SEED

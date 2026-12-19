@@ -2,8 +2,8 @@ CeruleanCaveB1FWildMons:
 	def_grass_wildmons 25 ; encounter rate
 	db 54, GOLBAT
 	db 59, GOLBAT
-	db 55, GRAVELER
-	db 52, RHYHORN
+	db 55, GOLEM
+	db 52, RHYDON
 	db 62, RHYDON
 	db 60, DITTO
 	db 56, CHANSEY

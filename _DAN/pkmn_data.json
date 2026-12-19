@@ -1476,11 +1476,6 @@
                     19.921875
                 ],
                 [
-                    "Route11",
-                    18,
-                    15.234375
-                ],
-                [
                     "Route6",
                     15,
                     19.921875
@@ -1493,16 +1488,6 @@
                 [
                     "Route6",
                     17,
-                    9.765625
-                ],
-                [
-                    "Route12",
-                    28,
-                    15.234375
-                ],
-                [
-                    "Route13",
-                    28,
                     9.765625
                 ],
                 [
@@ -1529,16 +1514,6 @@
                     "Route24",
                     17,
                     4.296875
-                ],
-                [
-                    "Route8",
-                    20,
-                    19.921875
-                ],
-                [
-                    "Route8",
-                    22,
-                    19.921875
                 ],
                 [
                     "Route25",
@@ -1574,16 +1549,6 @@
                     "Route1",
                     5,
                     5.078125
-                ],
-                [
-                    "Route7",
-                    20,
-                    19.921875
-                ],
-                [
-                    "Route7",
-                    22,
-                    19.921875
                 ],
                 [
                     "Route5",
@@ -1709,23 +1674,11 @@
                 "colorwild",
                 "wild"
             ],
-            "Route12": [
-                "colorwild",
-                "wild"
-            ],
-            "Route13": [
-                "colorwild",
-                "wild"
-            ],
             "ViridianForest": [
                 "colorwild",
                 "wild"
             ],
             "Route24": [
-                "colorwild",
-                "wild"
-            ],
-            "Route8": [
                 "colorwild",
                 "wild"
             ],
@@ -1738,10 +1691,6 @@
                 "wild"
             ],
             "Route1": [
-                "colorwild",
-                "wild"
-            ],
-            "Route7": [
                 "colorwild",
                 "wild"
             ],
@@ -1777,6 +1726,11 @@
                 [
                     "Route11",
                     18,
+                    15.234375
+                ],
+                [
+                    "Route11",
+                    18,
                     5.078125
                 ],
                 [
@@ -1788,6 +1742,11 @@
                     "Route6",
                     17,
                     5.078125
+                ],
+                [
+                    "Route12",
+                    28,
+                    15.234375
                 ],
                 [
                     "Route12",
@@ -1805,9 +1764,24 @@
                     15.234375
                 ],
                 [
+                    "Route13",
+                    28,
+                    9.765625
+                ],
+                [
                     "Route24",
                     17,
                     1.171875
+                ],
+                [
+                    "Route8",
+                    20,
+                    19.921875
+                ],
+                [
+                    "Route8",
+                    22,
+                    19.921875
                 ],
                 [
                     "Route8",
@@ -1818,6 +1792,16 @@
                     "Route25",
                     17,
                     1.171875
+                ],
+                [
+                    "Route7",
+                    20,
+                    19.921875
+                ],
+                [
+                    "Route7",
+                    22,
+                    19.921875
                 ],
                 [
                     "Route7",
@@ -2111,48 +2095,13 @@
                 ],
                 [
                     "Route10",
-                    18,
+                    16,
                     19.921875
                 ],
                 [
                     "Route9",
                     18,
                     15.234375
-                ],
-                [
-                    "Route16",
-                    23,
-                    15.234375
-                ],
-                [
-                    "Route16",
-                    24,
-                    9.765625
-                ],
-                [
-                    "Route8",
-                    20,
-                    15.234375
-                ],
-                [
-                    "PokemonMansion2F",
-                    37,
-                    19.921875
-                ],
-                [
-                    "PokemonMansion2F",
-                    40,
-                    9.765625
-                ],
-                [
-                    "Route18",
-                    23,
-                    15.234375
-                ],
-                [
-                    "Route18",
-                    24,
-                    9.765625
                 ],
                 [
                     "Route3",
@@ -2185,11 +2134,6 @@
                     9.765625
                 ],
                 [
-                    "Route7",
-                    20,
-                    15.234375
-                ],
-                [
                     "Route5",
                     14,
                     19.921875
@@ -2197,26 +2141,6 @@
                 [
                     "Route5",
                     16,
-                    9.765625
-                ],
-                [
-                    "PokemonMansion1F",
-                    34,
-                    19.921875
-                ],
-                [
-                    "PokemonMansion1F",
-                    37,
-                    9.765625
-                ],
-                [
-                    "PokemonMansion3F",
-                    40,
-                    19.921875
-                ],
-                [
-                    "PokemonMansion3F",
-                    43,
                     9.765625
                 ]
             ],
@@ -2326,22 +2250,6 @@
                 "colorwild",
                 "wild"
             ],
-            "Route16": [
-                "colorwild",
-                "wild"
-            ],
-            "Route8": [
-                "colorwild",
-                "wild"
-            ],
-            "CinnabarIsland": [
-                "colorwild",
-                "wild"
-            ],
-            "Route18": [
-                "colorwild",
-                "wild"
-            ],
             "Route3": [
                 "colorwild",
                 "wild"
@@ -2351,10 +2259,6 @@
                 "wild"
             ],
             "Route1": [
-                "colorwild",
-                "wild"
-            ],
-            "Route7": [
                 "colorwild",
                 "wild"
             ],
@@ -2399,14 +2303,19 @@
                     5.078125
                 ],
                 [
-                    "Route10",
-                    20,
-                    5.078125
-                ],
-                [
                     "Route9",
                     20,
                     4.296875
+                ],
+                [
+                    "Route16",
+                    23,
+                    15.234375
+                ],
+                [
+                    "Route16",
+                    24,
+                    9.765625
                 ],
                 [
                     "Route16",
@@ -2417,6 +2326,11 @@
                     "Route16",
                     26,
                     1.171875
+                ],
+                [
+                    "Route8",
+                    20,
+                    15.234375
                 ],
                 [
                     "PokemonMansion2F",
@@ -2430,6 +2344,16 @@
                 ],
                 [
                     "Route18",
+                    23,
+                    15.234375
+                ],
+                [
+                    "Route18",
+                    24,
+                    9.765625
+                ],
+                [
+                    "Route18",
                     25,
                     4.296875
                 ],
@@ -2437,6 +2361,11 @@
                     "Route18",
                     26,
                     1.171875
+                ],
+                [
+                    "Route7",
+                    20,
+                    15.234375
                 ],
                 [
                     "PokemonMansion1F",
@@ -2557,10 +2486,6 @@
                 "colorwild",
                 "wild"
             ],
-            "Route10": [
-                "colorwild",
-                "wild"
-            ],
             "Route9": [
                 "colorwild",
                 "wild"
@@ -2569,7 +2494,15 @@
                 "colorwild",
                 "wild"
             ],
+            "Route8": [
+                "colorwild",
+                "wild"
+            ],
             "Route18": [
+                "colorwild",
+                "wild"
+            ],
+            "Route7": [
                 "colorwild",
                 "wild"
             ]
@@ -2580,34 +2513,19 @@
         "Location": {
             "Wild": [
                 [
+                    "Route10",
+                    18,
+                    15.234375
+                ],
+                [
                     "Route9",
                     17,
                     9.765625
                 ],
                 [
-                    "Route16",
-                    22,
-                    19.921875
-                ],
-                [
-                    "Route16",
-                    23,
-                    5.078125
-                ],
-                [
                     "ViridianForest",
                     6,
                     9.765625
-                ],
-                [
-                    "Route18",
-                    22,
-                    19.921875
-                ],
-                [
-                    "Route18",
-                    23,
-                    5.078125
                 ],
                 [
                     "Route3",
@@ -2714,19 +2632,15 @@
         ],
         "Pokedex": "Inept at flying high. However, it can fly around very fast to protect its territory.",
         "Map Color Data": {
+            "Route10": [
+                "colorwild",
+                "wild"
+            ],
             "Route9": [
                 "colorwild",
                 "wild"
             ],
-            "Route16": [
-                "colorwild",
-                "wild"
-            ],
             "ViridianForest": [
-                "colorwild",
-                "wild"
-            ],
-            "Route18": [
                 "colorwild",
                 "wild"
             ],
@@ -2749,9 +2663,24 @@
         "Location": {
             "Wild": [
                 [
+                    "Route10",
+                    22,
+                    5.078125
+                ],
+                [
                     "Route9",
                     19,
                     1.171875
+                ],
+                [
+                    "Route16",
+                    22,
+                    19.921875
+                ],
+                [
+                    "Route16",
+                    23,
+                    5.078125
                 ],
                 [
                     "Route16",
@@ -2780,11 +2709,52 @@
                 ],
                 [
                     "Route18",
+                    22,
+                    19.921875
+                ],
+                [
+                    "Route18",
+                    23,
+                    5.078125
+                ],
+                [
+                    "Route18",
                     24,
                     5.078125
                 ]
             ],
-            "Surf": [],
+            "Surf": [
+                [
+                    "Route10",
+                    20,
+                    5.078125
+                ],
+                [
+                    "Route10",
+                    22,
+                    4.296875
+                ],
+                [
+                    "Route10",
+                    25,
+                    1.171875
+                ],
+                [
+                    "Route23",
+                    30,
+                    5.078125
+                ],
+                [
+                    "Route23",
+                    35,
+                    4.296875
+                ],
+                [
+                    "Route23",
+                    40,
+                    1.171875
+                ]
+            ],
             "Old Rod": [],
             "Good Rod": [],
             "Super Rod": [],
@@ -2867,6 +2837,10 @@
         ],
         "Pokedex": "A pokemon that dates back many years. If it senses danger, it flies high and away, instantly.",
         "Map Color Data": {
+            "Route10": [
+                "colorsurf!50!colorwild",
+                "multiple"
+            ],
             "Route9": [
                 "colorwild",
                 "wild"
@@ -2876,8 +2850,8 @@
                 "wild"
             ],
             "Route23": [
-                "colorwild",
-                "wild"
+                "colorsurf!50!colorwild",
+                "multiple"
             ],
             "Route17": [
                 "colorwild",
@@ -3392,6 +3366,11 @@
                     5.078125
                 ],
                 [
+                    "RockTunnel1F",
+                    20,
+                    9.765625
+                ],
+                [
                     "Route3",
                     9,
                     19.921875
@@ -3483,6 +3462,10 @@
         "Pokedex": "Its body is dry. When it gets cold at night, its hide is said to become coated with a fine dew.",
         "Map Color Data": {
             "Route4": [
+                "colorwild",
+                "wild"
+            ],
+            "RockTunnel": [
                 "colorwild",
                 "wild"
             ],
@@ -3602,31 +3585,6 @@
         "Location": {
             "Wild": [
                 [
-                    "SafariZoneCenter",
-                    36,
-                    19.921875
-                ],
-                [
-                    "Route10",
-                    17,
-                    9.765625
-                ],
-                [
-                    "Route9",
-                    16,
-                    19.921875
-                ],
-                [
-                    "Route9",
-                    18,
-                    9.765625
-                ],
-                [
-                    "SafariZoneEast",
-                    29,
-                    19.921875
-                ],
-                [
                     "SafariZoneNorth",
                     14,
                     19.921875
@@ -3634,11 +3592,6 @@
                 [
                     "Route22",
                     5,
-                    19.921875
-                ],
-                [
-                    "SafariZoneWest",
-                    21,
                     19.921875
                 ],
                 [
@@ -3742,14 +3695,6 @@
                 "colorwild",
                 "wild"
             ],
-            "Route10": [
-                "colorwild",
-                "wild"
-            ],
-            "Route9": [
-                "colorwild",
-                "wild"
-            ],
             "Route22": [
                 "colorwild",
                 "wild"
@@ -3764,6 +3709,26 @@
         "Pokedex Number": 30,
         "Location": {
             "Wild": [
+                [
+                    "SafariZoneCenter",
+                    36,
+                    19.921875
+                ],
+                [
+                    "Route10",
+                    17,
+                    9.765625
+                ],
+                [
+                    "Route9",
+                    16,
+                    19.921875
+                ],
+                [
+                    "Route9",
+                    18,
+                    9.765625
+                ],
                 [
                     "Route9",
                     18,
@@ -3781,6 +3746,11 @@
                 ],
                 [
                     "SafariZoneEast",
+                    29,
+                    19.921875
+                ],
+                [
+                    "SafariZoneEast",
                     32,
                     9.765625
                 ],
@@ -3788,6 +3758,11 @@
                     "SafariZoneNorth",
                     23,
                     9.765625
+                ],
+                [
+                    "SafariZoneWest",
+                    21,
+                    19.921875
                 ]
             ],
             "Surf": [],
@@ -3889,15 +3864,19 @@
         ],
         "Pokedex": "When resting deep in its burrow, its thorns always retract. This is proof that it is relaxed.",
         "Map Color Data": {
+            "SafariZone": [
+                "colorwild",
+                "wild"
+            ],
+            "Route10": [
+                "colorwild",
+                "wild"
+            ],
             "Route9": [
                 "colorwild",
                 "wild"
             ],
             "Route23": [
-                "colorwild",
-                "wild"
-            ],
-            "SafariZone": [
                 "colorwild",
                 "wild"
             ]
@@ -4025,38 +4004,8 @@
                     19.921875
                 ],
                 [
-                    "Route10",
-                    17,
-                    9.765625
-                ],
-                [
-                    "Route9",
-                    16,
-                    19.921875
-                ],
-                [
-                    "Route9",
-                    18,
-                    9.765625
-                ],
-                [
-                    "SafariZoneEast",
-                    21,
-                    19.921875
-                ],
-                [
-                    "SafariZoneNorth",
-                    36,
-                    19.921875
-                ],
-                [
                     "Route22",
                     5,
-                    19.921875
-                ],
-                [
-                    "SafariZoneWest",
-                    29,
                     19.921875
                 ],
                 [
@@ -4161,14 +4110,6 @@
                 "colorwild",
                 "wild"
             ],
-            "Route10": [
-                "colorwild",
-                "wild"
-            ],
-            "Route9": [
-                "colorwild",
-                "wild"
-            ],
             "Route22": [
                 "colorwild",
                 "wild"
@@ -4189,6 +4130,21 @@
                     9.765625
                 ],
                 [
+                    "Route10",
+                    17,
+                    9.765625
+                ],
+                [
+                    "Route9",
+                    16,
+                    19.921875
+                ],
+                [
+                    "Route9",
+                    18,
+                    9.765625
+                ],
+                [
                     "Route9",
                     18,
                     5.078125
@@ -4202,6 +4158,21 @@
                     "Route23",
                     44,
                     9.765625
+                ],
+                [
+                    "SafariZoneEast",
+                    21,
+                    19.921875
+                ],
+                [
+                    "SafariZoneNorth",
+                    36,
+                    19.921875
+                ],
+                [
+                    "SafariZoneWest",
+                    29,
+                    19.921875
                 ],
                 [
                     "SafariZoneWest",
@@ -4309,6 +4280,10 @@
         "Pokedex": "Its horns contain venom. If they are stabbed into an enemy, the impact makes the poison leak out.",
         "Map Color Data": {
             "SafariZone": [
+                "colorwild",
+                "wild"
+            ],
+            "Route10": [
                 "colorwild",
                 "wild"
             ],
@@ -4707,19 +4682,49 @@
     "VULPIX": {
         "Pokedex Number": 37,
         "Location": {
-            "Wild": [],
+            "Wild": [
+                [
+                    "PokemonMansionB1F",
+                    35,
+                    19.921875
+                ],
+                [
+                    "Route24",
+                    14,
+                    9.765625
+                ],
+                [
+                    "Route24",
+                    14,
+                    9.765625
+                ],
+                [
+                    "Route25",
+                    14,
+                    9.765625
+                ],
+                [
+                    "Route25",
+                    14,
+                    9.765625
+                ],
+                [
+                    "PokemonMansion1F",
+                    34,
+                    19.921875
+                ],
+                [
+                    "PokemonMansion3F",
+                    40,
+                    19.921875
+                ]
+            ],
             "Surf": [],
             "Old Rod": [],
             "Good Rod": [],
             "Super Rod": [],
             "Gift": [],
-            "Trade": [
-                [
-                    "Route5UndergroundPath",
-                    -1,
-                    100
-                ]
-            ],
+            "Trade": [],
             "Purchase": [],
             "Reward": [],
             "Fossil": [],
@@ -4804,9 +4809,17 @@
         ],
         "Pokedex": "Both its fur and its tails are beautiful. As it grows, the tails split and form more tails.",
         "Map Color Data": {
-            "Route5UndergroundPath": [
-                "colortrade",
-                "trade"
+            "CinnabarIsland": [
+                "colorwild",
+                "wild"
+            ],
+            "Route24": [
+                "colorwild",
+                "wild"
+            ],
+            "Route25": [
+                "colorwild",
+                "wild"
             ]
         }
     },
@@ -5198,64 +5211,19 @@
         "Location": {
             "Wild": [
                 [
-                    "SeafoamIslandsB4F",
-                    36,
-                    19.921875
-                ],
-                [
-                    "SeafoamIslandsB4F",
-                    45,
-                    5.078125
-                ],
-                [
                     "RockTunnelB1F",
-                    20,
-                    19.921875
-                ],
-                [
-                    "RockTunnelB1F",
-                    21,
-                    9.765625
-                ],
-                [
-                    "RockTunnelB1F",
-                    22,
-                    9.765625
-                ],
-                [
-                    "RockTunnel1F",
-                    15,
-                    19.921875
-                ],
-                [
-                    "RockTunnel1F",
-                    17,
-                    15.234375
-                ],
-                [
-                    "RockTunnel1F",
-                    19,
-                    9.765625
-                ],
-                [
-                    "RockTunnel1F",
-                    21,
-                    5.078125
-                ],
-                [
-                    "SeafoamIslandsB1F",
-                    27,
-                    19.921875
-                ],
-                [
-                    "SeafoamIslandsB1F",
-                    36,
-                    15.234375
-                ],
-                [
-                    "SeafoamIslandsB1F",
                     18,
-                    5.078125
+                    15.234375
+                ],
+                [
+                    "RockTunnel1F",
+                    16,
+                    15.234375
+                ],
+                [
+                    "SeafoamIslandsB1F",
+                    21,
+                    15.234375
                 ],
                 [
                     "MtMoonB2F",
@@ -5299,42 +5267,17 @@
                 ],
                 [
                     "SeafoamIslands1F",
-                    18,
-                    19.921875
-                ],
-                [
-                    "SeafoamIslands1F",
-                    27,
-                    9.765625
-                ],
-                [
-                    "SeafoamIslands1F",
-                    36,
-                    9.765625
-                ],
-                [
-                    "SeafoamIslands1F",
-                    9,
-                    5.078125
+                    21,
+                    15.234375
                 ],
                 [
                     "SeafoamIslandsB3F",
-                    36,
-                    19.921875
-                ],
-                [
-                    "SeafoamIslandsB3F",
-                    27,
-                    9.765625
+                    21,
+                    15.234375
                 ],
                 [
                     "SeafoamIslandsB2F",
-                    27,
-                    19.921875
-                ],
-                [
-                    "SeafoamIslandsB2F",
-                    36,
+                    21,
                     15.234375
                 ]
             ],
@@ -5424,11 +5367,11 @@
         ],
         "Pokedex": "Emits ultrasonic cries while it flies. They act as a sonar used to check for objects in its way.",
         "Map Color Data": {
-            "SeafoamIsland": [
+            "RockTunnel": [
                 "colorwild",
                 "wild"
             ],
-            "RockTunnel": [
+            "SeafoamIsland": [
                 "colorwild",
                 "wild"
             ],
@@ -5443,13 +5386,8 @@
         "Location": {
             "Wild": [
                 [
-                    "SeafoamIslandsB4F",
-                    36,
-                    19.921875
-                ],
-                [
-                    "SeafoamIslandsB4F",
-                    27,
+                    "RockTunnelB1F",
+                    22,
                     5.078125
                 ],
                 [
@@ -5460,6 +5398,11 @@
                 [
                     "VictoryRoad3F",
                     48,
+                    5.078125
+                ],
+                [
+                    "RockTunnel1F",
+                    22,
                     5.078125
                 ],
                 [
@@ -5474,18 +5417,13 @@
                 ],
                 [
                     "SeafoamIslandsB1F",
-                    27,
-                    9.765625
+                    31,
+                    5.078125
                 ],
                 [
                     "SeafoamIslands1F",
-                    27,
-                    4.296875
-                ],
-                [
-                    "SeafoamIslands1F",
-                    36,
-                    1.171875
+                    30,
+                    5.078125
                 ],
                 [
                     "CeruleanCave2F",
@@ -5509,8 +5447,8 @@
                 ],
                 [
                     "SeafoamIslandsB3F",
-                    27,
-                    19.921875
+                    33,
+                    5.078125
                 ],
                 [
                     "VictoryRoad1F",
@@ -5524,12 +5462,7 @@
                 ],
                 [
                     "SeafoamIslandsB2F",
-                    27,
-                    9.765625
-                ],
-                [
-                    "SeafoamIslandsB2F",
-                    36,
+                    32,
                     5.078125
                 ],
                 [
@@ -5628,7 +5561,7 @@
         ],
         "Pokedex": "It attacks in a stealthy manner, without warning. Its sharp fangs are used to bite and suck blood.",
         "Map Color Data": {
-            "SeafoamIsland": [
+            "RockTunnel": [
                 "colorwild",
                 "wild"
             ],
@@ -5639,6 +5572,10 @@
             "CeruleanCave": [
                 "colorwild",
                 "wild"
+            ],
+            "SeafoamIsland": [
+                "colorwild",
+                "wild"
             ]
         }
     },
@@ -5647,64 +5584,14 @@
         "Location": {
             "Wild": [
                 [
-                    "Route12",
-                    25,
-                    19.921875
-                ],
-                [
-                    "Route12",
-                    27,
-                    9.765625
-                ],
-                [
-                    "Route15",
-                    26,
-                    19.921875
-                ],
-                [
-                    "Route15",
-                    28,
-                    9.765625
-                ],
-                [
-                    "Route13",
-                    25,
-                    19.921875
-                ],
-                [
-                    "Route13",
-                    27,
-                    9.765625
-                ],
-                [
                     "Route24",
                     12,
                     19.921875
                 ],
                 [
-                    "Route24",
-                    14,
-                    9.765625
-                ],
-                [
                     "Route25",
                     12,
                     19.921875
-                ],
-                [
-                    "Route25",
-                    14,
-                    9.765625
-                ],
-                [
-                    "Route14",
-                    26,
-                    19.921875
-                ],
-                [
-                    "Route14",
-                    28,
-                    9.765625
                 ]
             ],
             "Surf": [],
@@ -5802,27 +5689,11 @@
         ],
         "Pokedex": "It may be mistaken for a clump of weeds. If you try to yank it out of the ground, it shrieks horribly.",
         "Map Color Data": {
-            "Route12": [
-                "colorwild",
-                "wild"
-            ],
-            "Route15": [
-                "colorwild",
-                "wild"
-            ],
-            "Route13": [
-                "colorwild",
-                "wild"
-            ],
             "Route24": [
                 "colorwild",
                 "wild"
             ],
             "Route25": [
-                "colorwild",
-                "wild"
-            ],
-            "Route14": [
                 "colorwild",
                 "wild"
             ]
@@ -5834,13 +5705,43 @@
             "Wild": [
                 [
                     "Route12",
+                    25,
+                    19.921875
+                ],
+                [
+                    "Route12",
+                    27,
+                    9.765625
+                ],
+                [
+                    "Route12",
                     29,
                     5.078125
                 ],
                 [
                     "Route15",
+                    26,
+                    19.921875
+                ],
+                [
+                    "Route15",
+                    28,
+                    9.765625
+                ],
+                [
+                    "Route15",
                     30,
                     5.078125
+                ],
+                [
+                    "Route13",
+                    25,
+                    19.921875
+                ],
+                [
+                    "Route13",
+                    27,
+                    9.765625
                 ],
                 [
                     "Route13",
@@ -5851,6 +5752,16 @@
                     "CeruleanCave2F",
                     58,
                     5.078125
+                ],
+                [
+                    "Route14",
+                    26,
+                    19.921875
+                ],
+                [
+                    "Route14",
+                    28,
+                    9.765625
                 ],
                 [
                     "Route14",
@@ -6101,7 +6012,12 @@
             "Wild": [
                 [
                     "SafariZoneCenter",
-                    27,
+                    16,
+                    5.078125
+                ],
+                [
+                    "RockTunnel1F",
+                    15,
                     5.078125
                 ],
                 [
@@ -6185,7 +6101,7 @@
         },
         "Types": [
             "BUG",
-            "GHOST"
+            "GRASS"
         ],
         "Catch Rate": 255,
         "Base EXP": 70,
@@ -6220,6 +6136,10 @@
                 "colorwild",
                 "wild"
             ],
+            "RockTunnel": [
+                "colorwild",
+                "wild"
+            ],
             "ViridianForest": [
                 "colorwild",
                 "wild"
@@ -6247,6 +6167,16 @@
                     "SafariZoneCenter",
                     32,
                     5.078125
+                ],
+                [
+                    "RockTunnel1F",
+                    20,
+                    4.296875
+                ],
+                [
+                    "RockTunnel1F",
+                    22,
+                    1.171875
                 ],
                 [
                     "VictoryRoad2F",
@@ -6357,6 +6287,10 @@
                 "colorwild",
                 "wild"
             ],
+            "RockTunnel": [
+                "colorwild",
+                "wild"
+            ],
             "VictoryRoad": [
                 "colorwild",
                 "wild"
@@ -6380,16 +6314,6 @@
                     "Route4",
                     11,
                     9.765625
-                ],
-                [
-                    "Route15",
-                    24,
-                    15.234375
-                ],
-                [
-                    "Route15",
-                    27,
-                    4.296875
                 ],
                 [
                     "ViridianForest",
@@ -6420,16 +6344,6 @@
                     "Route25",
                     16,
                     5.078125
-                ],
-                [
-                    "Route14",
-                    24,
-                    15.234375
-                ],
-                [
-                    "Route14",
-                    27,
-                    4.296875
                 ],
                 [
                     "Route2",
@@ -6552,10 +6466,6 @@
                 "colorwild",
                 "wild"
             ],
-            "Route15": [
-                "colorwild",
-                "wild"
-            ],
             "ViridianForest": [
                 "colorwild",
                 "wild"
@@ -6565,10 +6475,6 @@
                 "wild"
             ],
             "Route25": [
-                "colorwild",
-                "wild"
-            ],
-            "Route14": [
                 "colorwild",
                 "wild"
             ],
@@ -6583,13 +6489,13 @@
         "Location": {
             "Wild": [
                 [
-                    "Route15",
-                    30,
-                    1.171875
+                    "PokemonMansion3F",
+                    38,
+                    4.296875
                 ],
                 [
-                    "Route14",
-                    30,
+                    "PokemonMansion3F",
+                    41,
                     1.171875
                 ],
                 [
@@ -6702,11 +6608,7 @@
         ],
         "Pokedex": "The powdery scales on its wings are hard to remove. They also contain poison that leaks out on contact.",
         "Map Color Data": {
-            "Route15": [
-                "colorwild",
-                "wild"
-            ],
-            "Route14": [
+            "CinnabarIsland": [
                 "colorwild",
                 "wild"
             ],
@@ -6720,6 +6622,11 @@
         "Pokedex Number": 50,
         "Location": {
             "Wild": [
+                [
+                    "RockTunnelB1F",
+                    20,
+                    9.765625
+                ],
                 [
                     "MtMoon1F",
                     8,
@@ -6849,6 +6756,10 @@
         ],
         "Pokedex": "It prefers dark places. It spends most of its time underground, though it may pop up in caves.",
         "Map Color Data": {
+            "RockTunnel": [
+                "colorwild",
+                "wild"
+            ],
             "MountMoon": [
                 "colorwild",
                 "wild"
@@ -6980,7 +6891,13 @@
             "Good Rod": [],
             "Super Rod": [],
             "Gift": [],
-            "Trade": [],
+            "Trade": [
+                [
+                    "Route5UndergroundPath",
+                    -1,
+                    100
+                ]
+            ],
             "Purchase": [],
             "Reward": [],
             "Fossil": [],
@@ -7055,7 +6972,12 @@
             "SUBSTITUTE"
         ],
         "Pokedex": "Appears to be more active at night. It loves round and shiny things. It can't stop from picking them up.",
-        "Map Color Data": {}
+        "Map Color Data": {
+            "Route5UndergroundPath": [
+                "colortrade",
+                "trade"
+            ]
+        }
     },
     "PERSIAN": {
         "Pokedex Number": 53,
@@ -7207,6 +7129,16 @@
                     "Route6",
                     15,
                     5.078125
+                ],
+                [
+                    "Route17",
+                    20,
+                    19.921875
+                ],
+                [
+                    "SafariZoneEast",
+                    25,
+                    19.921875
                 ]
             ],
             "Old Rod": [],
@@ -7322,13 +7254,32 @@
             "Route6": [
                 "colorsurf",
                 "surf"
+            ],
+            "Route17": [
+                "colorsurf",
+                "surf"
+            ],
+            "SafariZone": [
+                "colorsurf",
+                "surf"
             ]
         }
     },
     "GOLDUCK": {
         "Pokedex Number": 55,
         "Location": {
-            "Wild": [],
+            "Wild": [
+                [
+                    "SeafoamIslandsB4F",
+                    40,
+                    9.765625
+                ],
+                [
+                    "SeafoamIslandsB1F",
+                    34,
+                    9.765625
+                ]
+            ],
             "Surf": [
                 [
                     "Route6",
@@ -7442,6 +7393,10 @@
         ],
         "Pokedex": "Its slim and long limbs end in broad flippers. They are used for swimming gracefully in lakes.",
         "Map Color Data": {
+            "SeafoamIsland": [
+                "colorwild",
+                "wild"
+            ],
             "Route6": [
                 "colorsurf",
                 "surf"
@@ -7456,16 +7411,6 @@
                     "Route4",
                     10,
                     19.921875
-                ],
-                [
-                    "Route23",
-                    36,
-                    15.234375
-                ],
-                [
-                    "Route23",
-                    41,
-                    5.078125
                 ],
                 [
                     "Route3",
@@ -7588,10 +7533,6 @@
                 "colorwild",
                 "wild"
             ],
-            "Route23": [
-                "colorwild",
-                "wild"
-            ],
             "Route3": [
                 "colorwild",
                 "wild"
@@ -7606,6 +7547,16 @@
         "Pokedex Number": 57,
         "Location": {
             "Wild": [
+                [
+                    "Route23",
+                    36,
+                    15.234375
+                ],
+                [
+                    "Route23",
+                    41,
+                    5.078125
+                ],
                 [
                     "Route23",
                     41,
@@ -7851,6 +7802,21 @@
                     "VictoryRoad3F",
                     50,
                     1.171875
+                ],
+                [
+                    "PokemonMansion2F",
+                    40,
+                    9.765625
+                ],
+                [
+                    "PokemonMansion1F",
+                    37,
+                    9.765625
+                ],
+                [
+                    "PokemonMansion3F",
+                    43,
+                    9.765625
                 ]
             ],
             "Surf": [],
@@ -7940,6 +7906,10 @@
             "VictoryRoad": [
                 "colorwild",
                 "wild"
+            ],
+            "CinnabarIsland": [
+                "colorwild",
+                "wild"
             ]
         }
     },
@@ -7947,7 +7917,13 @@
         "Pokedex Number": 60,
         "Location": {
             "Wild": [],
-            "Surf": [],
+            "Surf": [
+                [
+                    "SafariZoneEast",
+                    25,
+                    19.921875
+                ]
+            ],
             "Old Rod": [],
             "Good Rod": [
                 [
@@ -8141,16 +8117,6 @@
                     "Route22",
                     15,
                     0.19921875
-                ],
-                [
-                    "Route23",
-                    25,
-                    0.3984375
-                ],
-                [
-                    "Route23",
-                    30,
-                    0.296875
                 ]
             ],
             "Gift": [],
@@ -8234,6 +8200,10 @@
         ],
         "Pokedex": "The direction of the spiral on the belly differs by area. It is more adept at swimming than walking.",
         "Map Color Data": {
+            "SafariZone": [
+                "colorfish!50!colorsurf",
+                "multiple"
+            ],
             "PalletTown": [
                 "colorfish",
                 "fish"
@@ -8326,10 +8296,6 @@
                 "colorfish",
                 "fish"
             ],
-            "SafariZone": [
-                "colorfish",
-                "fish"
-            ],
             "SeafoamIsland": [
                 "colorfish",
                 "fish"
@@ -8343,7 +8309,18 @@
     "POLIWHIRL": {
         "Pokedex Number": 61,
         "Location": {
-            "Wild": [],
+            "Wild": [
+                [
+                    "SeafoamIslandsB4F",
+                    38,
+                    15.234375
+                ],
+                [
+                    "SeafoamIslandsB4F",
+                    42,
+                    5.078125
+                ]
+            ],
             "Surf": [],
             "Old Rod": [],
             "Good Rod": [],
@@ -8458,6 +8435,10 @@
         ],
         "Pokedex": "Under attack, it uses its belly spiral to put the foe to sleep. It then makes its escape.",
         "Map Color Data": {
+            "SeafoamIsland": [
+                "colorwild",
+                "wild"
+            ],
             "Route22": [
                 "colorfish",
                 "fish"
@@ -8472,7 +8453,28 @@
         "Pokedex Number": 62,
         "Location": {
             "Wild": [],
-            "Surf": [],
+            "Surf": [
+                [
+                    "CeruleanCave2F",
+                    55,
+                    9.765625
+                ],
+                [
+                    "CeruleanCave2F",
+                    56,
+                    5.078125
+                ],
+                [
+                    "CeruleanCave1F",
+                    55,
+                    9.765625
+                ],
+                [
+                    "CeruleanCave1F",
+                    56,
+                    5.078125
+                ]
+            ],
             "Old Rod": [],
             "Good Rod": [],
             "Super Rod": [],
@@ -8564,7 +8566,12 @@
             "STRENGTH"
         ],
         "Pokedex": "Swims powerfully using all the muscles in its body. It can even overtake champion swimmers.",
-        "Map Color Data": {}
+        "Map Color Data": {
+            "CeruleanCave": [
+                "colorsurf",
+                "surf"
+            ]
+        }
     },
     "ABRA": {
         "Pokedex Number": 63,
@@ -8866,7 +8873,7 @@
                 "PSYCHIC_M"
             ],
             [
-                42,
+                46,
                 "REFLECT"
             ]
         ],
@@ -8931,37 +8938,17 @@
                 [
                     "RockTunnelB1F",
                     18,
-                    15.234375
-                ],
-                [
-                    "RockTunnelB1F",
-                    20,
-                    5.078125
+                    19.921875
                 ],
                 [
                     "RockTunnel1F",
-                    17,
-                    5.078125
-                ],
-                [
-                    "RockTunnel1F",
-                    19,
-                    4.296875
-                ],
-                [
-                    "RockTunnel1F",
-                    21,
-                    1.171875
-                ],
-                [
-                    "Route10",
-                    16,
-                    4.296875
+                    18,
+                    19.921875
                 ],
                 [
                     "Route10",
                     18,
-                    1.171875
+                    19.921875
                 ]
             ],
             "Surf": [],
@@ -9072,7 +9059,18 @@
     "MACHOKE": {
         "Pokedex Number": 67,
         "Location": {
-            "Wild": [],
+            "Wild": [
+                [
+                    "SeafoamIslandsB1F",
+                    33,
+                    19.921875
+                ],
+                [
+                    "SeafoamIslands1F",
+                    32,
+                    19.921875
+                ]
+            ],
             "Surf": [],
             "Old Rod": [],
             "Good Rod": [],
@@ -9172,7 +9170,12 @@
             "FLAMETHROWER"
         ],
         "Pokedex": "The belt around its waist holds back its energy. Without it, this pokemon would be unstoppable.",
-        "Map Color Data": {}
+        "Map Color Data": {
+            "SeafoamIsland": [
+                "colorwild",
+                "wild"
+            ]
+        }
     },
     "MACHAMP": {
         "Pokedex Number": 68,
@@ -9315,64 +9318,14 @@
         "Location": {
             "Wild": [
                 [
-                    "Route12",
-                    25,
-                    19.921875
-                ],
-                [
-                    "Route12",
-                    27,
-                    9.765625
-                ],
-                [
-                    "Route15",
-                    26,
-                    19.921875
-                ],
-                [
-                    "Route15",
-                    28,
-                    9.765625
-                ],
-                [
-                    "Route13",
-                    25,
-                    19.921875
-                ],
-                [
-                    "Route13",
-                    27,
-                    9.765625
-                ],
-                [
                     "Route24",
                     12,
                     19.921875
                 ],
                 [
-                    "Route24",
-                    14,
-                    9.765625
-                ],
-                [
                     "Route25",
                     12,
                     19.921875
-                ],
-                [
-                    "Route25",
-                    14,
-                    9.765625
-                ],
-                [
-                    "Route14",
-                    26,
-                    19.921875
-                ],
-                [
-                    "Route14",
-                    28,
-                    9.765625
                 ]
             ],
             "Surf": [],
@@ -9463,27 +9416,11 @@
         ],
         "Pokedex": "Prefers hot and humid places. It ensnares tiny insects with its vines and devours them.",
         "Map Color Data": {
-            "Route12": [
-                "colorwild",
-                "wild"
-            ],
-            "Route15": [
-                "colorwild",
-                "wild"
-            ],
-            "Route13": [
-                "colorwild",
-                "wild"
-            ],
             "Route24": [
                 "colorwild",
                 "wild"
             ],
             "Route25": [
-                "colorwild",
-                "wild"
-            ],
-            "Route14": [
                 "colorwild",
                 "wild"
             ]
@@ -9495,13 +9432,43 @@
             "Wild": [
                 [
                     "Route12",
+                    25,
+                    19.921875
+                ],
+                [
+                    "Route12",
+                    27,
+                    9.765625
+                ],
+                [
+                    "Route12",
                     29,
                     5.078125
                 ],
                 [
                     "Route15",
+                    26,
+                    19.921875
+                ],
+                [
+                    "Route15",
+                    28,
+                    9.765625
+                ],
+                [
+                    "Route15",
                     30,
                     5.078125
+                ],
+                [
+                    "Route13",
+                    25,
+                    19.921875
+                ],
+                [
+                    "Route13",
+                    27,
+                    9.765625
                 ],
                 [
                     "Route13",
@@ -9512,6 +9479,16 @@
                     "CeruleanCave2F",
                     58,
                     5.078125
+                ],
+                [
+                    "Route14",
+                    26,
+                    19.921875
+                ],
+                [
+                    "Route14",
+                    28,
+                    9.765625
                 ],
                 [
                     "Route14",
@@ -9771,44 +9748,29 @@
                     5.078125
                 ],
                 [
-                    "Route21",
-                    30,
-                    5.078125
-                ],
-                [
-                    "Route21",
-                    35,
-                    4.296875
-                ],
-                [
-                    "Route21",
-                    40,
-                    1.171875
-                ],
-                [
                     "SeafoamIslandsB4F",
                     25,
                     19.921875
                 ],
                 [
                     "SeafoamIslandsB4F",
-                    30,
-                    19.921875
-                ],
-                [
-                    "SeafoamIslandsB4F",
                     20,
                     15.234375
                 ],
                 [
-                    "SeafoamIslandsB4F",
-                    35,
-                    9.765625
+                    "SafariZoneCenter",
+                    20,
+                    15.234375
                 ],
                 [
-                    "SeafoamIslandsB4F",
-                    40,
-                    5.078125
+                    "Route10",
+                    10,
+                    19.921875
+                ],
+                [
+                    "Route10",
+                    10,
+                    19.921875
                 ],
                 [
                     "Route19",
@@ -9844,21 +9806,6 @@
                     "Route19",
                     20,
                     5.078125
-                ],
-                [
-                    "Route19",
-                    30,
-                    5.078125
-                ],
-                [
-                    "Route19",
-                    35,
-                    4.296875
-                ],
-                [
-                    "Route19",
-                    40,
-                    1.171875
                 ],
                 [
                     "Route20",
@@ -9896,19 +9843,44 @@
                     5.078125
                 ],
                 [
-                    "Route20",
-                    30,
-                    5.078125
+                    "Route23",
+                    29,
+                    19.921875
                 ],
                 [
-                    "Route20",
-                    35,
-                    4.296875
+                    "Route17",
+                    22,
+                    9.765625
                 ],
                 [
-                    "Route20",
-                    40,
-                    1.171875
+                    "Route17",
+                    28,
+                    9.765625
+                ],
+                [
+                    "SafariZoneEast",
+                    20,
+                    15.234375
+                ],
+                [
+                    "Route18",
+                    22,
+                    9.765625
+                ],
+                [
+                    "Route18",
+                    28,
+                    9.765625
+                ],
+                [
+                    "SafariZoneNorth",
+                    20,
+                    15.234375
+                ],
+                [
+                    "SafariZoneWest",
+                    20,
+                    15.234375
                 ],
                 [
                     "SeafoamIslandsB3F",
@@ -9917,23 +9889,8 @@
                 ],
                 [
                     "SeafoamIslandsB3F",
-                    30,
-                    19.921875
-                ],
-                [
-                    "SeafoamIslandsB3F",
                     20,
                     15.234375
-                ],
-                [
-                    "SeafoamIslandsB3F",
-                    35,
-                    9.765625
-                ],
-                [
-                    "SeafoamIslandsB3F",
-                    40,
-                    5.078125
                 ]
             ],
             "Old Rod": [],
@@ -9968,11 +9925,6 @@
                     "CinnabarIsland",
                     15,
                     0.296875
-                ],
-                [
-                    "CinnabarIsland",
-                    30,
-                    0.10546875
                 ],
                 [
                     "Route11",
@@ -10016,8 +9968,8 @@
                 ],
                 [
                     "Route19",
-                    30,
-                    0.19921875
+                    15,
+                    0.10546875
                 ],
                 [
                     "Route20",
@@ -10031,8 +9983,8 @@
                 ],
                 [
                     "Route21",
-                    30,
-                    0.19921875
+                    15,
+                    0.10546875
                 ]
             ],
             "Gift": [],
@@ -10127,19 +10079,39 @@
         "Pokedex": "It can sometimes be found all dry and shriveled up on a beach. Toss it back into the sea to revive it.",
         "Map Color Data": {
             "Route21": [
-                "colorsurf!50!colorfish",
+                "colorfish!50!colorsurf",
                 "multiple"
             ],
             "SeafoamIsland": [
                 "colorsurf",
                 "surf"
             ],
+            "SafariZone": [
+                "colorsurf",
+                "surf"
+            ],
+            "Route10": [
+                "colorsurf",
+                "surf"
+            ],
             "Route19": [
-                "colorsurf!50!colorfish",
+                "colorfish!50!colorsurf",
                 "multiple"
             ],
             "Route20": [
-                "colorsurf!50!colorfish",
+                "colorfish!50!colorsurf",
+                "multiple"
+            ],
+            "Route23": [
+                "colorsurf",
+                "surf"
+            ],
+            "Route17": [
+                "colorfish!50!colorsurf",
+                "multiple"
+            ],
+            "Route18": [
+                "colorfish!50!colorsurf",
                 "multiple"
             ],
             "PalletTown": [
@@ -10161,14 +10133,6 @@
             "Route13": [
                 "colorfish",
                 "fish"
-            ],
-            "Route17": [
-                "colorfish",
-                "fish"
-            ],
-            "Route18": [
-                "colorfish",
-                "fish"
             ]
         }
     },
@@ -10176,14 +10140,120 @@
         "Pokedex Number": 73,
         "Location": {
             "Wild": [],
-            "Surf": [],
+            "Surf": [
+                [
+                    "Route21",
+                    30,
+                    5.078125
+                ],
+                [
+                    "Route21",
+                    35,
+                    4.296875
+                ],
+                [
+                    "Route21",
+                    40,
+                    1.171875
+                ],
+                [
+                    "SeafoamIslandsB4F",
+                    30,
+                    19.921875
+                ],
+                [
+                    "SeafoamIslandsB4F",
+                    35,
+                    9.765625
+                ],
+                [
+                    "SeafoamIslandsB4F",
+                    40,
+                    5.078125
+                ],
+                [
+                    "SafariZoneCenter",
+                    30,
+                    5.078125
+                ],
+                [
+                    "Route19",
+                    30,
+                    5.078125
+                ],
+                [
+                    "Route19",
+                    35,
+                    4.296875
+                ],
+                [
+                    "Route19",
+                    40,
+                    1.171875
+                ],
+                [
+                    "Route20",
+                    30,
+                    5.078125
+                ],
+                [
+                    "Route20",
+                    35,
+                    4.296875
+                ],
+                [
+                    "Route20",
+                    40,
+                    1.171875
+                ],
+                [
+                    "Route23",
+                    31,
+                    19.921875
+                ],
+                [
+                    "SafariZoneEast",
+                    30,
+                    5.078125
+                ],
+                [
+                    "SafariZoneNorth",
+                    30,
+                    5.078125
+                ],
+                [
+                    "SafariZoneWest",
+                    30,
+                    5.078125
+                ],
+                [
+                    "SeafoamIslandsB3F",
+                    30,
+                    19.921875
+                ],
+                [
+                    "SeafoamIslandsB3F",
+                    35,
+                    9.765625
+                ],
+                [
+                    "SeafoamIslandsB3F",
+                    40,
+                    5.078125
+                ]
+            ],
             "Old Rod": [],
             "Good Rod": [],
             "Super Rod": [
                 [
-                    "Route19",
+                    "CinnabarIsland",
                     30,
                     0.10546875
+                ],
+                [
+                    "Route19",
+                    30,
+                    0.19921875
                 ],
                 [
                     "Route20",
@@ -10198,7 +10268,7 @@
                 [
                     "Route21",
                     30,
-                    0.10546875
+                    0.19921875
                 ]
             ],
             "Gift": [],
@@ -10291,15 +10361,31 @@
         ],
         "Pokedex": "Its 80 tentacles can stretch and contract freely. They wrap around prey and weaken it with poison.",
         "Map Color Data": {
+            "Route21": [
+                "colorfish!50!colorsurf",
+                "multiple"
+            ],
+            "SeafoamIsland": [
+                "colorsurf",
+                "surf"
+            ],
+            "SafariZone": [
+                "colorsurf",
+                "surf"
+            ],
             "Route19": [
-                "colorfish",
-                "fish"
+                "colorfish!50!colorsurf",
+                "multiple"
             ],
             "Route20": [
-                "colorfish",
-                "fish"
+                "colorfish!50!colorsurf",
+                "multiple"
             ],
-            "Route21": [
+            "Route23": [
+                "colorsurf",
+                "surf"
+            ],
+            "CinnabarIsland": [
                 "colorfish",
                 "fish"
             ]
@@ -10311,28 +10397,13 @@
             "Wild": [
                 [
                     "RockTunnelB1F",
-                    17,
-                    19.921875
-                ],
-                [
-                    "RockTunnelB1F",
-                    21,
-                    9.765625
-                ],
-                [
-                    "RockTunnel1F",
-                    16,
+                    18,
                     19.921875
                 ],
                 [
                     "RockTunnel1F",
                     18,
-                    9.765625
-                ],
-                [
-                    "RockTunnel1F",
-                    20,
-                    9.765625
+                    19.921875
                 ],
                 [
                     "MtMoonB2F",
@@ -10465,19 +10536,24 @@
         "Location": {
             "Wild": [
                 [
-                    "CeruleanCaveB1F",
-                    55,
-                    15.234375
+                    "SeafoamIslandsB3F",
+                    33,
+                    5.078125
                 ],
                 [
-                    "CeruleanCave2F",
-                    50,
-                    15.234375
+                    "SeafoamIslandsB3F",
+                    37,
+                    4.296875
                 ],
                 [
-                    "CeruleanCave1F",
-                    45,
-                    15.234375
+                    "SeafoamIslandsB2F",
+                    32,
+                    5.078125
+                ],
+                [
+                    "SeafoamIslandsB2F",
+                    36,
+                    4.296875
                 ]
             ],
             "Surf": [],
@@ -10579,7 +10655,7 @@
         ],
         "Pokedex": "Often seen rolling down mountain trails. Obstacles are just things to roll straight over, not avoid.",
         "Map Color Data": {
-            "CeruleanCave": [
+            "SeafoamIsland": [
                 "colorwild",
                 "wild"
             ]
@@ -10595,14 +10671,39 @@
                     19.921875
                 ],
                 [
+                    "CeruleanCaveB1F",
+                    55,
+                    15.234375
+                ],
+                [
+                    "CeruleanCave2F",
+                    50,
+                    15.234375
+                ],
+                [
                     "VictoryRoad2F",
                     46,
                     19.921875
                 ],
                 [
+                    "SeafoamIslandsB3F",
+                    42,
+                    1.171875
+                ],
+                [
                     "VictoryRoad1F",
                     38,
                     19.921875
+                ],
+                [
+                    "SeafoamIslandsB2F",
+                    41,
+                    1.171875
+                ],
+                [
+                    "CeruleanCave1F",
+                    45,
+                    15.234375
                 ]
             ],
             "Surf": [],
@@ -10701,6 +10802,14 @@
         "Pokedex": "Once it sheds its skin, its body turns tender and whitish. Its hide hardens when it's exposed to air.",
         "Map Color Data": {
             "VictoryRoad": [
+                "colorwild",
+                "wild"
+            ],
+            "CeruleanCave": [
+                "colorwild",
+                "wild"
+            ],
+            "SeafoamIsland": [
                 "colorwild",
                 "wild"
             ]
@@ -10922,13 +11031,8 @@
             "Wild": [
                 [
                     "SeafoamIslandsB1F",
-                    29,
-                    9.765625
-                ],
-                [
-                    "SeafoamIslands1F",
-                    28,
-                    9.765625
+                    33,
+                    19.921875
                 ],
                 [
                     "SeafoamIslands1F",
@@ -10936,13 +11040,28 @@
                     5.078125
                 ],
                 [
-                    "SeafoamIslandsB2F",
-                    31,
+                    "SeafoamIslands1F",
+                    34,
                     4.296875
+                ],
+                [
+                    "SeafoamIslandsB3F",
+                    35,
+                    19.921875
+                ],
+                [
+                    "SeafoamIslandsB2F",
+                    34,
+                    19.921875
                 ]
             ],
             "Surf": [
                 [
+                    "Route10",
+                    15,
+                    9.765625
+                ],
+                [
                     "Route12",
                     15,
                     19.921875
@@ -11021,6 +11140,66 @@
                     "Route13",
                     15,
                     5.078125
+                ],
+                [
+                    "Route17",
+                    20,
+                    19.921875
+                ],
+                [
+                    "Route24",
+                    15,
+                    19.921875
+                ],
+                [
+                    "Route24",
+                    10,
+                    9.765625
+                ],
+                [
+                    "Route24",
+                    10,
+                    9.765625
+                ],
+                [
+                    "Route24",
+                    10,
+                    4.296875
+                ],
+                [
+                    "Route24",
+                    10,
+                    1.171875
+                ],
+                [
+                    "Route25",
+                    15,
+                    19.921875
+                ],
+                [
+                    "Route25",
+                    10,
+                    9.765625
+                ],
+                [
+                    "Route25",
+                    10,
+                    9.765625
+                ],
+                [
+                    "Route25",
+                    10,
+                    4.296875
+                ],
+                [
+                    "Route25",
+                    10,
+                    1.171875
+                ],
+                [
+                    "SafariZoneNorth",
+                    25,
+                    19.921875
                 ]
             ],
             "Old Rod": [],
@@ -11135,11 +11314,31 @@
                 "colorwild",
                 "wild"
             ],
+            "Route10": [
+                "colorsurf",
+                "surf"
+            ],
             "Route12": [
                 "colorsurf",
                 "surf"
             ],
             "Route13": [
+                "colorsurf",
+                "surf"
+            ],
+            "Route17": [
+                "colorsurf",
+                "surf"
+            ],
+            "Route24": [
+                "colorsurf",
+                "surf"
+            ],
+            "Route25": [
+                "colorsurf",
+                "surf"
+            ],
+            "SafariZone": [
                 "colorsurf",
                 "surf"
             ]
@@ -11150,8 +11349,8 @@
         "Location": {
             "Wild": [
                 [
-                    "SeafoamIslandsB2F",
-                    31,
+                    "SeafoamIslands1F",
+                    37,
                     1.171875
                 ]
             ],
@@ -11175,6 +11374,16 @@
                     "Route13",
                     20,
                     1.171875
+                ],
+                [
+                    "Route24",
+                    40,
+                    5.078125
+                ],
+                [
+                    "Route25",
+                    40,
+                    5.078125
                 ]
             ],
             "Old Rod": [],
@@ -11304,6 +11513,14 @@
             "Route13": [
                 "colorsurf",
                 "surf"
+            ],
+            "Route24": [
+                "colorsurf",
+                "surf"
+            ],
+            "Route25": [
+                "colorsurf",
+                "surf"
             ]
         }
     },
@@ -11312,34 +11529,14 @@
         "Location": {
             "Wild": [
                 [
-                    "PowerPlant",
-                    30,
-                    19.921875
-                ],
-                [
-                    "PowerPlant",
-                    35,
-                    19.921875
-                ],
-                [
-                    "Route10",
-                    16,
-                    19.921875
-                ],
-                [
-                    "Route10",
-                    18,
-                    15.234375
-                ],
-                [
-                    "Route10",
+                    "RockTunnelB1F",
                     20,
                     9.765625
                 ],
                 [
                     "Route10",
-                    22,
-                    5.078125
+                    18,
+                    9.765625
                 ]
             ],
             "Surf": [],
@@ -11429,7 +11626,7 @@
         ],
         "Pokedex": "It is born with the ability to defy gravity. It floats in air on powerful electromagnetic waves.",
         "Map Color Data": {
-            "PowerPlant": [
+            "RockTunnel": [
                 "colorwild",
                 "wild"
             ],
@@ -11445,13 +11642,8 @@
             "Wild": [
                 [
                     "PowerPlant",
-                    33,
-                    15.234375
-                ],
-                [
-                    "PowerPlant",
-                    38,
-                    5.078125
+                    35,
+                    19.921875
                 ]
             ],
             "Surf": [],
@@ -11950,42 +12142,123 @@
         "Location": {
             "Wild": [
                 [
-                    "SeafoamIslandsB4F",
-                    28,
+                    "SeafoamIslandsB1F",
+                    31,
+                    5.078125
+                ],
+                [
+                    "SeafoamIslands1F",
+                    32,
+                    19.921875
+                ],
+                [
+                    "SeafoamIslandsB3F",
+                    35,
+                    19.921875
+                ],
+                [
+                    "SeafoamIslandsB2F",
+                    34,
+                    19.921875
+                ]
+            ],
+            "Surf": [
+                [
+                    "Route10",
+                    10,
+                    15.234375
+                ],
+                [
+                    "Route10",
+                    20,
+                    5.078125
+                ],
+                [
+                    "Route23",
+                    30,
                     9.765625
                 ],
                 [
-                    "SeafoamIslandsB4F",
+                    "Route23",
                     32,
                     9.765625
                 ],
                 [
-                    "SeafoamIslandsB1F",
-                    22,
-                    4.296875
-                ],
-                [
-                    "SeafoamIslandsB1F",
-                    26,
-                    1.171875
-                ],
-                [
-                    "SeafoamIslandsB3F",
+                    "Route17",
                     26,
                     9.765625
                 ],
                 [
-                    "SeafoamIslandsB3F",
-                    30,
+                    "Route17",
+                    20,
                     5.078125
                 ],
                 [
-                    "SeafoamIslandsB2F",
-                    24,
+                    "Route17",
+                    25,
+                    4.296875
+                ],
+                [
+                    "Route17",
+                    30,
+                    1.171875
+                ],
+                [
+                    "Route24",
+                    15,
+                    19.921875
+                ],
+                [
+                    "Route24",
+                    10,
+                    15.234375
+                ],
+                [
+                    "Route24",
+                    10,
                     9.765625
+                ],
+                [
+                    "Route25",
+                    15,
+                    19.921875
+                ],
+                [
+                    "Route25",
+                    10,
+                    15.234375
+                ],
+                [
+                    "Route25",
+                    10,
+                    9.765625
+                ],
+                [
+                    "Route18",
+                    26,
+                    9.765625
+                ],
+                [
+                    "Route18",
+                    20,
+                    5.078125
+                ],
+                [
+                    "Route18",
+                    25,
+                    4.296875
+                ],
+                [
+                    "Route18",
+                    30,
+                    1.171875
+                ],
+                [
+                    "SafariZoneNorth",
+                    25,
+                    19.921875
                 ]
             ],
-            "Surf": [],
             "Old Rod": [],
             "Good Rod": [],
             "Super Rod": [],
@@ -12076,6 +12349,34 @@
             "SeafoamIsland": [
                 "colorwild",
                 "wild"
+            ],
+            "Route10": [
+                "colorsurf",
+                "surf"
+            ],
+            "Route23": [
+                "colorsurf",
+                "surf"
+            ],
+            "Route17": [
+                "colorsurf",
+                "surf"
+            ],
+            "Route24": [
+                "colorsurf",
+                "surf"
+            ],
+            "Route25": [
+                "colorsurf",
+                "surf"
+            ],
+            "Route18": [
+                "colorsurf",
+                "surf"
+            ],
+            "SafariZone": [
+                "colorsurf",
+                "surf"
             ]
         }
     },
@@ -12085,26 +12386,37 @@
             "Wild": [
                 [
                     "SeafoamIslandsB4F",
-                    30,
+                    36,
+                    19.921875
+                ],
+                [
+                    "SeafoamIslandsB1F",
+                    35,
                     4.296875
                 ],
                 [
-                    "SeafoamIslandsB4F",
-                    34,
-                    1.171875
-                ],
-                [
-                    "SeafoamIslandsB3F",
-                    28,
-                    4.296875
-                ],
-                [
-                    "SeafoamIslandsB3F",
-                    32,
+                    "SeafoamIslandsB1F",
+                    38,
                     1.171875
                 ]
             ],
-            "Surf": [],
+            "Surf": [
+                [
+                    "Route23",
+                    35,
+                    5.078125
+                ],
+                [
+                    "Route24",
+                    40,
+                    5.078125
+                ],
+                [
+                    "Route25",
+                    40,
+                    5.078125
+                ]
+            ],
             "Old Rod": [],
             "Good Rod": [],
             "Super Rod": [],
@@ -12194,6 +12506,18 @@
             "SeafoamIsland": [
                 "colorwild",
                 "wild"
+            ],
+            "Route23": [
+                "colorsurf",
+                "surf"
+            ],
+            "Route24": [
+                "colorsurf",
+                "surf"
+            ],
+            "Route25": [
+                "colorsurf",
+                "surf"
             ]
         }
     },
@@ -12204,22 +12528,22 @@
                 [
                     "PowerPlant",
                     33,
-                    9.765625
+                    15.234375
                 ],
                 [
-                    "PowerPlant",
-                    37,
-                    5.078125
+                    "Route15",
+                    24,
+                    15.234375
                 ],
                 [
-                    "PokemonMansionB1F",
-                    35,
-                    19.921875
+                    "Route15",
+                    27,
+                    4.296875
                 ],
                 [
-                    "PokemonMansionB1F",
-                    38,
-                    19.921875
+                    "Route15",
+                    30,
+                    1.171875
                 ],
                 [
                     "PokemonMansion2F",
@@ -12252,6 +12576,21 @@
                     5.078125
                 ],
                 [
+                    "Route14",
+                    24,
+                    15.234375
+                ],
+                [
+                    "Route14",
+                    27,
+                    4.296875
+                ],
+                [
+                    "Route14",
+                    30,
+                    1.171875
+                ],
+                [
                     "PokemonMansion3F",
                     32,
                     15.234375
@@ -12260,16 +12599,6 @@
                     "PokemonMansion3F",
                     35,
                     9.765625
-                ],
-                [
-                    "PokemonMansion3F",
-                    38,
-                    5.078125
-                ],
-                [
-                    "PokemonMansion3F",
-                    38,
-                    5.078125
                 ]
             ],
             "Surf": [],
@@ -12371,7 +12700,15 @@
                 "colorwild",
                 "wild"
             ],
+            "Route15": [
+                "colorwild",
+                "wild"
+            ],
             "CinnabarIsland": [
+                "colorwild",
+                "wild"
+            ],
+            "Route14": [
                 "colorwild",
                 "wild"
             ]
@@ -12383,13 +12720,13 @@
             "Wild": [
                 [
                     "PowerPlant",
-                    33,
-                    4.296875
+                    37,
+                    5.078125
                 ],
                 [
-                    "PowerPlant",
-                    37,
-                    1.171875
+                    "PokemonMansionB1F",
+                    38,
+                    19.921875
                 ],
                 [
                     "PokemonMansionB1F",
@@ -12409,12 +12746,12 @@
                 [
                     "PokemonMansion3F",
                     38,
-                    4.296875
+                    5.078125
                 ],
                 [
                     "PokemonMansion3F",
-                    41,
-                    1.171875
+                    38,
+                    5.078125
                 ]
             ],
             "Surf": [],
@@ -12524,8 +12861,35 @@
     "SHELLDER": {
         "Pokedex Number": 90,
         "Location": {
-            "Wild": [],
-            "Surf": [],
+            "Wild": [
+                [
+                    "SeafoamIslands1F",
+                    33,
+                    9.765625
+                ]
+            ],
+            "Surf": [
+                [
+                    "Route23",
+                    30,
+                    15.234375
+                ],
+                [
+                    "Route23",
+                    32,
+                    9.765625
+                ],
+                [
+                    "Route18",
+                    20,
+                    19.921875
+                ],
+                [
+                    "SafariZoneWest",
+                    25,
+                    19.921875
+                ]
+            ],
             "Old Rod": [],
             "Good Rod": [],
             "Super Rod": [
@@ -12640,11 +13004,23 @@
         ],
         "Pokedex": "The shell can withstand any attack. However, when it is open, the tender body is exposed.",
         "Map Color Data": {
-            "Route17": [
-                "colorfish",
-                "fish"
+            "SeafoamIsland": [
+                "colorwild",
+                "wild"
+            ],
+            "Route23": [
+                "colorsurf",
+                "surf"
             ],
             "Route18": [
+                "colorfish!50!colorsurf",
+                "multiple"
+            ],
+            "SafariZone": [
+                "colorsurf",
+                "surf"
+            ],
+            "Route17": [
                 "colorfish",
                 "fish"
             ]
@@ -12655,12 +13031,43 @@
         "Location": {
             "Wild": [
                 [
+                    "SeafoamIslandsB4F",
+                    38,
+                    9.765625
+                ],
+                [
+                    "SeafoamIslandsB4F",
+                    40,
+                    9.765625
+                ],
+                [
                     "VictoryRoad3F",
                     48,
                     19.921875
                 ]
             ],
-            "Surf": [],
+            "Surf": [
+                [
+                    "CeruleanCave2F",
+                    54,
+                    15.234375
+                ],
+                [
+                    "CeruleanCave2F",
+                    60,
+                    9.765625
+                ],
+                [
+                    "CeruleanCave1F",
+                    54,
+                    15.234375
+                ],
+                [
+                    "CeruleanCave1F",
+                    60,
+                    9.765625
+                ]
+            ],
             "Old Rod": [],
             "Good Rod": [],
             "Super Rod": [],
@@ -12748,9 +13155,17 @@
         ],
         "Pokedex": "For protection, it uses its harderthan-diamonds shell. It also shoots spikes from the shell.",
         "Map Color Data": {
+            "SeafoamIsland": [
+                "colorwild",
+                "wild"
+            ],
             "VictoryRoad": [
                 "colorwild",
                 "wild"
+            ],
+            "CeruleanCave": [
+                "colorsurf",
+                "surf"
             ]
         }
     },
@@ -12775,23 +13190,13 @@
                 ],
                 [
                     "PokemonTower5F",
-                    25,
-                    9.765625
-                ],
-                [
-                    "PokemonTower5F",
-                    26,
-                    9.765625
-                ],
-                [
-                    "PokemonTower5F",
                     21,
                     9.765625
                 ],
                 [
                     "PokemonTower5F",
-                    27,
-                    5.078125
+                    22,
+                    4.296875
                 ],
                 [
                     "PokemonTower7F",
@@ -12800,33 +13205,13 @@
                 ],
                 [
                     "PokemonTower7F",
-                    25,
-                    19.921875
-                ],
-                [
-                    "PokemonTower7F",
-                    26,
-                    15.234375
-                ],
-                [
-                    "PokemonTower7F",
-                    27,
-                    9.765625
-                ],
-                [
-                    "PokemonTower7F",
-                    28,
-                    9.765625
-                ],
-                [
-                    "PokemonTower7F",
                     23,
                     9.765625
                 ],
                 [
                     "PokemonTower7F",
-                    29,
-                    5.078125
+                    24,
+                    4.296875
                 ],
                 [
                     "PokemonTower3F",
@@ -12865,8 +13250,8 @@
                 ],
                 [
                     "PokemonTower3F",
-                    25,
-                    5.078125
+                    20,
+                    4.296875
                 ],
                 [
                     "MtMoonB2F",
@@ -12925,8 +13310,8 @@
                 ],
                 [
                     "PokemonTower4F",
-                    25,
-                    5.078125
+                    20,
+                    4.296875
                 ],
                 [
                     "PokemonTower6F",
@@ -12945,23 +13330,13 @@
                 ],
                 [
                     "PokemonTower6F",
-                    25,
-                    9.765625
-                ],
-                [
-                    "PokemonTower6F",
-                    26,
-                    9.765625
-                ],
-                [
-                    "PokemonTower6F",
                     21,
                     9.765625
                 ],
                 [
                     "PokemonTower6F",
-                    27,
-                    5.078125
+                    22,
+                    4.296875
                 ],
                 [
                     "Route2",
@@ -13089,9 +13464,34 @@
         "Location": {
             "Wild": [
                 [
+                    "PowerPlant",
+                    33,
+                    9.765625
+                ],
+                [
+                    "PowerPlant",
+                    35,
+                    9.765625
+                ],
+                [
+                    "RockTunnelB1F",
+                    19,
+                    9.765625
+                ],
+                [
                     "PokemonTower5F",
-                    22,
-                    4.296875
+                    25,
+                    9.765625
+                ],
+                [
+                    "PokemonTower5F",
+                    26,
+                    9.765625
+                ],
+                [
+                    "PokemonTower5F",
+                    27,
+                    5.078125
                 ],
                 [
                     "PokemonTower5F",
@@ -13100,8 +13500,28 @@
                 ],
                 [
                     "PokemonTower7F",
-                    24,
-                    4.296875
+                    25,
+                    19.921875
+                ],
+                [
+                    "PokemonTower7F",
+                    26,
+                    15.234375
+                ],
+                [
+                    "PokemonTower7F",
+                    27,
+                    9.765625
+                ],
+                [
+                    "PokemonTower7F",
+                    28,
+                    9.765625
+                ],
+                [
+                    "PokemonTower7F",
+                    29,
+                    5.078125
                 ],
                 [
                     "PokemonTower7F",
@@ -13110,8 +13530,8 @@
                 ],
                 [
                     "PokemonTower3F",
-                    20,
-                    4.296875
+                    25,
+                    5.078125
                 ],
                 [
                     "PokemonTower3F",
@@ -13120,8 +13540,8 @@
                 ],
                 [
                     "PokemonTower4F",
-                    20,
-                    4.296875
+                    25,
+                    5.078125
                 ],
                 [
                     "PokemonTower4F",
@@ -13130,8 +13550,18 @@
                 ],
                 [
                     "PokemonTower6F",
-                    22,
-                    4.296875
+                    25,
+                    9.765625
+                ],
+                [
+                    "PokemonTower6F",
+                    26,
+                    9.765625
+                ],
+                [
+                    "PokemonTower6F",
+                    27,
+                    5.078125
                 ],
                 [
                     "PokemonTower6F",
@@ -13244,6 +13674,14 @@
         ],
         "Pokedex": "By licking, it saps the victim's life. It causes shaking that won't stop until the victim's demise.",
         "Map Color Data": {
+            "PowerPlant": [
+                "colorwild",
+                "wild"
+            ],
+            "RockTunnel": [
+                "colorwild",
+                "wild"
+            ],
             "LavenderTown": [
                 "colorwild",
                 "wild"
@@ -13371,13 +13809,23 @@
         "Location": {
             "Wild": [
                 [
+                    "PowerPlant",
+                    33,
+                    4.296875
+                ],
+                [
+                    "PowerPlant",
+                    33,
+                    1.171875
+                ],
+                [
                     "RockTunnelB1F",
-                    14,
+                    15,
                     5.078125
                 ],
                 [
                     "RockTunnelB1F",
-                    18,
+                    20,
                     4.296875
                 ],
                 [
@@ -13400,7 +13848,7 @@
         "Name": "ONIX",
         "Level-Up Moves": [
             [
-                15,
+                12,
                 "BIND"
             ],
             [
@@ -13470,6 +13918,10 @@
         ],
         "Pokedex": "Burrows at high speed in search of food. The tunnels it leaves are used as homes by DIGLETTs.",
         "Map Color Data": {
+            "PowerPlant": [
+                "colorwild",
+                "wild"
+            ],
             "RockTunnel": [
                 "colorwild",
                 "wild"
@@ -13701,18 +14153,13 @@
         "Location": {
             "Wild": [
                 [
-                    "SeafoamIslandsB4F",
-                    30,
-                    15.234375
+                    "RockTunnel1F",
+                    19,
+                    9.765625
                 ],
                 [
                     "SeafoamIslandsB1F",
-                    26,
-                    19.921875
-                ],
-                [
-                    "SeafoamIslandsB1F",
-                    28,
+                    27,
                     9.765625
                 ],
                 [
@@ -13722,36 +14169,47 @@
                 ],
                 [
                     "SeafoamIslands1F",
-                    25,
-                    19.921875
-                ],
-                [
-                    "SeafoamIslands1F",
                     27,
-                    15.234375
+                    9.765625
                 ],
                 [
                     "SeafoamIslandsB3F",
-                    29,
-                    15.234375
-                ],
-                [
-                    "SeafoamIslandsB3F",
-                    31,
-                    5.078125
+                    27,
+                    9.765625
                 ],
                 [
                     "SeafoamIslandsB2F",
                     27,
-                    19.921875
-                ],
-                [
-                    "SeafoamIslandsB2F",
-                    29,
-                    5.078125
+                    9.765625
                 ]
             ],
-            "Surf": [],
+            "Surf": [
+                [
+                    "SafariZoneCenter",
+                    20,
+                    9.765625
+                ],
+                [
+                    "SafariZoneEast",
+                    20,
+                    9.765625
+                ],
+                [
+                    "Route18",
+                    20,
+                    19.921875
+                ],
+                [
+                    "SafariZoneNorth",
+                    20,
+                    9.765625
+                ],
+                [
+                    "SafariZoneWest",
+                    20,
+                    9.765625
+                ]
+            ],
             "Old Rod": [],
             "Good Rod": [],
             "Super Rod": [
@@ -13865,13 +14323,25 @@
         ],
         "Pokedex": "Its pincers are superb weapons. They sometimes break off during battle, but they grow back fast.",
         "Map Color Data": {
+            "RockTunnel": [
+                "colorwild",
+                "wild"
+            ],
             "SeafoamIsland": [
-                "colorwild!50!colorfish",
+                "colorfish!50!colorwild",
                 "multiple"
             ],
             "MountMoon": [
                 "colorwild",
                 "wild"
+            ],
+            "SafariZone": [
+                "colorsurf",
+                "surf"
+            ],
+            "Route18": [
+                "colorsurf",
+                "surf"
             ],
             "Route25": [
                 "colorfish",
@@ -13888,18 +14358,28 @@
         "Location": {
             "Wild": [
                 [
-                    "SeafoamIslandsB4F",
-                    32,
-                    9.765625
-                ],
-                [
-                    "SeafoamIslandsB1F",
-                    28,
+                    "PowerPlant",
+                    33,
                     5.078125
                 ],
                 [
+                    "SeafoamIslandsB4F",
+                    36,
+                    19.921875
+                ],
+                [
+                    "SeafoamIslandsB1F",
+                    37,
+                    9.765625
+                ],
+                [
+                    "SeafoamIslands1F",
+                    36,
+                    9.765625
+                ],
+                [
                     "SeafoamIslandsB3F",
-                    30,
+                    39,
                     9.765625
                 ],
                 [
@@ -13909,11 +14389,32 @@
                 ],
                 [
                     "SeafoamIslandsB2F",
-                    28,
+                    38,
                     9.765625
                 ]
             ],
-            "Surf": [],
+            "Surf": [
+                [
+                    "SafariZoneCenter",
+                    30,
+                    9.765625
+                ],
+                [
+                    "SafariZoneEast",
+                    30,
+                    9.765625
+                ],
+                [
+                    "SafariZoneNorth",
+                    30,
+                    9.765625
+                ],
+                [
+                    "SafariZoneWest",
+                    30,
+                    9.765625
+                ]
+            ],
             "Old Rod": [],
             "Good Rod": [],
             "Super Rod": [
@@ -14021,13 +14522,21 @@
         ],
         "Pokedex": "One claw grew massively and as hard as steel. It has 10,000-HP strength. However, it is too heavy.",
         "Map Color Data": {
+            "PowerPlant": [
+                "colorwild",
+                "wild"
+            ],
             "SeafoamIsland": [
-                "colorwild!50!colorfish",
+                "colorfish!50!colorwild",
                 "multiple"
             ],
             "VictoryRoad": [
                 "colorwild",
                 "wild"
+            ],
+            "SafariZone": [
+                "colorsurf",
+                "surf"
             ],
             "Route25": [
                 "colorfish",
@@ -14044,14 +14553,24 @@
         "Location": {
             "Wild": [
                 [
-                    "PowerPlant",
-                    33,
+                    "RockTunnel1F",
+                    20,
                     9.765625
                 ],
                 [
-                    "PowerPlant",
-                    37,
-                    9.765625
+                    "Route10",
+                    18,
+                    5.078125
+                ],
+                [
+                    "Route10",
+                    18,
+                    4.296875
+                ],
+                [
+                    "Route10",
+                    18,
+                    1.171875
                 ]
             ],
             "Surf": [],
@@ -14150,16 +14669,30 @@
         ],
         "Pokedex": "It is said to camouflage itself as a pokeball. It will self-destruct with very little stimulus.",
         "Map Color Data": {
+            "RockTunnel": [
+                "colorwild",
+                "wild"
+            ],
+            "Route10": [
+                "colorwild",
+                "wild"
+            ],
             "PowerPlant": [
-                "colorstatic!50!colorwild",
-                "multiple"
+                "colorstatic",
+                "static"
             ]
         }
     },
     "ELECTRODE": {
         "Pokedex Number": 101,
         "Location": {
-            "Wild": [],
+            "Wild": [
+                [
+                    "PowerPlant",
+                    35,
+                    19.921875
+                ]
+            ],
             "Surf": [],
             "Old Rod": [],
             "Good Rod": [],
@@ -14257,8 +14790,8 @@
         "Pokedex": "Stores electrical energy inside its body. Even the slightest shock could trigger a huge explosion.",
         "Map Color Data": {
             "PowerPlant": [
-                "colorstatic",
-                "static"
+                "colorwild!50!colorstatic",
+                "multiple"
             ]
         }
     },
@@ -14969,6 +15502,7 @@
         "Catch Rate": 255,
         "Base EXP": 140,
         "Starting Moves": [
+            "SWIFT",
             "COMET_PUNCH",
             "AGILITY"
         ],
@@ -15044,7 +15578,7 @@
             ],
             [
                 35,
-                "SUBMISSION"
+                "SKULL_BASH"
             ],
             [
                 43,
@@ -15336,18 +15870,8 @@
                     9.765625
                 ],
                 [
-                    "CeruleanCaveB1F",
-                    52,
-                    9.765625
-                ],
-                [
                     "SafariZoneNorth",
                     25,
-                    9.765625
-                ],
-                [
-                    "CeruleanCave2F",
-                    50,
                     9.765625
                 ]
             ],
@@ -15462,10 +15986,6 @@
             "SafariZone": [
                 "colorwild",
                 "wild"
-            ],
-            "CeruleanCave": [
-                "colorwild",
-                "wild"
             ]
         }
     },
@@ -15475,7 +15995,17 @@
             "Wild": [
                 [
                     "CeruleanCaveB1F",
+                    52,
+                    9.765625
+                ],
+                [
+                    "CeruleanCaveB1F",
                     62,
+                    9.765625
+                ],
+                [
+                    "CeruleanCave2F",
+                    50,
                     9.765625
                 ],
                 [
@@ -16008,7 +16538,13 @@
         "Pokedex Number": 116,
         "Location": {
             "Wild": [],
-            "Surf": [],
+            "Surf": [
+                [
+                    "SafariZoneCenter",
+                    25,
+                    19.921875
+                ]
+            ],
             "Old Rod": [],
             "Good Rod": [],
             "Super Rod": [
@@ -16128,6 +16664,10 @@
         ],
         "Pokedex": "If it senses any danger, it will vigorously spray water or a special type of ink from its mouth.",
         "Map Color Data": {
+            "SafariZone": [
+                "colorsurf",
+                "surf"
+            ],
             "VermilionCity": [
                 "colorfish",
                 "fish"
@@ -16172,6 +16712,11 @@
                     "Route13",
                     20,
                     0.10546875
+                ],
+                [
+                    "Route23",
+                    30,
+                    0.296875
                 ]
             ],
             "Gift": [],
@@ -16260,6 +16805,10 @@
             "Route13": [
                 "colorfish",
                 "fish"
+            ],
+            "Route23": [
+                "colorfish",
+                "fish"
             ]
         }
     },
@@ -16267,7 +16816,13 @@
         "Pokedex Number": 118,
         "Location": {
             "Wild": [],
-            "Surf": [],
+            "Surf": [
+                [
+                    "SafariZoneCenter",
+                    25,
+                    19.921875
+                ]
+            ],
             "Old Rod": [],
             "Good Rod": [
                 [
@@ -16508,6 +17063,11 @@
                     0.19921875
                 ],
                 [
+                    "Route23",
+                    25,
+                    0.3984375
+                ],
+                [
                     "CeruleanCave1F",
                     25,
                     0.3984375
@@ -16600,6 +17160,10 @@
         ],
         "Pokedex": "When it is time for them to lay eggs, they can be seen swimming up rivers and falls in large groups.",
         "Map Color Data": {
+            "SafariZone": [
+                "colorfish!50!colorsurf",
+                "multiple"
+            ],
             "PalletTown": [
                 "colorfish",
                 "fish"
@@ -16689,10 +17253,6 @@
                 "fish"
             ],
             "VermilionDock": [
-                "colorfish",
-                "fish"
-            ],
-            "SafariZone": [
                 "colorfish",
                 "fish"
             ],
@@ -16885,14 +17445,39 @@
                     5.078125
                 ],
                 [
-                    "SeafoamIslandsB4F",
-                    30,
-                    4.296875
+                    "Route10",
+                    14,
+                    9.765625
                 ],
                 [
-                    "SeafoamIslandsB4F",
-                    30,
-                    1.171875
+                    "Route10",
+                    18,
+                    9.765625
+                ],
+                [
+                    "Route17",
+                    20,
+                    15.234375
+                ],
+                [
+                    "Route17",
+                    25,
+                    5.078125
+                ],
+                [
+                    "Route18",
+                    20,
+                    15.234375
+                ],
+                [
+                    "Route18",
+                    25,
+                    5.078125
+                ],
+                [
+                    "SafariZoneWest",
+                    25,
+                    19.921875
                 ],
                 [
                     "SeafoamIslandsB3F",
@@ -16908,16 +17493,6 @@
                     "SeafoamIslandsB3F",
                     30,
                     5.078125
-                ],
-                [
-                    "SeafoamIslandsB3F",
-                    30,
-                    4.296875
-                ],
-                [
-                    "SeafoamIslandsB3F",
-                    30,
-                    1.171875
                 ]
             ],
             "Old Rod": [],
@@ -17075,8 +17650,24 @@
         "Pokedex": "As long as the center section is unharmed, it can grow back fully even if it is chopped to bits.",
         "Map Color Data": {
             "SeafoamIsland": [
-                "colorsurf!50!colorfish",
+                "colorfish!50!colorsurf",
                 "multiple"
+            ],
+            "Route10": [
+                "colorsurf",
+                "surf"
+            ],
+            "Route17": [
+                "colorsurf",
+                "surf"
+            ],
+            "Route18": [
+                "colorsurf",
+                "surf"
+            ],
+            "SafariZone": [
+                "colorsurf",
+                "surf"
             ],
             "PalletTown": [
                 "colorfish",
@@ -17104,7 +17695,48 @@
         "Pokedex Number": 121,
         "Location": {
             "Wild": [],
-            "Surf": [],
+            "Surf": [
+                [
+                    "SeafoamIslandsB4F",
+                    30,
+                    4.296875
+                ],
+                [
+                    "SeafoamIslandsB4F",
+                    30,
+                    1.171875
+                ],
+                [
+                    "CeruleanCave2F",
+                    50,
+                    19.921875
+                ],
+                [
+                    "CeruleanCave2F",
+                    60,
+                    5.078125
+                ],
+                [
+                    "SeafoamIslandsB3F",
+                    30,
+                    4.296875
+                ],
+                [
+                    "SeafoamIslandsB3F",
+                    30,
+                    1.171875
+                ],
+                [
+                    "CeruleanCave1F",
+                    50,
+                    19.921875
+                ],
+                [
+                    "CeruleanCave1F",
+                    60,
+                    5.078125
+                ]
+            ],
             "Old Rod": [],
             "Good Rod": [],
             "Super Rod": [],
@@ -17201,7 +17833,16 @@
             "FLASH"
         ],
         "Pokedex": "The center section is named the core. People think it is communicating when it glows in 7 colors.",
-        "Map Color Data": {}
+        "Map Color Data": {
+            "SeafoamIsland": [
+                "colorsurf",
+                "surf"
+            ],
+            "CeruleanCave": [
+                "colorsurf",
+                "surf"
+            ]
+        }
     },
     "MR_MIME": {
         "Pokedex Number": 122,
@@ -17436,7 +18077,28 @@
     "JYNX": {
         "Pokedex Number": 124,
         "Location": {
-            "Wild": [],
+            "Wild": [
+                [
+                    "SeafoamIslandsB4F",
+                    40,
+                    5.078125
+                ],
+                [
+                    "SeafoamIslandsB4F",
+                    42,
+                    4.296875
+                ],
+                [
+                    "SeafoamIslandsB3F",
+                    36,
+                    9.765625
+                ],
+                [
+                    "SeafoamIslandsB2F",
+                    35,
+                    9.765625
+                ]
+            ],
             "Surf": [],
             "Old Rod": [],
             "Good Rod": [],
@@ -17537,6 +18199,10 @@
         ],
         "Pokedex": "Appears to move to a rhythm of its own, as if it were dancing. It wiggles its hips as it walks.",
         "Map Color Data": {
+            "SeafoamIsland": [
+                "colorwild",
+                "wild"
+            ],
             "CeladonCity": [
                 "colorpurchase",
                 "purchase"
@@ -17546,7 +18212,13 @@
     "ELECTABUZZ": {
         "Pokedex Number": 125,
         "Location": {
-            "Wild": [],
+            "Wild": [
+                [
+                    "PowerPlant",
+                    38,
+                    9.765625
+                ]
+            ],
             "Surf": [],
             "Old Rod": [],
             "Good Rod": [],
@@ -17647,6 +18319,10 @@
         ],
         "Pokedex": "If a major power outage occurs, it is certain that this pokemon has eaten electricity at a power plant.",
         "Map Color Data": {
+            "PowerPlant": [
+                "colorwild",
+                "wild"
+            ],
             "CeladonCity": [
                 "colorpurchase",
                 "purchase"
@@ -17768,6 +18444,11 @@
                     9.765625
                 ],
                 [
+                    "PokemonMansion2F",
+                    37,
+                    19.921875
+                ],
+                [
                     "SafariZoneNorth",
                     15,
                     1.171875
@@ -17865,6 +18546,10 @@
         "Pokedex": "Grips its prey in its pincers and squeezes hard! It can't move if it's cold, so it lives in warm places.",
         "Map Color Data": {
             "VictoryRoad": [
+                "colorwild",
+                "wild"
+            ],
+            "CinnabarIsland": [
                 "colorwild",
                 "wild"
             ],
@@ -17989,7 +18674,48 @@
         "Pokedex Number": 129,
         "Location": {
             "Wild": [],
-            "Surf": [],
+            "Surf": [
+                [
+                    "SafariZoneCenter",
+                    15,
+                    9.765625
+                ],
+                [
+                    "SafariZoneCenter",
+                    19,
+                    5.078125
+                ],
+                [
+                    "SafariZoneEast",
+                    15,
+                    9.765625
+                ],
+                [
+                    "SafariZoneEast",
+                    19,
+                    5.078125
+                ],
+                [
+                    "SafariZoneNorth",
+                    15,
+                    9.765625
+                ],
+                [
+                    "SafariZoneNorth",
+                    19,
+                    5.078125
+                ],
+                [
+                    "SafariZoneWest",
+                    15,
+                    9.765625
+                ],
+                [
+                    "SafariZoneWest",
+                    19,
+                    5.078125
+                ]
+            ],
             "Old Rod": [
                 [
                     "PalletTown",
@@ -18185,11 +18911,6 @@
                     0.296875
                 ],
                 [
-                    "SafariZoneEast",
-                    15,
-                    0.19921875
-                ],
-                [
                     "SafariZoneNorth",
                     5,
                     0.3984375
@@ -18200,11 +18921,6 @@
                     0.296875
                 ],
                 [
-                    "SafariZoneNorth",
-                    15,
-                    0.19921875
-                ],
-                [
                     "SafariZoneWest",
                     5,
                     0.3984375
@@ -18213,11 +18929,6 @@
                     "SafariZoneWest",
                     10,
                     0.296875
-                ],
-                [
-                    "SafariZoneWest",
-                    15,
-                    0.19921875
                 ]
             ],
             "Gift": [],
@@ -18268,6 +18979,10 @@
         "TMHM Moves": [],
         "Pokedex": "Famous for being very unreliable. It can be found swimming in seas, lakes, rivers and shallow puddles.",
         "Map Color Data": {
+            "SafariZone": [
+                "colorfish!50!colorsurf",
+                "multiple"
+            ],
             "PalletTown": [
                 "colorfish",
                 "fish"
@@ -18360,10 +19075,6 @@
                 "colorfish",
                 "fish"
             ],
-            "SafariZone": [
-                "colorfish",
-                "fish"
-            ],
             "SeafoamIsland": [
                 "colorfish",
                 "fish"
@@ -18382,7 +19093,28 @@
         "Pokedex Number": 130,
         "Location": {
             "Wild": [],
-            "Surf": [],
+            "Surf": [
+                [
+                    "SafariZoneCenter",
+                    30,
+                    4.296875
+                ],
+                [
+                    "SafariZoneEast",
+                    30,
+                    4.296875
+                ],
+                [
+                    "SafariZoneNorth",
+                    30,
+                    4.296875
+                ],
+                [
+                    "SafariZoneWest",
+                    30,
+                    4.296875
+                ]
+            ],
             "Old Rod": [],
             "Good Rod": [],
             "Super Rod": [
@@ -18486,6 +19218,10 @@
         ],
         "Pokedex": "Brutally vicious and enormously destructive. Known for totally destroying cities in ancient times.",
         "Map Color Data": {
+            "SafariZone": [
+                "colorsurf",
+                "surf"
+            ],
             "FuchsiaCity": [
                 "colorfish",
                 "fish"
@@ -18495,8 +19231,55 @@
     "LAPRAS": {
         "Pokedex Number": 131,
         "Location": {
-            "Wild": [],
-            "Surf": [],
+            "Wild": [
+                [
+                    "SeafoamIslandsB4F",
+                    45,
+                    1.171875
+                ]
+            ],
+            "Surf": [
+                [
+                    "SafariZoneCenter",
+                    30,
+                    1.171875
+                ],
+                [
+                    "SafariZoneEast",
+                    30,
+                    1.171875
+                ],
+                [
+                    "SafariZoneNorth",
+                    30,
+                    1.171875
+                ],
+                [
+                    "CeruleanCave2F",
+                    58,
+                    4.296875
+                ],
+                [
+                    "CeruleanCave2F",
+                    60,
+                    1.171875
+                ],
+                [
+                    "SafariZoneWest",
+                    30,
+                    1.171875
+                ],
+                [
+                    "CeruleanCave1F",
+                    58,
+                    4.296875
+                ],
+                [
+                    "CeruleanCave1F",
+                    60,
+                    1.171875
+                ]
+            ],
             "Old Rod": [],
             "Good Rod": [],
             "Super Rod": [],
@@ -18590,6 +19373,18 @@
         ],
         "Pokedex": "A gentle soul that can read the minds of people. It can ferry people across the sea on its back.",
         "Map Color Data": {
+            "SeafoamIsland": [
+                "colorwild",
+                "wild"
+            ],
+            "SafariZone": [
+                "colorsurf",
+                "surf"
+            ],
+            "CeruleanCave": [
+                "colorsurf",
+                "surf"
+            ],
             "SaffronCity": [
                 "colorgift",
                 "gift"
@@ -19335,7 +20130,7 @@
         "Pokedex": "An ancient pokemon that was recovered from a fossil. It swims by cleverly twisting its 10 tentacles about.",
         "Map Color Data": {
             "CinnabarIsland": [
-                "colortrade!50!colorfossil",
+                "colorfossil!50!colortrade",
                 "multiple"
             ]
         }
@@ -19527,7 +20322,7 @@
         "Pokedex": "A pokemon that was recovered from a fossil. It uses the eyes on its back while hiding on the sea floor.",
         "Map Color Data": {
             "CinnabarIsland": [
-                "colortrade!50!colorfossil",
+                "colorfossil!50!colortrade",
                 "multiple"
             ]
         }
@@ -20127,18 +20922,18 @@
                 ],
                 [
                     "SafariZoneEast",
-                    15,
-                    0.10546875
+                    10,
+                    0.19921875
                 ],
                 [
                     "SafariZoneNorth",
-                    15,
-                    0.10546875
+                    10,
+                    0.19921875
                 ],
                 [
                     "SafariZoneWest",
-                    15,
-                    0.10546875
+                    10,
+                    0.19921875
                 ]
             ],
             "Gift": [],
@@ -20236,12 +21031,48 @@
         "Pokedex Number": 148,
         "Location": {
             "Wild": [],
-            "Surf": [],
+            "Surf": [
+                [
+                    "CeruleanCave2F",
+                    52,
+                    19.921875
+                ],
+                [
+                    "CeruleanCave2F",
+                    50,
+                    9.765625
+                ],
+                [
+                    "CeruleanCave1F",
+                    52,
+                    19.921875
+                ],
+                [
+                    "CeruleanCave1F",
+                    50,
+                    9.765625
+                ]
+            ],
             "Old Rod": [],
             "Good Rod": [],
             "Super Rod": [
                 [
                     "SafariZoneCenter",
+                    15,
+                    0.10546875
+                ],
+                [
+                    "SafariZoneEast",
+                    15,
+                    0.10546875
+                ],
+                [
+                    "SafariZoneNorth",
+                    15,
+                    0.10546875
+                ],
+                [
+                    "SafariZoneWest",
                     15,
                     0.10546875
                 ]
@@ -20336,6 +21167,10 @@
         ],
         "Pokedex": "According to a witness, its body was surrounded by a strange aura that gave it a mystical look.",
         "Map Color Data": {
+            "CeruleanCave": [
+                "colorsurf",
+                "surf"
+            ],
             "SafariZone": [
                 "colorfish",
                 "fish"

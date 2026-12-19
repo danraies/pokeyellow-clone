@@ -24,5 +24,5 @@ TradeMons:
 	npctrade PIDGEOT,    PIDGEOT,   TRADE_DIALOGSET_EVOLUTION, "MARTY"   ; unused ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	npctrade VICTREEBEL, OMANYTE,   TRADE_DIALOGSET_EVOLUTION, "HERMES"  ; used in CINNABAR_LAB_TRADE_ROOM ;;;;;;;;;;;
 	npctrade VILEPLUME,  KABUTO,    TRADE_DIALOGSET_HAPPY,     "ERWIN"   ; used in CINNABAR_LAB_TRADE_ROOM ;;;;;;;;;;;
-	npctrade PARAS,      VULPIX,    TRADE_DIALOGSET_HAPPY,     "ZEPHYR"  ; used in UNDERGROUND_PATH_ROUTE_5 ;;;;;;;;;;
+	npctrade PARAS,      MEOWTH,    TRADE_DIALOGSET_HAPPY,     "ZEPHYR"  ; used in UNDERGROUND_PATH_ROUTE_5 ;;;;;;;;;;
 	assert_table_length NUM_NPC_TRADES

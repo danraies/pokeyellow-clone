@@ -1,15 +1,15 @@
 SeafoamIslands1FWildMons:
 	def_grass_wildmons 15 ; encounter rate
-	db 18, ZUBAT
-	db 25, KRABBY
+	db 32, MACHOKE
+	db 32, SEEL
+	db 21, ZUBAT
 	db 27, KRABBY
-	db 27, ZUBAT
-	db 36, ZUBAT
-	db 28, SLOWPOKE
+	db 36, KINGLER
+	db 33, SHELLDER
+	db 30, GOLBAT
 	db 30, SLOWPOKE
-	db  9, ZUBAT
-	db 27, GOLBAT
-	db 36, GOLBAT
+	db 34, SLOWPOKE
+	db 37, SLOWBRO
 	end_grass_wildmons
 
 	def_water_wildmons 0 ; encounter rate

@@ -201,6 +201,7 @@ with open(fpath_probabilities, "r", encoding="utf-8") as f:
             wild_probabilities.append(int(clean_line.replace("wild_chance ", "")) * 100 / 256)
 
 all_locations = set()
+locations_without_surf = []
 for file in os.listdir(dpath_encocunters):
     if file == "nothing.asm":
         continue
@@ -211,6 +212,7 @@ for file in os.listdir(dpath_encocunters):
         name_from_text = None
         scanning_grass = False
         scanning_surf = False
+        found_any_surf = False
         for line in lines:
             clean_line = line.split(";")[0].strip()
             if clean_line.endswith("WildMons:"):
@@ -226,6 +228,7 @@ for file in os.listdir(dpath_encocunters):
                     pkmn_data[this_pkmn]["Location"]["Wild"].append((name_from_fp, this_level, wild_probabilities[probability_counter]))
                 if scanning_surf:
                     pkmn_data[this_pkmn]["Location"]["Surf"].append((name_from_fp, this_level, wild_probabilities[probability_counter]))
+                    found_any_surf = True
                 probability_counter += 1
 
             if clean_line.startswith("def_grass_wildmons"):
@@ -240,7 +243,10 @@ for file in os.listdir(dpath_encocunters):
                 scanning_surf = False
         if name_from_text is None or name_from_fp != name_from_text:
             all_problems.append(f"[LOCATION NAME MISMATCH] {name_from_fp} | {name_from_text}")
+        if not found_any_surf:
+            locations_without_surf.append(name_from_fp)
         all_locations.add(name_from_fp)
+locations_without_surf.sort()
 
 # Fishing
 good_rod_pokemon = []
@@ -349,6 +355,7 @@ for this_pkmn, this_data in pkmn_data.items():
         for this_location_data in this_type_data:
             if not this_location_data[0] in all_locations:
                 all_problems.append(f"[EXTRA LOCATION] {this_location_data}")
+
 
 ### Compiling the data around the ways you can obtain each pokemon
 
@@ -499,7 +506,7 @@ def is_move_legal(pkmn, move, level):
         return True
     if pkmn_data[pkmn]["Pre-evolution"] is not None:
     # for type, param, pre_evo in pkmn_data[pkmn]["Pre-evolution"]:
-        if pkmn_data[pkmn]["Pre-evolution"][0] == "LEVEL":
+        # if pkmn_data[pkmn]["Pre-evolution"][0] == "LEVEL":
             return is_move_legal(pkmn_data[pkmn]["Pre-evolution"][2], move, level)
     return False
 
@@ -511,21 +518,6 @@ def get_default_learnset(pkmn, level):
         if learned_at <= level:
             moves_learned.append(move)
     return moves_learned[-4:]
-
-# print(get_default_learnset("BULBASAUR", 2))
-# print(get_default_learnset("BULBASAUR", 100))
-# print(get_default_learnset("BULBASAUR", 42))
-
-# print(latest_possible_evo("BULBASAUR", 2))
-# print(latest_possible_evo("BULBASAUR", 20))
-# print(latest_possible_evo("BULBASAUR", 42))
-
-# print(is_move_legal("BULBASAUR", "BODY_SLAM", 2))
-# print(is_move_legal("IVYSAUR", "WRAP", 20))
-# print(is_move_legal("IVYSAUR", "WRAP", 42))
-# print(is_move_legal("VENUSAUR", "SLEEP_POWDER", 42))
-# print(is_move_legal("BULBASAUR", "", 20))
-# print(is_move_legal("BULBASAUR", "", 42))
 
 # ---------------------------------------------------------------------
 # Move Data
@@ -678,13 +670,10 @@ trainer_data = {}
 with open(fpath_trainer_parties, "r", encoding="utf-8") as f:
     lines = f.read().split('\n')
     trainer = None
+    counter = 0
     for line in lines:
+        counter += 1
         clean_line = line.split(";")[0].strip()
-        if clean_line.endswith("Data:"):
-            if trainer is not None:
-                trainer_data[trainer] = all_trainer_teams
-            trainer = clean_line.replace("Data:", "")
-            all_trainer_teams = []
         if trainer is not None and clean_line.startswith("db "):
             list_of_bytes = [s.strip() for s in clean_line.replace("db ", "").split(",")]
             if list_of_bytes[0] == "$FF":
@@ -695,31 +684,114 @@ with open(fpath_trainer_parties, "r", encoding="utf-8") as f:
                         level.append(int(list_of_bytes[i]))
                     else:
                         pokemon.append(list_of_bytes[i])
-                all_trainer_teams.append(list(zip(level, pokemon)))
+                all_trainer_teams.append([(l, p, get_default_learnset(p, l)) for l, p in list(zip(level, pokemon))])
             else:
                 level = int(list_of_bytes[0])
                 pokemon = []
                 for i in range(1, len(list_of_bytes) - 1):
                     pokemon.append(list_of_bytes[i])
-                all_trainer_teams.append([(level, pkmn) for pkmn in pokemon])
+                all_trainer_teams.append([(level, pkmn, get_default_learnset(pkmn, level)) for pkmn in pokemon])
+        if clean_line.endswith("Data:") or counter == len(lines):
+            if trainer is not None:
+                trainer_data[trainer] = all_trainer_teams
+            trainer = clean_line.replace("Data:", "")
+            all_trainer_teams = []
+                
+# print(trainer_data.keys())
 
 # print(json.dumps(trainer_data, indent=2))
 
-# for trainer, list_of_teams in trainer_data.items():
-#     for i in range(0, len(list_of_teams)):
-#         team = list_of_teams[i]
-#         for level, pkmn in team:
-#             best_pkmn = latest_possible_evo(pkmn, level)
-#             if pkmn != best_pkmn:
-#                 base_moves = get_default_learnset(pkmn, level)
-#                 evo_moves = get_default_learnset(best_pkmn, level)
-#                 moves_common = [move for move in base_moves if move in evo_moves]
-#                 moves_ex_base = [move for move in base_moves if not move in moves_common]
-#                 moves_ex_evo = [move for move in evo_moves if not move in moves_common]
-#                 print_string = f"[{trainer}{i+1}] {pkmn} ({level}) > {best_pkmn}".ljust(50, " ")
-#                 if len(moves_ex_base) > 0 or len(moves_ex_evo) > 0:
-#                     print_string += "{" + ", ".join(moves_ex_evo) + "} "
-#                     print_string += ", ".join(moves_common)
-#                     print_string += " {" + ", ".join(moves_ex_base) + "}"
-#                 print(print_string)
+with open(fpath_trainer_move_overrides, "r", encoding="utf-8") as f:
+    lines = f.read().split('\n')
+    trainer_key = None
+    trainer_id = None
+    for line in lines:
+        clean_line = line.split(";")[0].strip()
+        if clean_line.startswith("db "):
+            this_data = [s.strip() for s in clean_line.replace("db ", "").split(",")]
+            if trainer_key is None:
+                if not clean_line.startswith("db -1"):
+                    trainer_key = this_data[0].replace("_", " ").title().replace(" ", "")
+                    trainer_id = int(this_data[1])
+            elif clean_line.startswith("db 0"):
+                trainer_key = None
+                trainer_id = None
+            else:
+                pkmn_index = int(this_data[0])
+                move_location = int(this_data[1])
+                move_name = this_data[2]
+                if len(trainer_data[trainer_key][trainer_id - 1][pkmn_index - 1][2]) < move_location:
+                    trainer_data[trainer_key][trainer_id - 1][pkmn_index - 1][2].append(move_name)
+                else:
+                    trainer_data[trainer_key][trainer_id - 1][pkmn_index - 1][2][move_location - 1] = move_name
 
+illegal_moves = []
+for trainer, teams in trainer_data.items():
+    team_counter = 0
+    for team in teams:
+        team_counter += 1
+        for level, pkmn, moves in team:
+            for move in moves:
+                is_legal = is_move_legal(pkmn, move, level)
+                if not is_legal:
+                    illegal_moves.append(f"{trainer}|{team_counter}: {pkmn}, {level}, {move}")
+
+def evo_move_comparisson(pkmn, level):
+    best_pkmn = latest_possible_evo(pkmn, level)
+    if pkmn != best_pkmn:
+        base_moves = get_default_learnset(pkmn, level)
+        evo_moves = get_default_learnset(best_pkmn, level)
+        moves_common = [move for move in base_moves if move in evo_moves]
+        moves_ex_base = [move for move in base_moves if not move in moves_common]
+        moves_ex_evo = [move for move in evo_moves if not move in moves_common]
+        if len(moves_ex_base) > 0 or len(moves_ex_evo) > 0:
+            return "{" + ", ".join(moves_ex_evo) + "} " + ", ".join(moves_common) + " {" + ", ".join(moves_ex_base) + "}"
+    return None
+    
+
+under_evolved_trainer = []
+for trainer, list_of_teams in trainer_data.items():
+    for i in range(0, len(list_of_teams)):
+        team = list_of_teams[i]
+        for level, pkmn, _ in team:
+            best_pkmn = latest_possible_evo(pkmn, level)
+            if pkmn != best_pkmn:
+                print_string = f"[{trainer}{i+1}] {pkmn} ({level}) > {best_pkmn}".ljust(50, " ")
+                evo_string = evo_move_comparisson(pkmn, level)
+                if evo_string is not None:
+                    print_string += evo_string
+                # base_moves = get_default_learnset(pkmn, level)
+                # evo_moves = get_default_learnset(best_pkmn, level)
+                # moves_common = [move for move in base_moves if move in evo_moves]
+                # moves_ex_base = [move for move in base_moves if not move in moves_common]
+                # moves_ex_evo = [move for move in evo_moves if not move in moves_common]
+                # if len(moves_ex_base) > 0 or len(moves_ex_evo) > 0:
+                #     print_string += "{" + ", ".join(moves_ex_evo) + "} "
+                #     print_string += ", ".join(moves_common)
+                #     print_string += " {" + ", ".join(moves_ex_base) + "}"
+                under_evolved_trainer.append(print_string)
+
+under_evolved_wild = []
+for this_pkmn, this_data in pkmn_data.items():
+    for enc_type, loc_data in this_data["Location"].items():
+        for location, level, odds in loc_data:
+            best_pkmn = latest_possible_evo(this_pkmn, level)
+            if this_pkmn != best_pkmn:
+                print_string = f"[{location}|{enc_type}] ({level}) {this_pkmn} > {best_pkmn}".ljust(55, " ")
+                evo_string = evo_move_comparisson(this_pkmn, level)
+                if evo_string is not None:
+                    print_string += ": " + evo_string
+                under_evolved_wild.append(print_string)
+under_evolved_wild.sort()
+
+# for s in illegal_moves:
+#     print(s)
+
+# for s in under_evolved_trainer:
+#     print(s)
+
+# for s in under_evolved_wild:
+#     print(s)
+
+# for s in locations_without_surf:
+#     print(s)
